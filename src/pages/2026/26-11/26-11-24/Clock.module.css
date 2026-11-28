@@ -55,3 +55,10 @@
   pointer-events: none;
   z-index: 3;
 }
+
+@media (max-width: 768px) {
+  .content {
+    top: 17%;
+    font-size: min(38dvh, 42vw);
+  }
+}

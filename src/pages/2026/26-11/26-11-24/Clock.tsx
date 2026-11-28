@@ -28,10 +28,10 @@ interface FallingDigit {
   startY: number;
 }
 
-// Animation constants — adjust these to control the falling effect
+// Animation constants
 const MAX_DIGITS = 240;
-const FALL_DISTANCE = 1.5; // how far digits fall (multiplier of container height)
-const FALL_SPEED_MULTIPLIER = 0.2; // < 1 = faster, > 1 = slower (e.g., 0.5 = 2x speed, 2 = half speed)
+const FALL_DISTANCE = 1.5;
+const FALL_SPEED_MULTIPLIER = 0.2;
 const FRAME_RATE = 30;
 
 const getRotation = (): number => {
@@ -109,13 +109,12 @@ const Clock_26_11_24 = () => {
       );
     }
 
-    // Keep the animation memory bounded.
     if (digitsRef.current.length > MAX_DIGITS) {
       digitsRef.current.splice(0, digitsRef.current.length - MAX_DIGITS);
     }
   }, [displayTime]);
 
-  // Single canvas animation loop for all falling digits.
+  // Single canvas animation loop.
   useEffect(() => {
     const canvas = canvasRef.current;
 
@@ -155,16 +154,23 @@ const Clock_26_11_24 = () => {
 
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-      fontSize = Math.min(height * 0.4, width * 0.24);
+      const isMobile = width <= 768;
+
+      // Match the CSS font-size exactly.
+      fontSize = isMobile
+        ? Math.min(height * 0.38, width * 0.42)
+        : Math.min(height * 0.4, width * 0.24);
 
       context.font = `${fontSize}px ClockFont_26_11_24, monospace`;
 
-      // Match the CSS 0.65ch digit width precisely.
+      // Match the CSS 0.65ch digit width.
       const characterWidth = context.measureText('0').width;
       columnWidth = characterWidth * 0.65;
 
       centerX = width / 2;
-      startY = height * 0.3;
+
+      // Match the stationary clock's vertical position.
+      startY = height * (isMobile ? 0.17 : 0.3);
     };
 
     resize();
@@ -245,7 +251,6 @@ const Clock_26_11_24 = () => {
         );
 
         context.globalAlpha = fade;
-
         context.fillStyle = '#f904a0';
 
         context.shadowColor = '#eddede';
@@ -282,7 +287,7 @@ const Clock_26_11_24 = () => {
         ))}
       </div>
 
-      {/* Falling digits render above the clock */}
+      {/* Falling digits */}
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
     </main>
   );
