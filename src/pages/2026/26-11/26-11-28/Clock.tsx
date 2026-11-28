@@ -103,14 +103,11 @@ const Clock_26_11_28 = () => {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(mount);
 
-    // One complete revolution every 10 minutes.
-    // SPEED CONTROL: Change 600 to adjust rotation speed:
-    //   - Lower number = FASTER rotation (e.g., 60 = 1 minute per revolution)
-    //   - Higher number = SLOWER rotation (e.g., 3600 = 1 hour per revolution)
-    const rotationSpeed = (Math.PI * 2) / 50;
-
-    let previousTime = 0;
+    // Panorama rotation: continuous spin in one direction (left/counter-clockwise)
+    // One complete revolution every 20 seconds
+    const ROTATION_PERIOD = 20.0; // seconds per full revolution
     let rotation = 0;
+    let previousTime = 0;
 
     const animate = (timestamp: number) => {
       animationFrame = requestAnimationFrame(animate);
@@ -120,6 +117,8 @@ const Clock_26_11_28 = () => {
       const delta = Math.min((timestamp - previousTime) / 1000, 0.05);
       previousTime = timestamp;
 
+      // Continuous rotation: 360° per ROTATION_PERIOD seconds
+      const rotationSpeed = (Math.PI * 2) / ROTATION_PERIOD;
       rotation += rotationSpeed * delta;
 
       camera.rotation.order = 'YXZ';
