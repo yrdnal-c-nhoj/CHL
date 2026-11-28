@@ -5531,5 +5531,11 @@
       "roman-numeral",
       "wind"
     ]
+  },
+  {
+    "path": "26-11-28",
+    "date": "26-11-28",
+    "title": "Torque",
+    "tags": ["digital", "transport", "drive", "spin"]
   }
 ]
