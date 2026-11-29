@@ -105,16 +105,23 @@ const Clock_26_11_28 = () => {
 
     // Panorama rotation: exactly one revolution at a time, alternating directions
     // Sequence: 1s pause -> 8s ease-in-out rotation (1 rev) -> 1s pause -> reverse -> repeat
+
     const INITIAL_PAUSE = 1.0;
     const ROTATION_DURATION = 8.0;
     const FINAL_PAUSE = 1.0;
 
-    let phase = 'initialPause'; // 'initialPause' | 'rotating' | 'finalPause'
+    let phase: 'initialPause' | 'rotating' | 'finalPause' = 'initialPause';
+
     let phaseElapsed = 0;
-    let direction = -1; // -1 = counter-clockwise (left), 1 = clockwise (right) — START LEFT
+    let direction = -1;
+    let revolutionCount = 1;
+
     let rotation = 0;
     let rotationStart = 0;
     let previousTime = 0;
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
     const animate = (timestamp: number) => {
       animationFrame = requestAnimationFrame(animate);
@@ -134,23 +141,24 @@ const Clock_26_11_28 = () => {
         }
       } else if (phase === 'rotating') {
         const t = Math.min(phaseElapsed / ROTATION_DURATION, 1);
-        // Ease-in-out cubic: slow start, fast middle, slow end
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const eased = easeInOutCubic(t);
 
-        // Complete exactly 1 full revolution (2π)
-        rotation = rotationStart + direction * eased * Math.PI * 2;
+        const totalRotation = direction * revolutionCount * Math.PI * 2;
+
+        rotation = rotationStart + totalRotation * eased;
 
         if (t >= 1) {
-          // Snap exactly: completed 1 revolution
-          rotation = rotationStart + direction * Math.PI * 2;
+          rotation = rotationStart + totalRotation;
           phaseElapsed = 0;
           phase = 'finalPause';
         }
       } else if (phase === 'finalPause') {
         if (phaseElapsed >= FINAL_PAUSE) {
           phaseElapsed = 0;
-          // Alternate direction for next revolution
+
           direction *= -1;
+          revolutionCount += 1;
+
           phase = 'initialPause';
         }
       }
