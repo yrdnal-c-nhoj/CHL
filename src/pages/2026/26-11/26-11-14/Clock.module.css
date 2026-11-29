@@ -11,19 +11,23 @@
   isolation: isolate;
 }
 
-.videoSource {
+.backgroundVideo {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
   opacity: 0;
   pointer-events: none;
 }
 
 .tileLayer {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .tileLayer.visible {
@@ -35,7 +39,7 @@
   top: 2rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 1;
+  z-index: 2;
 
   font-family: 'ClockFont_26_11_14', monospace, sans-serif;
   font-weight: 400;
@@ -45,8 +49,6 @@
 
   color: #ff8c10;
   white-space: nowrap;
-
-  visibility: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {

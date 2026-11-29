@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
@@ -7,49 +7,54 @@ import SRTime from '@/components/SRTime';
 import backgroundVideo from '@/assets/images/26_images/26-11/26-11-14/collapse.webm';
 import clockFont from '@/assets/fonts/26fonts/26-11-14-subset.ttf?url';
 
+const backgroundVideoUrl: string = backgroundVideo;
+const clockFontUrl: string = clockFont;
+
 import styles from './Clock.module.css';
 
-export const assets = [backgroundVideo, clockFont];
+export const assets = [backgroundVideoUrl, clockFontUrl];
 
 const fontConfig: FontConfig = {
   fontFamily: 'ClockFont_26_11_14',
-  fontUrl: clockFont,
+  fontUrl: clockFontUrl,
 };
 
 const TILE_WIDTH = 200;
 const TILE_HEIGHT = 300;
 const GRID_SCALE = 2;
 const MAX_CANVAS_DIMENSION = 8192;
-const TILES_PER_FRAME = 3;
 
 type TilePosition = {
   x: number;
   y: number;
 };
 
+/**
+ * Generate a center-out spiral covering the entire extended grid.
+ * The order is retained, but all tiles are rendered simultaneously.
+ */
 const generateTilePositions = (
-  gridWidth: number,
-  gridHeight: number,
+  width: number,
+  height: number,
 ): TilePosition[] => {
-  const cols = Math.ceil(gridWidth / TILE_WIDTH);
-  const rows = Math.ceil(gridHeight / TILE_HEIGHT);
-  const totalTiles = cols * rows;
+  const cols = Math.ceil(width / TILE_WIDTH);
+  const rows = Math.ceil(height / TILE_HEIGHT);
 
   const positions: TilePosition[] = [];
   const visited = new Set<string>();
 
-  let row = Math.floor((gridHeight - TILE_HEIGHT) / 2 / TILE_HEIGHT);
-  let col = Math.floor((gridWidth - TILE_WIDTH) / 2 / TILE_WIDTH);
+  let row = Math.floor(rows / 2);
+  let col = Math.floor(cols / 2);
 
   let step = 1;
   let direction = 0;
 
-  const addPosition = (r: number, c: number) => {
+  const add = (r: number, c: number) => {
+    if (r < 0 || r >= rows || c < 0 || c >= cols) return;
+
     const key = `${r},${c}`;
 
-    if (visited.has(key) || r < 0 || r >= rows || c < 0 || c >= cols) {
-      return;
-    }
+    if (visited.has(key)) return;
 
     visited.add(key);
 
@@ -59,11 +64,11 @@ const generateTilePositions = (
     });
   };
 
-  addPosition(row, col);
+  add(row, col);
 
-  while (positions.length < totalTiles) {
+  while (positions.length < rows * cols) {
     for (let i = 0; i < 2; i++) {
-      for (let s = 0; s < step; s++) {
+      for (let j = 0; j < step; j++) {
         switch (direction) {
           case 0:
             col++;
@@ -79,12 +84,8 @@ const generateTilePositions = (
             break;
         }
 
-        addPosition(row, col);
-
-        if (positions.length >= totalTiles) break;
+        add(row, col);
       }
-
-      if (positions.length >= totalTiles) break;
 
       direction = (direction + 1) % 4;
     }
@@ -100,16 +101,16 @@ const Clock_26_11_14 = () => {
 
   useSuspenseFontLoader([fontConfig]);
 
+  const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const [canvasReady, setCanvasReady] = useState(false);
-
   useEffect(() => {
+    const container = containerRef.current;
     const video = videoRef.current;
     const canvas = canvasRef.current;
 
-    if (!video || !canvas) return;
+    if (!container || !video || !canvas) return;
 
     const ctx = canvas.getContext('2d', {
       alpha: false,
@@ -122,22 +123,26 @@ const Clock_26_11_14 = () => {
       '(prefers-reduced-motion: reduce)',
     );
 
-    let animationFrame = 0;
     let active = false;
-    let visibleTileCount = 0;
+    let frameId = 0;
+    let ready = false;
 
     let gridWidth = 0;
     let gridHeight = 0;
 
-    let tilePositions: TilePosition[] = [];
+    let positions: TilePosition[] = [];
 
-    const resizeCanvas = () => {
-      const rect = canvas.getBoundingClientRect();
+    /**
+     * Resize using the container dimensions, never the canvas dimensions.
+     */
+    const resize = () => {
+      const rect = container.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const maxSize = MAX_CANVAS_DIMENSION / dpr;
+      const maxCSSDimension = MAX_CANVAS_DIMENSION / dpr;
 
-      gridWidth = Math.min(rect.width * GRID_SCALE, maxSize);
-      gridHeight = Math.min(rect.height * GRID_SCALE, maxSize);
+      gridWidth = Math.min(rect.width * GRID_SCALE, maxCSSDimension);
+
+      gridHeight = Math.min(rect.height * GRID_SCALE, maxCSSDimension);
 
       canvas.width = Math.round(gridWidth * dpr);
       canvas.height = Math.round(gridHeight * dpr);
@@ -146,51 +151,54 @@ const Clock_26_11_14 = () => {
 
       canvas.style.width = `${gridWidth}px`;
       canvas.style.height = `${gridHeight}px`;
+
       canvas.style.left = `${(rect.width - gridWidth) / 2}px`;
       canvas.style.top = `${(rect.height - gridHeight) / 2}px`;
 
-      tilePositions = generateTilePositions(gridWidth, gridHeight);
-
-      visibleTileCount = 0;
+      positions = generateTilePositions(gridWidth, gridHeight);
     };
 
-    const draw = () => {
+    /**
+     * Calculate the centered video crop once per video dimension.
+     */
+    const getVideoCrop = () => {
+      const videoAspect = video.videoWidth / video.videoHeight;
+      const tileAspect = TILE_WIDTH / TILE_HEIGHT;
+
+      let sx = 0;
+      let sy = 0;
+      let sw = video.videoWidth;
+      let sh = video.videoHeight;
+
+      if (videoAspect > tileAspect) {
+        sw = video.videoHeight * tileAspect;
+        sx = (video.videoWidth - sw) / 2;
+      } else {
+        sh = video.videoWidth / tileAspect;
+        sy = (video.videoHeight - sh) / 2;
+      }
+
+      return { sx, sy, sw, sh };
+    };
+
+    /**
+     * Draw the SAME video frame into EVERY tile.
+     * No progressive reveal and no separate video instances.
+     */
+    const render = () => {
       if (!active) return;
 
       if (
         video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
-        gridWidth > 0 &&
-        gridHeight > 0
+        video.videoWidth > 0 &&
+        video.videoHeight > 0
       ) {
-        const videoAspect = video.videoWidth / video.videoHeight;
-        const tileAspect = TILE_WIDTH / TILE_HEIGHT;
+        const { sx, sy, sw, sh } = getVideoCrop();
 
-        let sx = 0;
-        let sy = 0;
-        let sw = video.videoWidth;
-        let sh = video.videoHeight;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, gridWidth, gridHeight);
 
-        // Center-crop video to match individual tiles.
-        if (videoAspect > tileAspect) {
-          sw = video.videoHeight * tileAspect;
-          sx = (video.videoWidth - sw) / 2;
-        } else {
-          sh = video.videoWidth / tileAspect;
-          sy = (video.videoHeight - sh) / 2;
-        }
-
-        visibleTileCount = Math.min(
-          visibleTileCount + TILES_PER_FRAME,
-          tilePositions.length,
-        );
-
-        ctx.clearRect(0, 0, gridWidth, gridHeight);
-
-        for (let i = 0; i < visibleTileCount; i++) {
-          const tile = tilePositions[i];
-
-          if (!tile) continue;
-
+        for (const tile of positions) {
           ctx.drawImage(
             video,
             sx,
@@ -203,18 +211,27 @@ const Clock_26_11_14 = () => {
             TILE_HEIGHT,
           );
         }
+
+        // Reveal only after the entire grid has been drawn.
+        if (!ready) {
+          ready = true;
+          canvas.classList.add(styles.visible as string);
+        }
       }
 
-      animationFrame = requestAnimationFrame(draw);
+      frameId = requestAnimationFrame(render);
     };
 
     const stop = () => {
       active = false;
 
-      cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
+      cancelAnimationFrame(frameId);
+      frameId = 0;
 
       video.pause();
+
+      canvas.classList.remove(styles.visible as string);
+      ready = false;
     };
 
     const start = async () => {
@@ -229,7 +246,6 @@ const Clock_26_11_14 = () => {
       }
 
       active = true;
-      visibleTileCount = 0;
 
       video.muted = true;
       video.playsInline = true;
@@ -237,60 +253,12 @@ const Clock_26_11_14 = () => {
       try {
         await video.play();
 
-        if (active) {
-          // Draw the first frame before revealing the canvas.
-          const videoAspect = video.videoWidth / video.videoHeight;
-          const tileAspect = TILE_WIDTH / TILE_HEIGHT;
+        if (!active) return;
 
-          let sx = 0;
-          let sy = 0;
-          let sw = video.videoWidth;
-          let sh = video.videoHeight;
-
-          if (videoAspect > tileAspect) {
-            sw = video.videoHeight * tileAspect;
-            sx = (video.videoWidth - sw) / 2;
-          } else {
-            sh = video.videoWidth / tileAspect;
-            sy = (video.videoHeight - sh) / 2;
-          }
-
-          const firstTiles = Math.min(TILES_PER_FRAME, tilePositions.length);
-
-          for (let i = 0; i < firstTiles; i++) {
-            const tile = tilePositions[i];
-            if (!tile) continue;
-
-            ctx.drawImage(
-              video,
-              sx,
-              sy,
-              sw,
-              sh,
-              tile.x,
-              tile.y,
-              TILE_WIDTH,
-              TILE_HEIGHT,
-            );
-          }
-
-          visibleTileCount = firstTiles;
-
-          setCanvasReady(true);
-
-          animationFrame = requestAnimationFrame(draw);
-        }
+        // First complete grid render happens before visibility.
+        render();
       } catch {
         active = false;
-      }
-    };
-
-    const handleMotionChange = () => {
-      if (motionPreference.matches) {
-        stop();
-        setCanvasReady(false);
-      } else {
-        start();
       }
     };
 
@@ -298,18 +266,18 @@ const Clock_26_11_14 = () => {
       start();
     };
 
-    resizeCanvas();
-
-    const resizeObserver = new ResizeObserver(() => {
-      resizeCanvas();
-
-      if (active) {
-        // Restart the reveal using the new canvas dimensions.
-        visibleTileCount = 0;
+    const handleMotionChange = () => {
+      if (motionPreference.matches) {
+        stop();
+      } else {
+        start();
       }
-    });
+    };
 
-    resizeObserver.observe(canvas);
+    resize();
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
 
     video.addEventListener('loadeddata', handleVideoReady);
     video.addEventListener('canplay', handleVideoReady);
@@ -323,12 +291,12 @@ const Clock_26_11_14 = () => {
     return () => {
       stop();
 
+      resizeObserver.disconnect();
+
       video.removeEventListener('loadeddata', handleVideoReady);
       video.removeEventListener('canplay', handleVideoReady);
 
       motionPreference.removeEventListener('change', handleMotionChange);
-
-      resizeObserver.disconnect();
     };
   }, []);
 
@@ -338,23 +306,19 @@ const Clock_26_11_14 = () => {
   const milliseconds = String(time.getMilliseconds()).padStart(3, '0');
 
   return (
-    <main className={styles.container}>
+    <main ref={containerRef} className={styles.container}>
       <video
         ref={videoRef}
-        src={backgroundVideo}
+        src={backgroundVideoUrl}
+        className={styles.videoSource}
         loop
         muted
         playsInline
         preload="auto"
         aria-hidden="true"
-        className={styles.videoSource}
       />
 
-      <canvas
-        ref={canvasRef}
-        className={`${styles.tileLayer} ${canvasReady ? styles.visible : ''}`}
-        aria-hidden="true"
-      />
+      <canvas ref={canvasRef} className={styles.tileLayer} aria-hidden="true" />
 
       <SRTime time={time} />
 
