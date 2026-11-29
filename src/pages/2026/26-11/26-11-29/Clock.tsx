@@ -16,19 +16,27 @@ export const assets = [
   secondHandImg,
 ];
 
+type Hand = [string, string, number];
+
+const hands: [Hand, Hand, Hand] = [
+  [hourHandImg, styles.hourHand as string, 0],
+  [minuteHandImg, styles.minuteHand as string, 0],
+  [secondHandImg, styles.secondHand as string, 0],
+];
+
 const Clock_26_11_29 = () => {
   const time = useSmoothClock(16);
 
-  const hours = time.getHours() % 12;
-  const minutes = time.getMinutes();
-  const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
+  const h = time.getHours() % 12;
+  const m = time.getMinutes();
+  const s = time.getSeconds() + time.getMilliseconds() / 1000;
 
-  const hourDeg = (hours + minutes / 60) * 30;
-  const minuteDeg = (minutes + seconds / 60) * 6;
-  const secondDeg = seconds * 6;
+  hands[0][2] = (h + m / 60) * 30;
+  hands[1][2] = (m + s / 60) * 6;
+  hands[2][2] = s * 6;
 
   return (
-    <main className={styles.container}>
+    <main className={styles.container as string}>
       <video
         src={backgroundVideo}
         autoPlay
@@ -36,47 +44,30 @@ const Clock_26_11_29 = () => {
         muted
         playsInline
         aria-hidden="true"
-        className={styles.backgroundVideo}
+        className={styles.backgroundVideo as string}
       />
       <img
         src={overlayImage}
         alt=""
         aria-hidden="true"
-        className={styles.overlayImage}
+        className={styles.overlayImage as string}
       />
       <SRTime time={time} />
-      <div className={styles.clockFace} aria-hidden="true">
-        {/* Hour hand - image based */}
-        <img
-          src={hourHandImg}
-          alt=""
-          className={`${styles.hand} ${styles.hourHand}`}
-          style={{ '--rotation': `${hourDeg}deg` } as React.CSSProperties}
-          aria-hidden="true"
-        />
-
-        {/* Minute hand - image based */}
-        <img
-          src={minuteHandImg}
-          alt=""
-          className={`${styles.hand} ${styles.minuteHand}`}
-          style={{ '--rotation': `${minuteDeg}deg` } as React.CSSProperties}
-          aria-hidden="true"
-        />
-
-        {/* Second hand - image based */}
-        <img
-          src={secondHandImg}
-          alt=""
-          className={`${styles.hand} ${styles.secondHand}`}
-          style={{ '--rotation': `${secondDeg}deg` } as React.CSSProperties}
-          aria-hidden="true"
-        />
+      <div className={styles.clockFace as string} aria-hidden="true">
+        {hands.map((hand, i) => (
+          <img
+            key={i}
+            src={hand[0]}
+            alt=""
+            className={`${styles.hand as string} ${hand[1]}`}
+            style={{ '--rotation': `${hand[2]}deg` } as React.CSSProperties}
+            aria-hidden="true"
+          />
+        ))}
       </div>
     </main>
   );
 };
 
 Clock_26_11_29.displayName = 'Clock_26_11_29';
-
 export default Clock_26_11_29;

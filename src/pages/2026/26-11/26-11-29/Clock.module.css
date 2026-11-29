@@ -17,23 +17,24 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  /* High contrast filter on video */
-  filter: contrast(60%) brightness(110%) saturate(1%);
+  filter: contrast(110%) brightness(110%) saturate(1%);
 }
 
 .overlayImage {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
   object-fit: contain;
   z-index: 1;
-  /* opacity: 0.5; */
-  /* mix-blend-mode: screen; */
-  /* Contrast filter on overlay image */
   filter: contrast(180%) brightness(85%);
-  /* Flip 180 degrees */
   transform: rotate(180deg);
+}
+
+@media (max-width: 480px) {
+  .overlayImage {
+    transform: rotate(180deg) scale(1.1);
+  }
 }
 
 .clockFace {
@@ -46,15 +47,15 @@
   border-radius: 50%;
 }
 
-/* Image-based hands */
 .hand {
   position: absolute;
   left: 50%;
   bottom: 50%;
   transform-origin: center bottom;
   transform: translateX(-50%) rotate(var(--rotation, 0deg));
-  /* Drop shadow for depth */
-  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 0 2px #0d0df3) drop-shadow(0 0 4px #0d0df3)
+    drop-shadow(0 0 6px #0d0df3) drop-shadow(0 0 8px #e6e7e9)
+    drop-shadow(1px 1px 2px #000) drop-shadow(-1px -1px 2px #000);
 }
 
 .hourHand {
@@ -62,24 +63,19 @@
   height: auto;
   z-index: 3;
 }
-
 .minuteHand {
   width: 15vmin;
   height: auto;
   z-index: 2;
 }
-
 .secondHand {
-  width: 13vmin;
+  width: 12vmin;
   height: auto;
   z-index: 4;
 }
 
-/* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .backgroundVideo {
-    display: none;
-  }
+  .backgroundVideo,
   .overlayImage {
     display: none;
   }

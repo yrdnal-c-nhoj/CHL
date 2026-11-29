@@ -5581,5 +5581,11 @@
     "date": "26-11-28",
     "title": "Torque",
     "tags": ["digital", "drive", "spin", "transport"]
+  },
+  {
+    "path": "26-11-29",
+    "date": "26-11-29",
+    "title": "Ganymede",
+    "tags": ["moon", "satellite", "analog", "myth", "Jupiter"]
   }
 ]
