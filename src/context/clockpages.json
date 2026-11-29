@@ -2461,7 +2461,7 @@
     "path": "25-12-19",
     "date": "25-12-19",
     "title": "Hourglass",
-    "tags": ["fast", "glass", "gravity", "slow"]
+    "tags": ["fast", "glass", "gravity", "sand", "slow"]
   },
   {
     "path": "25-12-20",
@@ -4401,7 +4401,15 @@
     "path": "26-06-16",
     "date": "26-06-16",
     "title": "House of Aries",
-    "tags": ["analog", "animal", "constellations", "fire", "zodiac"]
+    "tags": [
+      "Mars",
+      "analog",
+      "animal",
+      "constellations",
+      "fire",
+      "myth",
+      "zodiac"
+    ]
   },
   {
     "path": "26-06-17",
@@ -4533,7 +4541,15 @@
     "path": "26-07-07",
     "date": "26-07-07",
     "title": "House of Taurus",
-    "tags": ["animal", "constellations", "digital", "earth", "zodiac"]
+    "tags": [
+      "Venus",
+      "animal",
+      "constellations",
+      "digital",
+      "earth",
+      "myth",
+      "zodiac"
+    ]
   },
   {
     "path": "26-07-08",
@@ -4663,7 +4679,15 @@
     "path": "26-07-26",
     "date": "26-07-26",
     "title": "House of Gemini",
-    "tags": ["air", "analog", "constellations", "myth", "twins", "zodiac"]
+    "tags": [
+      "Mercury",
+      "air",
+      "analog",
+      "constellations",
+      "myth",
+      "twins",
+      "zodiac"
+    ]
   },
   {
     "path": "26-07-27",
@@ -4834,9 +4858,9 @@
     "tags": [
       "analog",
       "constellations",
-      "day-and-night",
       "exoskeletal",
       "moon",
+      "myth",
       "ocean",
       "water",
       "zodiac"
@@ -5147,6 +5171,7 @@
       "lion",
       "myth",
       "predator",
+      "sun",
       "zodiac"
     ]
   },
@@ -5307,8 +5332,10 @@
     "date": "26-10-23",
     "title": "House of Virgo",
     "tags": [
+      "Mercury",
       "constellations",
       "digital",
+      "earth",
       "landscape",
       "myth",
       "plant",
@@ -5477,7 +5504,15 @@
     "path": "26-11-18",
     "date": "26-11-18",
     "title": "House of Libra",
-    "tags": ["constellations", "digital", "myth", "sky", "zodiac"]
+    "tags": [
+      "Venus",
+      "air",
+      "constellations",
+      "digital",
+      "myth",
+      "sky",
+      "zodiac"
+    ]
   },
   {
     "path": "26-11-19",
