@@ -8,21 +8,26 @@
   justify-content: center;
   background: #000;
   color: #fff;
+  isolation: isolate;
 }
 
-.backgroundVideo {
+.videoSource {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .tileLayer {
   position: absolute;
-  z-index: 1;
-  /* Positioned and sized via JavaScript to extend beyond viewport */
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.tileLayer.visible {
+  opacity: 1;
 }
 
 .content {
@@ -31,13 +36,17 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
+
   font-family: 'ClockFont_26_11_14', monospace, sans-serif;
   font-weight: 400;
   font-size: clamp(2rem, 15vw, 12rem);
   line-height: 1;
   text-align: center;
+
   color: #ff8c10;
   white-space: nowrap;
+
+  visibility: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
