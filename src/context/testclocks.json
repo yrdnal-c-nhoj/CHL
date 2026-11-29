@@ -974,7 +974,7 @@
     "date": "25-07-06",
     "title": "Polaris",
     "tags": [
-      "cardinal-directions",
+      "cardinal-direction",
       "constellations",
       "myth",
       "night",
@@ -2719,7 +2719,7 @@
     "path": "26-01-17",
     "date": "26-01-17",
     "title": "225° Southwest",
-    "tags": ["air", "analog", "cardinal-directions", "myth", "water", "wind"]
+    "tags": ["air", "analog", "cardinal-direction", "myth", "water", "wind"]
   },
   {
     "path": "26-01-18",
@@ -2819,7 +2819,7 @@
     "tags": [
       "air",
       "ampm",
-      "cardinal-directions",
+      "cardinal-direction",
       "cold",
       "myth",
       "snow",
@@ -3145,7 +3145,7 @@
     "tags": [
       "air",
       "analog",
-      "cardinal-directions",
+      "cardinal-direction",
       "myth",
       "sun",
       "twilight",
@@ -3474,7 +3474,7 @@
     "tags": [
       "air",
       "analog",
-      "cardinal-directions",
+      "cardinal-direction",
       "feather",
       "myth",
       "odd-toed-ungulate",
@@ -3654,7 +3654,7 @@
     "tags": [
       "air",
       "analog",
-      "cardinal-directions",
+      "cardinal-direction",
       "fruit",
       "jasmine",
       "myth",
@@ -3985,7 +3985,7 @@
       "air",
       "analog",
       "animal",
-      "cardinal-directions",
+      "cardinal-direction",
       "fire",
       "magenta",
       "mirror",
@@ -4313,7 +4313,7 @@
     "title": "0° North",
     "tags": [
       "ampm",
-      "cardinal-directions",
+      "cardinal-direction",
       "cold",
       "myth",
       "snow",
@@ -4461,7 +4461,7 @@
     "path": "26-06-26",
     "date": "26-06-26",
     "title": "315° Northwest",
-    "tags": ["cardinal-directions", "digital"]
+    "tags": ["cardinal-direction", "digital"]
   },
   {
     "path": "26-06-27",
@@ -4551,7 +4551,7 @@
     "path": "26-07-10",
     "date": "26-07-10",
     "title": "112.5° East-Southeast",
-    "tags": ["analog", "cardinal-directions", "roman-numeral", "wind"]
+    "tags": ["analog", "cardinal-direction", "roman-numeral", "wind"]
   },
   {
     "path": "26-07-11",
@@ -4774,7 +4774,7 @@
     "path": "26-08-08",
     "date": "26-08-08",
     "title": "337.5° North-Northwest",
-    "tags": ["analog", "cardinal-directions", "lion", "roman-numeral", "wind"]
+    "tags": ["analog", "cardinal-direction", "lion", "roman-numeral", "wind"]
   },
   {
     "path": "26-08-09",
@@ -5113,7 +5113,7 @@
     "path": "26-09-25",
     "date": "26-09-25",
     "title": "157.5° South-Southeast",
-    "tags": ["cardinal-directions", "digital", "hot", "myth", "wind"]
+    "tags": ["cardinal-direction", "digital", "hot", "myth", "wind"]
   },
   {
     "path": "26-09-26",
@@ -5533,7 +5533,7 @@
     "title": "292.5° West-Northwest",
     "tags": [
       "analog",
-      "cardinal-directions",
+      "cardinal-direction",
       "fly",
       "myth",
       "night",
