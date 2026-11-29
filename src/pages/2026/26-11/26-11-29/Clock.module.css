@@ -17,7 +17,7 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  filter: contrast(110%) brightness(110%) saturate(1%);
+  filter: contrast(70%) brightness(110%) saturate(1%);
 }
 
 .overlayImage {
