@@ -50,7 +50,7 @@
   transform-origin: center bottom;
   transform: translateX(-50%) rotate(var(--rotation, 0deg));
   filter: drop-shadow(0 0 2px #a9d6e5) drop-shadow(0 0 4px #a9d6e5)
-    drop-shadow(0 0 6px #a9d6e5) drop-shadow(0 0 8px #e6e7e9)
+    drop-shadow(0 0 6px #a9d6e5) drop-shadow(0 0 8px #a9d6e5)
     drop-shadow(1px 1px 2px #000) drop-shadow(-1px -1px 2px #000);
 }
 
