@@ -36,7 +36,7 @@ const Clock_26_11_29 = () => {
   hands[2][2] = s * 6;
 
   return (
-    <main className={styles.container as string}>
+    <main className={styles.container}>
       <video
         src={backgroundVideo}
         autoPlay
@@ -44,22 +44,22 @@ const Clock_26_11_29 = () => {
         muted
         playsInline
         aria-hidden="true"
-        className={styles.backgroundVideo as string}
+        className={styles.backgroundVideo}
       />
       <img
         src={overlayImage}
         alt=""
         aria-hidden="true"
-        className={styles.overlayImage as string}
+        className={styles.overlayImage}
       />
       <SRTime time={time} />
-      <div className={styles.clockFace as string} aria-hidden="true">
+      <div className={styles.clockFace} aria-hidden="true">
         {hands.map((hand, i) => (
           <img
             key={i}
             src={hand[0]}
             alt=""
-            className={`${styles.hand as string} ${hand[1]}`}
+            className={`${styles.hand} ${hand[1]}`}
             style={{ '--rotation': `${hand[2]}deg` } as React.CSSProperties}
             aria-hidden="true"
           />
