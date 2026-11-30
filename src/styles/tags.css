@@ -5,7 +5,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   width: 97%;
   min-width: 0;
@@ -29,7 +29,10 @@
   border: 1px solid rgba(0, 0, 0, 0.44) !important;
 
   text-decoration: none;
-  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.08s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .tag-bubble:hover {
@@ -43,7 +46,6 @@
   background-color: var(--color-lab-blue-deep) !important;
   color: #30190c !important;
   background-color: rgb(210, 207, 207) !important;
-
 }
 
 /* Bubble variants */

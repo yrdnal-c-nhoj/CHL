@@ -131,7 +131,7 @@ const Home: FC = () => {
               <div className={styles.calendarItemTitle}>
                 {item.title || 'No Title'}
               </div>
-              <div className="tags-wrapper">
+              <div className="tag-wrapper">
                 {(item.tags || [])
                   .sort((a, b) => a.localeCompare(b))
                   .map((tag) => (
