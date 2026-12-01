@@ -1,5 +1,6 @@
 import SRTime from '@/components/SRTime';
-import { useClock } from '@/utils/hooks';
+import { useSmoothClock } from '@/utils/hooks';
+import { useEffect, useState } from 'react';
 
 import styles from './Clock.module.css';
 
@@ -7,8 +8,22 @@ const minuteMarks = Array.from({ length: 60 }, (_, index) => index);
 const hourMarks = Array.from({ length: 12 }, (_, index) => index);
 
 const Clock_26_12_03 = () => {
-  const time = useClock();
-  const seconds = time.getSeconds();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = (event: MediaQueryListEvent) =>
+      setPrefersReducedMotion(event.matches);
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
   const minutes = time.getMinutes() + seconds / 60;
   const hours = (time.getHours() % 12) + minutes / 60;
 

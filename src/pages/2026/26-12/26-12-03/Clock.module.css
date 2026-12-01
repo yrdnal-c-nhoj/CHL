@@ -74,7 +74,6 @@
   left: 50%;
   border-radius: 999px;
   transform-origin: 50% 100%;
-  transition: transform 180ms ease-out;
 }
 
 .hourHand {
@@ -109,10 +108,4 @@
   background: #a74737;
   box-shadow: 0 0.1rem 0.4rem rgb(0 0 0 / 28%);
   transform: translate(-50%, -50%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hand {
-    transition: none;
-  }
 }
