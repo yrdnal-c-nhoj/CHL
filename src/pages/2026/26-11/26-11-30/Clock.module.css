@@ -4,16 +4,16 @@
   height: 100dvh;
   overflow: hidden;
   display: flex;
-  /* Clock positioning:
-     - align-items: flex-start — aligns content to top of container
-     - justify-content: center — horizontally centers the clock
-     - padding-top: 15vh — positions clock in top third (15% from top)
-     On mobile (≤480px): padding-top reduced to 10vh for better positioning
-  */
   align-items: flex-start;
   justify-content: center;
-  padding-top: 15vh;
+  padding-top: 15dvh;
   background: #000;
+}
+
+.filters {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
 .backgroundVideo {
@@ -27,6 +27,13 @@
 }
 
 .clockDisplay {
+  position: relative;
+  z-index: 1;
+}
+
+.time {
+  position: relative;
+  display: inline-block;
   font:
     300 clamp(4rem, 20vw, 18rem)/1 'ClockFont_26_11_30',
     monospace;
@@ -34,33 +41,61 @@
   white-space: nowrap;
   letter-spacing: 0.09em;
   color: transparent;
-  background: linear-gradient(
-    115deg,
-    #95b178,
-    #baffc4,
-    #6c8663,
-    #719c6e,
-    #739365,
-    #556d4a,
-    #769a62,
-    #72a267,
-    #5a7557,
-    #94bf6c,
-    #6d9257,
-    #5a8963
+  background-image: linear-gradient(
+    155deg,
+    #699764 2%,
+    #94a680 16%,
+    #51944d 39%,
+    #75a47d 51%,
+    #3d9543 65%,
+    #60946a 74%,
+    #66866d 91%
   );
-  background-size: 350% 350%;
+  background-size: 260% 240%;
   background-position: 0% 50%;
   background-clip: text;
-  opacity: 0.6;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 1px #729467) drop-shadow(0 0 5px #679870)
-    drop-shadow(0 0 15px #5d9368) drop-shadow(0 8px 12px #014005);
-  animation: glassFlow 12s ease-in-out infinite;
+  filter: url(#underwaterRefraction)
+    drop-shadow(0 0 0.06em rgba(100, 130, 106, 0.9))
+    drop-shadow(0 0 0.18em rgba(87, 167, 81, 0.8))
+    drop-shadow(0 0.12em 0.1em rgba(0, 27, 38, 0.85));
+  animation: waterColor 14s ease-in-out infinite;
 }
 
-@keyframes glassFlow {
+.time::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-time);
+  color: transparent;
+  background-image:
+    linear-gradient(
+      180deg,
+      transparent 28%,
+      rgba(228, 255, 255, 0.82) 43%,
+      rgba(172, 250, 255, 0.12) 48%,
+      transparent 61%
+    ),
+    repeating-linear-gradient(
+      105deg,
+      rgba(190, 255, 252, 0.32) 0 0.035em,
+      transparent 0.035em 0.19em
+    );
+  background-size:
+    100% 220%,
+    240% 100%;
+  background-position:
+    0 100%,
+    0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.72;
+  pointer-events: none;
+  animation: causticDrift 7s ease-in-out infinite;
+}
+
+@keyframes waterColor {
   0%,
   100% {
     background-position: 0% 50%;
@@ -70,20 +105,36 @@
   }
 }
 
-@media (max-width: 480px) {
-  /* Mobile: clock slightly higher (10vh from top), larger font, tighter letter-spacing, more opaque */
-  .container {
-    padding-top: 10vh;
+@keyframes causticDrift {
+  0%,
+  100% {
+    background-position:
+      0 100%,
+      0% 50%;
   }
-  .clockDisplay {
+  50% {
+    background-position:
+      0 -20%,
+      100% 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-top: 10dvh;
+  }
+  .time {
     font-size: clamp(6rem, 28vw, 20rem);
     letter-spacing: 0.12em;
-    opacity: 0.8;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clockDisplay {
+  .backgroundVideo {
+    display: none;
+  }
+  .time,
+  .time::after {
     animation: none;
   }
 }
