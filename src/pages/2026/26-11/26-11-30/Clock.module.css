@@ -4,8 +4,15 @@
   height: 100dvh;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  /* Clock positioning:
+     - align-items: flex-start — aligns content to top of container
+     - justify-content: center — horizontally centers the clock
+     - padding-top: 15vh — positions clock in top third (15% from top)
+     On mobile (≤480px): padding-top reduced to 10vh for better positioning
+  */
+  align-items: flex-start;
   justify-content: center;
+  padding-top: 15vh;
   background: #000;
 }
 
@@ -45,22 +52,33 @@
   background-size: 350% 350%;
   background-position: 0% 50%;
   background-clip: text;
+  opacity: 0.6;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 1px 1px #729467) drop-shadow(0 0 5px #679870)
-    drop-shadow(0 0 15px rgb(93, 147, 104)) drop-shadow(0 8px 12px #014005);
+    drop-shadow(0 0 15px #5d9368) drop-shadow(0 8px 12px #014005);
   animation: glassFlow 12s ease-in-out infinite;
 }
 
 @keyframes glassFlow {
-  0% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
     background-position: 100% 50%;
   }
-  100% {
-    background-position: 0% 50%;
+}
+
+@media (max-width: 480px) {
+  /* Mobile: clock slightly higher (10vh from top), larger font, tighter letter-spacing, more opaque */
+  .container {
+    padding-top: 10vh;
+  }
+  .clockDisplay {
+    font-size: clamp(6rem, 28vw, 20rem);
+    letter-spacing: 0.12em;
+    opacity: 0.8;
   }
 }
 
