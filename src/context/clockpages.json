@@ -5588,11 +5588,16 @@
     "title": "Ganymede",
     "tags": ["moon", "satellite", "analog", "myth", "Jupiter"]
   },
-
   {
     "path": "26-11-30",
     "date": "26-11-30",
     "title": "Green Water",
     "tags": ["digital", "color", "transport", "green", "spin", "water"]
+  },
+  {
+    "path": "26-12-02",
+    "date": "26-12-02",
+    "title": "26-12-02",
+    "tags": []
   }
 ]

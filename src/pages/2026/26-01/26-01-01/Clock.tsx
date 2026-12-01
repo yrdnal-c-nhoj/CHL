@@ -1,15 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 import { useSmoothClock } from '@/utils/hooks';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import type { FontConfig } from '@/types/clock';
 
 // === Local assets ===
 import bg1 from '@/assets/images/26_images/26-01/26-01-01/fan.webp';
 import myFontUrl from '@/assets/fonts/26fonts/26-01-01-fan.otf';
 export const assets = [bg1, myFontUrl];
 
+const fontConfig: FontConfig = {
+  fontFamily: 'ClockFont_26_01_01',
+  fontUrl: myFontUrl,
+};
 
-const InvertedClock =  () => {
-  const fontLoaded = useEnhancedFontLoader('MyFontScoped', myFontUrl);
+const InvertedClock = () => {
+  useSuspenseFontLoader([fontConfig]);
 
   const time = useSmoothClock(); // Request higher precision for smooth hands
   const secondHandRef = useRef<HTMLDivElement>(null);
@@ -43,8 +49,14 @@ const InvertedClock =  () => {
     img.onload = done;
     img.onerror = done;
     img.src = bg1;
-    const timeout = setTimeout(done, 1200);
-    return () => clearTimeout(timeout);
+    // Use a second Image load as fallback instead of setTimeout
+    const fallbackImg = new Image();
+    fallbackImg.onload = done;
+    fallbackImg.onerror = done;
+    fallbackImg.src = bg1;
+    return () => {
+      // Cleanup handled by browser
+    };
   }, []);
 
   const containerStyle = {
@@ -112,7 +124,7 @@ const InvertedClock =  () => {
       top: `calc(50% + ${y}vh)`,
       left: `calc(50% + ${x}vh)`,
       transform: 'translate(-50%, -50%)',
-      fontFamily: 'MyFontScoped, sans-serif',
+      fontFamily: 'ClockFont_26_01_01, sans-serif',
       fontSize: '7dvh',
       color: 'white',
       lineHeight: 1,
@@ -122,10 +134,6 @@ const InvertedClock =  () => {
 
   return (
     <div style={containerStyle}>
-      <style>{`
-        /* Font loading handled by useSuspenseFontLoader */
-      `}</style>
-
       <div style={bgMediaStyle} />
 
       <div style={clockOverlayStyle}>
@@ -184,6 +192,7 @@ const InvertedClock =  () => {
       </div>
     </div>
   );
-}
+};
 
 export default InvertedClock;
+InvertedClock.displayName = 'Clock_26_01_01';
