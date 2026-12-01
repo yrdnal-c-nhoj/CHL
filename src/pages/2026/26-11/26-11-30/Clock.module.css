@@ -109,13 +109,13 @@
   /* Deep emerald / forest green gradient */
   background-image: linear-gradient(
     150deg,
-    #2d6b3c 0%,
-    #4a9c5e 18%,
-    #1f5c32 38%,
-    #5ab06a 52%,
-    #267a3e 68%,
-    #3d8f52 82%,
-    #1a4d2a 100%
+    #bbc7a4 0%,
+    #abcba9 18%,
+    #adb77d 38%,
+    #7fa076 52%,
+    #7db148 68%,
+    #9ec793 82%,
+    #8cb383 100%
   );
   background-size: 300% 280%;
   background-position: 0% 50%;
@@ -123,8 +123,9 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
-  filter: url(#organicRefraction) drop-shadow(0 0 0.04em rgba(60, 160, 90, 0.9))
-    drop-shadow(0 0 0.2em rgba(40, 140, 80, 0.7))
+  filter: url(#organicRefraction)
+    drop-shadow(0 0 0.04em rgba(111, 173, 129, 0.9))
+    drop-shadow(0 0 0.2em rgba(134, 185, 117, 0.7))
     drop-shadow(0 0.18em 0.15em rgba(0, 20, 15, 0.95));
 
   animation: waterColor 18s ease-in-out infinite;
@@ -167,7 +168,7 @@
   opacity: 0.75;
   pointer-events: none;
   mix-blend-mode: screen;
-  animation: causticMove 9s ease-in-out infinite;
+  animation: causticMove 6s ease-in-out infinite;
 }
 
 /* Secondary soft shimmer */
@@ -428,6 +429,20 @@
 @media (max-width: 480px) {
   .container {
     padding-top: 10dvh;
+  }
+
+  .backgroundVideo {
+    position: absolute;
+    top: 0;
+    left: -15%;
+    width: 130%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(0.7);
+    transform-origin: center;
+    z-index: 0;
+    filter: brightness(0.9) contrast(0.9) saturate(1.8) hue-rotate(55deg)
+      sepia(0.25);
   }
 
   .time {
