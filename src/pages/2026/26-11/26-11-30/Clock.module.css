@@ -6,31 +6,95 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 15dvh;
-  background: #000;
+  padding-top: 14dvh;
+  background: #001a14;
 }
 
+/* Hidden SVG filters */
 .filters {
   position: absolute;
   width: 0;
   height: 0;
 }
 
+/* Background video – much greener + deeper underwater grade */
 .backgroundVideo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: brightness(1.2) contrast(0.8) saturate(2) hue-rotate(44deg);
   object-fit: cover;
   z-index: 0;
+  filter: brightness(0.9) contrast(0.9) saturate(1.8) hue-rotate(55deg)
+    sepia(0.25);
 }
 
+/* Deep green water atmosphere + vignette + light falloff */
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 90% 80% at 50% 20%,
+      rgba(40, 120, 80, 0.15) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(0, 25, 20, 0.7) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 50, 40, 0.4) 0%,
+      transparent 25%,
+      rgba(0, 30, 25, 0.55) 70%,
+      rgba(0, 15, 12, 0.85) 100%
+    );
+}
+
+/* Soft volumetric light rays (god rays) */
+.container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -25deg,
+    transparent 0%,
+    transparent 8%,
+    rgba(120, 220, 160, 0.04) 9%,
+    rgba(100, 200, 150, 0.07) 10.5%,
+    transparent 12%,
+    transparent 22%
+  );
+  mix-blend-mode: screen;
+  animation: lightRays 22s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes lightRays {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 120px 80px;
+  }
+}
+
+/* Clock wrapper – receives large-scale wave distortion */
 .clockDisplay {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  filter: url(#deepWave);
 }
 
+/* Main time digits */
 .time {
   position: relative;
   display: inline-block;
@@ -41,58 +105,90 @@
   white-space: nowrap;
   letter-spacing: 0.09em;
   color: transparent;
+
+  /* Deep emerald / forest green gradient */
   background-image: linear-gradient(
-    155deg,
-    #699764 2%,
-    #94a680 16%,
-    #51944d 39%,
-    #75a47d 51%,
-    #3d9543 65%,
-    #60946a 74%,
-    #66866d 91%
+    150deg,
+    #2d6b3c 0%,
+    #4a9c5e 18%,
+    #1f5c32 38%,
+    #5ab06a 52%,
+    #267a3e 68%,
+    #3d8f52 82%,
+    #1a4d2a 100%
   );
-  background-size: 260% 240%;
+  background-size: 300% 280%;
   background-position: 0% 50%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: url(#underwaterRefraction)
-    drop-shadow(0 0 0.06em rgba(100, 130, 106, 0.9))
-    drop-shadow(0 0 0.18em rgba(87, 167, 81, 0.8))
-    drop-shadow(0 0.12em 0.1em rgba(0, 27, 38, 0.85));
-  animation: waterColor 14s ease-in-out infinite;
+
+  filter: url(#organicRefraction) drop-shadow(0 0 0.04em rgba(60, 160, 90, 0.9))
+    drop-shadow(0 0 0.2em rgba(40, 140, 80, 0.7))
+    drop-shadow(0 0.18em 0.15em rgba(0, 20, 15, 0.95));
+
+  animation: waterColor 18s ease-in-out infinite;
 }
 
+/* Primary moving caustic light (organic, not linear) */
 .time::after {
+  content: attr(data-time);
   position: absolute;
   inset: 0;
-  content: attr(data-time);
   color: transparent;
   background-image:
-    linear-gradient(
-      180deg,
-      transparent 28%,
-      rgba(228, 255, 255, 0.82) 43%,
-      rgba(172, 250, 255, 0.12) 48%,
-      transparent 61%
+    radial-gradient(
+      ellipse 80% 40% at 50% 60%,
+      rgba(180, 255, 200, 0.85) 0%,
+      rgba(120, 240, 180, 0.3) 30%,
+      transparent 70%
     ),
-    repeating-linear-gradient(
-      105deg,
-      rgba(190, 255, 252, 0.32) 0 0.035em,
-      transparent 0.035em 0.19em
+    radial-gradient(
+      ellipse 60% 30% at 30% 40%,
+      rgba(160, 255, 190, 0.5) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 50% 25% at 70% 55%,
+      rgba(140, 250, 180, 0.4) 0%,
+      transparent 55%
     );
   background-size:
-    100% 220%,
-    240% 100%;
+    180% 200%,
+    220% 180%,
+    200% 160%;
   background-position:
-    0 100%,
-    0% 50%;
+    0% 80%,
+    20% 40%,
+    80% 60%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  opacity: 0.72;
+  opacity: 0.75;
   pointer-events: none;
-  animation: causticDrift 7s ease-in-out infinite;
+  mix-blend-mode: screen;
+  animation: causticMove 9s ease-in-out infinite;
+}
+
+/* Secondary soft shimmer */
+.time::before {
+  content: attr(data-time);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: radial-gradient(
+    circle at 40% 50%,
+    rgba(200, 255, 220, 0.35) 0%,
+    transparent 50%
+  );
+  background-size: 250% 250%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.5;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  animation: shimmer 14s ease-in-out infinite;
 }
 
 @keyframes waterColor {
@@ -100,32 +196,243 @@
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
 }
 
-@keyframes causticDrift {
+@keyframes causticMove {
   0%,
   100% {
     background-position:
-      0 100%,
-      0% 50%;
+      0% 80%,
+      20% 40%,
+      80% 60%;
+    opacity: 0.7;
   }
-  50% {
+
+  33% {
     background-position:
-      0 -20%,
-      100% 50%;
+      40% 20%,
+      70% 70%,
+      10% 30%;
+    opacity: 0.9;
+  }
+
+  66% {
+    background-position:
+      90% 60%,
+      30% 10%,
+      60% 80%;
+    opacity: 0.65;
   }
 }
 
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 30% 40%;
+    opacity: 0.4;
+  }
+
+  50% {
+    background-position: 70% 60%;
+    opacity: 0.65;
+  }
+}
+
+/* ========== BUBBLES ========== */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(220, 255, 240, 0.55),
+    rgba(140, 220, 180, 0.15) 50%,
+    transparent 70%
+  );
+  box-shadow:
+    inset 0 0 6px rgba(200, 255, 230, 0.4),
+    0 0 4px rgba(100, 200, 150, 0.3);
+  animation: rise linear infinite;
+  opacity: 0;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Individual bubble variations (injected via style or classes) */
+.bubble:nth-child(1) {
+  left: 8%;
+  width: 9px;
+  height: 9px;
+  --drift: 18px;
+  animation-duration: 11s;
+  animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+  left: 18%;
+  width: 5px;
+  height: 5px;
+  --drift: -12px;
+  animation-duration: 14s;
+  animation-delay: 1.2s;
+}
+
+.bubble:nth-child(3) {
+  left: 27%;
+  width: 14px;
+  height: 14px;
+  --drift: 25px;
+  animation-duration: 9s;
+  animation-delay: 0.5s;
+}
+
+.bubble:nth-child(4) {
+  left: 39%;
+  width: 7px;
+  height: 7px;
+  --drift: -8px;
+  animation-duration: 13s;
+  animation-delay: 2.1s;
+}
+
+.bubble:nth-child(5) {
+  left: 48%;
+  width: 11px;
+  height: 11px;
+  --drift: 15px;
+  animation-duration: 10.5s;
+  animation-delay: 0.8s;
+}
+
+.bubble:nth-child(6) {
+  left: 57%;
+  width: 6px;
+  height: 6px;
+  --drift: -20px;
+  animation-duration: 15s;
+  animation-delay: 3s;
+}
+
+.bubble:nth-child(7) {
+  left: 66%;
+  width: 16px;
+  height: 16px;
+  --drift: 10px;
+  animation-duration: 8.5s;
+  animation-delay: 1.5s;
+}
+
+.bubble:nth-child(8) {
+  left: 74%;
+  width: 8px;
+  height: 8px;
+  --drift: -15px;
+  animation-duration: 12s;
+  animation-delay: 0.3s;
+}
+
+.bubble:nth-child(9) {
+  left: 83%;
+  width: 5px;
+  height: 5px;
+  --drift: 22px;
+  animation-duration: 16s;
+  animation-delay: 2.4s;
+}
+
+.bubble:nth-child(10) {
+  left: 91%;
+  width: 12px;
+  height: 12px;
+  --drift: -6px;
+  animation-duration: 11.5s;
+  animation-delay: 1s;
+}
+
+.bubble:nth-child(11) {
+  left: 12%;
+  width: 4px;
+  height: 4px;
+  --drift: 30px;
+  animation-duration: 17s;
+  animation-delay: 4s;
+}
+
+.bubble:nth-child(12) {
+  left: 33%;
+  width: 10px;
+  height: 10px;
+  --drift: -18px;
+  animation-duration: 10s;
+  animation-delay: 2.8s;
+}
+
+.bubble:nth-child(13) {
+  left: 52%;
+  width: 7px;
+  height: 7px;
+  --drift: 12px;
+  animation-duration: 13.5s;
+  animation-delay: 0.7s;
+}
+
+.bubble:nth-child(14) {
+  left: 71%;
+  width: 15px;
+  height: 15px;
+  --drift: -25px;
+  animation-duration: 9.5s;
+  animation-delay: 3.5s;
+}
+
+.bubble:nth-child(15) {
+  left: 88%;
+  width: 6px;
+  height: 6px;
+  --drift: 8px;
+  animation-duration: 14.5s;
+  animation-delay: 1.8s;
+}
+
+/* Responsive */
 @media (max-width: 480px) {
   .container {
     padding-top: 10dvh;
   }
+
   .time {
-    font-size: clamp(6rem, 28vw, 20rem);
-    letter-spacing: 0.12em;
+    font-size: clamp(5.5rem, 26vw, 18rem);
+    letter-spacing: 0.11em;
   }
 }
 
@@ -133,8 +440,22 @@
   .backgroundVideo {
     display: none;
   }
+
   .time,
-  .time::after {
-    animation: none;
+  .time::after,
+  .time::before,
+  .clockDisplay,
+  .bubble,
+  .container::after {
+    animation: none !important;
+  }
+
+  .clockDisplay,
+  .time {
+    filter: none !important;
+  }
+
+  .bubbles {
+    display: none;
   }
 }
