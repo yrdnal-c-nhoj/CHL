@@ -1,0 +1,118 @@
+.container {
+  position: relative;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(64 83 105 / 35%), transparent 58%),
+    #101a28;
+}
+
+.clockFace {
+  position: relative;
+  width: min(82vmin, 42rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: clamp(0.4rem, 1.4vmin, 1rem) solid #b7975a;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 73%,
+      #e8dcc2 73.5% 75%,
+      transparent 75.5%
+    ),
+    radial-gradient(circle at 35% 28%, #fffef9, #eee4d0 78%, #d2c4a8);
+  box-shadow:
+    0 2vmin 6vmin rgb(0 0 0 / 45%),
+    inset 0 0 0 0.25rem rgb(255 255 255 / 55%),
+    inset 0 0 2rem rgb(71 54 28 / 14%);
+}
+
+.tick,
+.hourSlot {
+  position: absolute;
+  inset: 0;
+}
+
+.tick::before {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: clamp(0.08rem, 0.22vmin, 0.14rem);
+  height: 2.2%;
+  border-radius: 999px;
+  background: #556171;
+  content: '';
+  transform: translateX(-50%);
+}
+
+.hourTick::before {
+  top: 2.6%;
+  width: clamp(0.14rem, 0.38vmin, 0.22rem);
+  height: 4.3%;
+  background: #29394c;
+}
+
+.numeral {
+  position: absolute;
+  top: 13.5%;
+  left: 50%;
+  color: #29394c;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 3.6vmin, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  transform-origin: center;
+}
+
+.hand {
+  position: absolute;
+  z-index: 2;
+  bottom: 50%;
+  left: 50%;
+  border-radius: 999px;
+  transform-origin: 50% 100%;
+  transition: transform 180ms ease-out;
+}
+
+.hourHand {
+  width: clamp(0.3rem, 1vmin, 0.55rem);
+  height: 25%;
+  background: #26384d;
+  box-shadow: 0 0.15rem 0.3rem rgb(0 0 0 / 22%);
+}
+
+.minuteHand {
+  width: clamp(0.2rem, 0.65vmin, 0.36rem);
+  height: 35%;
+  background: #35485e;
+}
+
+.secondHand {
+  z-index: 3;
+  width: clamp(0.09rem, 0.3vmin, 0.16rem);
+  height: 39%;
+  background: #a74737;
+}
+
+.centerPin {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: clamp(0.65rem, 1.8vmin, 1rem);
+  aspect-ratio: 1;
+  border: 0.15rem solid #f4ead7;
+  border-radius: 50%;
+  background: #a74737;
+  box-shadow: 0 0.1rem 0.4rem rgb(0 0 0 / 28%);
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    transition: none;
+  }
+}
