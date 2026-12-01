@@ -4,15 +4,41 @@
   height: 100dvh;
   overflow: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background: #000;
   color: #fff;
+  isolation: isolate;
+  background-image: var(--background-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.content {
-  font-family: monospace, sans-serif;
-  font-size: clamp(2rem, 15vw, 12rem);
+.clockDisplay {
+  position: relative;
+  z-index: 2;
+  font-family: 'ClockFont_26_11_30', monospace;
+  font-size: clamp(4rem, 20vw, 18rem);
+  font-weight: 300;
   line-height: 1;
-  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+
+.time {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(0, 0, 0, 0.8),
+    0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.separator {
+  opacity: 0.4;
 }

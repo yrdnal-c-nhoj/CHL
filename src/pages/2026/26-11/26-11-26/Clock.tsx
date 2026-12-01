@@ -32,6 +32,7 @@ const Clock_26_11_26 = () => {
         loop
         muted
         playsInline
+        preload="auto"
         aria-hidden="true"
         className={styles.backgroundVideo}
       />
