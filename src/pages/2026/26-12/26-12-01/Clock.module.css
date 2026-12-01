@@ -27,7 +27,7 @@
 
   background-image: var(--bg-image);
   background-size: contain;
-  background-position: calc(50% + 3vw) center;
+  background-position: calc(50% + 4vw) center;
   background-repeat: no-repeat;
 
   z-index: 2;
