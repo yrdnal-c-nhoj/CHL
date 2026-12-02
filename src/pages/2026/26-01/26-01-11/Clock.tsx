@@ -3,6 +3,7 @@ import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo } from 'react';
+import styles from './Clock.module.css';
 
 import bg2 from '@/assets/images/26_images/26-01/26-01-11/flam4.webp';
 import bg1 from '@/assets/images/26_images/26-01/26-01-11/flaa.webp';
@@ -90,34 +91,37 @@ const Clock_26_01_11 = () => {
   }, [time]);
 
   return (
-    <main className="container">
-      <div className="background">
+    <main className={styles.container}>
+      <div className={styles.background}>
         <div
-          className="bgLayer bgLayer--1"
+          className={`${styles.bgLayer} ${styles['bgLayer--1']}`}
           style={{ '--bg-image': `url(${bg2})` }}
         />
         <div
-          className="bgLayer bgLayer--2"
+          className={`${styles.bgLayer} ${styles['bgLayer--2']}`}
           style={{ '--bg-image': `url(${bg1})` }}
         />
       </div>
 
-      <div className="clockFace" style={{ '--clock-size': CONFIG.clockSize }}>
+      <div
+        className={styles.clockFace}
+        style={{ '--clock-size': CONFIG.clockSize }}
+      >
         {NUMERAL_POSITIONS.map((p, i) => (
           <div
             key={i}
-            className="numeral"
+            className={styles.numeral}
             style={{ left: `${p.x}%`, top: `${p.y}%` }}
           >
             {p.text}
           </div>
         ))}
 
-        <div className="hands">
+        <div className={styles.hands}>
           {HAND_CONFIG.map((hand, i) => (
             <img
               key={i}
-              className="hand"
+              className={styles.hand}
               src={hand.img}
               alt=""
               draggable={false}
