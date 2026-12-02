@@ -23,6 +23,7 @@
   background-position: calc(50% + 4vw) center;
   background-repeat: no-repeat;
   z-index: 2;
+  filter: drop-shadow(0 0 1vmin #ff3333) drop-shadow(0 0 2vmin #ff3333);
   pointer-events: none;
 }
 
@@ -70,7 +71,7 @@
   --hand-width: 0.9vmin;
   --hand-height: 12vmin;
   background-color: var(--hour-hand-color);
-  box-shadow: 0 0 4px rgba(255, 51, 51, 0.8);
+  box-shadow: 0 0 1vmin rgba(255, 51, 51, 0.8);
 }
 
 /* Minute Hand */
@@ -78,7 +79,7 @@
   --hand-width: 0.8vmin;
   --hand-height: 21vmin;
   background-color: var(--minute-hand-color);
-  box-shadow: 0 0 4px rgba(255, 51, 51, 0.8);
+  box-shadow: 0 0 1vmin rgba(255, 51, 51, 0.8);
 }
 
 /* Second Hand */
@@ -86,7 +87,7 @@
   --hand-width: 0.4vmin;
   --hand-height: 21vmin;
   background-color: var(--second-hand-color);
-  box-shadow: 0 0 4px rgba(255, 51, 51, 0.8);
+  box-shadow: 0 0 1vmin rgba(255, 51, 51, 0.8);
 }
 
 /* Screen Reader Only */
