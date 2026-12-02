@@ -2,7 +2,6 @@ import SRTime from '@/components/SRTime';
 import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
-import { useState, useEffect } from 'react';
 
 import skyVideo from '@/assets/images/26_images/26-12/26-12-02/sky.webm';
 import font from '@/assets/fonts/26fonts/26-12-02.ttf?url';
@@ -19,46 +18,46 @@ const fontConfig: FontConfig = {
 const Clock_26_12_02 = () => {
   useSuspenseFontLoader([fontConfig]);
 
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  const time = useSmoothClock(16);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (e: MediaQueryListEvent) =>
-      setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
+  const hours = time.getHours();
+  const minutes = time.getMinutes();
+  const seconds = time.getSeconds();
 
-  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const hour12 = hours % 12 || 12;
+  const period = hours >= 12 ? 'PM' : 'AM';
 
-  const h = time.getHours();
-  const m = time.getMinutes();
-  const s = time.getSeconds();
-  const hour12 = h % 12 || 12;
-  const ap = h >= 12 ? 'PM' : 'AM';
+  const digits = [
+    hour12.toString().padStart(2, '0'),
+    minutes.toString().padStart(2, '0'),
+    seconds.toString().padStart(2, '0'),
+    period,
+  ];
 
   return (
     <main className={styles.container}>
       <video
+        className={styles.backgroundVideo}
         src={skyVideo}
         autoPlay
-        loop
         muted
+        loop
         playsInline
+        preload="auto"
         aria-hidden="true"
-        className={styles.backgroundVideo}
+        tabIndex={-1}
       />
-      <div className={styles.clockWrapper} aria-hidden="true">
-        <div className={styles.digitalClock}>
-          <div>{hour12.toString().padStart(2, '0')}</div>
-          <div>{m.toString().padStart(2, '0')}</div>
-          <div>{s.toString().padStart(2, '0')}</div>
-          <div>{ap}</div>
+
+      <div className={styles.clockPosition}>
+        <div className={styles.digitalClock} aria-hidden="true">
+          {digits.map((value, index) => (
+            <div className={styles.timeRow} key={index}>
+              {value}
+            </div>
+          ))}
         </div>
       </div>
+
       <SRTime time={time} />
     </main>
   );
