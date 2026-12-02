@@ -1,0 +1,99 @@
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bgLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+.bgLayer--1 {
+  filter: hue-rotate(-40deg) saturate(0.7);
+  opacity: 0.5;
+  z-index: 5;
+}
+
+.bgLayer--2 {
+  filter: brightness(1.7) contrast(0.8) hue-rotate(-40deg);
+  z-index: 6;
+}
+
+.clockFace {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--clock-size);
+  height: var(--clock-size);
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.numeral {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fc8eac;
+  opacity: 0.5;
+  font-family: 'ClockFont_26_01_11', serif;
+  font-size: 31dvh;
+  text-shadow:
+    -4dvh -4dvh 0 #3b020652,
+    4dvh 4dvh 0 #f5e5e8a8;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hands {
+  position: absolute;
+  inset: 0;
+}
+
+.hand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: var(--hand-height);
+  width: auto;
+  z-index: var(--hand-zindex);
+  transform-origin: bottom center;
+  transform: translate(-50%, -100%) scaleX(var(--hand-flip))
+    rotate(var(--hand-rotation));
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 1) 50%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 1) 50%
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    will-change: auto;
+  }
+}
