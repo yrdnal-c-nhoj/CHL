@@ -1,12 +1,11 @@
-import { useState, useEffect, useRef } from 'react';
-import { useSmoothClock } from '@/utils/hooks/useSmoothClock';
+import { useState, useEffect } from 'react';
+import { useSmoothClock } from '@/utils/hooks';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import myFontWoff2 from '@/assets/fonts/25fonts/25-08-01-zod.ttf';
 import bg1 from '@/assets/images/25_images/25-08/25-08-01/stars.webp';
 import bg2 from '@/assets/images/25_images/25-08/25-08-01/zod.gif';
 import htmlLogo from '@/assets/images/25_images/25-08/25-08-01/st.gif';
 export const assets = [myFontWoff2, bg1, bg2, htmlLogo];
-
 
 const romanNumerals = [
   'l',
@@ -23,7 +22,7 @@ const romanNumerals = [
   'k',
 ];
 
-const AnalogClock =  () => {
+const AnalogClock = () => {
   const time = useSmoothClock();
   const [numerals, setNumerals] = useState(
     romanNumerals.map(() => ({
@@ -33,9 +32,6 @@ const AnalogClock =  () => {
       scale: 1 + Math.random() * 0.5,
     })),
   );
-
-  const numeralsRef = useRef(numerals);
-  numeralsRef.current = numerals;
 
   // Standardized font loading with font-display: swap to avoid FOUC
   const fontConfigs = [
@@ -52,7 +48,7 @@ const AnalogClock =  () => {
 
   useEffect(() => {
     let animationFrameId;
-    const updateAngles =  () => {
+    const updateAngles = () => {
       setNumerals((prev) =>
         prev.map((num) => ({
           ...num,
@@ -66,27 +62,6 @@ const AnalogClock =  () => {
   }, []);
 
   useEffect(() => {
-    const timers = [];
-    romanNumerals.forEach((_, i) => {
-      const changeSpeedRandomly =  () => {
-        setNumerals((prev) => {
-          const newNumerals = [...prev];
-          const current = newNumerals[i];
-          let newSpeed = current.speed + (Math.random() - 0.5) * 0.06;
-          newSpeed = Math.min(0.1, Math.max(0.005, newSpeed));
-          newNumerals[i] = { ...current, speed: newSpeed };
-          return newNumerals;
-        });
-        timers[i] = setTimeout(changeSpeedRandomly, 100 + Math.random() * 900);
-      };
-      timers[i] = setTimeout(changeSpeedRandomly, 100 + Math.random() * 900);
-    });
-    return () => {
-      timers.forEach((t) => clearTimeout(t));
-    };
-  }, []);
-
-  useEffect(() => {
     const originalStyle = {
       backgroundImage: document.body.style.backgroundImage,
       backgroundSize: document.body.style.backgroundSize,
@@ -95,9 +70,6 @@ const AnalogClock =  () => {
       margin: document.body.style.margin,
       padding: document.body.style.padding,
       height: document.body.style.height,
-      display: document.body.style.display,
-      justifyContent: document.body.style.justifyContent,
-      alignItems: document.body.style.alignItems,
     };
 
     document.body.style.backgroundImage = `url(${bg1})`;
@@ -107,9 +79,6 @@ const AnalogClock =  () => {
     document.body.style.margin = '0';
     document.body.style.padding = '0';
     document.body.style.height = '100dvh';
-    document.body.style.display = 'flex';
-    document.body.style.justifyContent = 'center';
-    document.body.style.alignItems = 'center';
 
     const styleSheet = document.createElement('style');
     styleSheet.textContent = `
@@ -223,91 +192,89 @@ const AnalogClock =  () => {
 
   return (
     <div
-        style={{
-          ...wrapperStyle,
-          opacity: fontsLoaded ? 1 : 0,
-          transition: 'opacity 0.35s ease',
-          fontFamily: fontsLoaded ? 'MyCustomFont, sans-serif' : 'sans-serif',
-        }}
-      >
-        <div style={containerStyle}>
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              backgroundImage: `url(${bg1})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              borderRadius: '50%',
-              zIndex: 0,
+      style={{
+        ...wrapperStyle,
+        opacity: fontsLoaded ? 1 : 0,
+        transition: 'opacity 0.35s ease',
+        fontFamily: fontsLoaded ? 'MyCustomFont, sans-serif' : 'sans-serif',
+      }}
+    >
+      <div style={containerStyle}>
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            backgroundImage: `url(${bg1})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            borderRadius: '50%',
+            zIndex: 0,
 
-              filter: 'hue-rotate(120deg)',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              backgroundImage: `url(${bg2})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              borderRadius: '50%',
-              zIndex: 1,
-            }}
-          />
+            filter: 'hue-rotate(120deg)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            backgroundImage: `url(${bg2})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            borderRadius: '50%',
+            zIndex: 1,
+          }}
+        />
 
-          <img
-            decoding="async"
-            loading="lazy"
-            src={htmlLogo}
-            alt="HTML Logo"
-            className="html-image"
-          />
+        <img
+          decoding="async"
+          loading="lazy"
+          src={htmlLogo}
+          alt="HTML Logo"
+          className="html-image"
+        />
 
-          <div style={centerDotStyle} />
-          <div style={handStyle('0.25rem', '4rem', '#556389FF', hourDeg, 5)} />
-          <div
-            style={handStyle('0.15rem', '5rem', '#3E5E6DFF', minuteDeg, 5)}
-          />
+        <div style={centerDotStyle} />
+        <div style={handStyle('0.25rem', '4rem', '#556389FF', hourDeg, 5)} />
+        <div style={handStyle('0.15rem', '5rem', '#3E5E6DFF', minuteDeg, 5)} />
 
-          {romanNumerals.map((numeral, index) => {
-            const centerX = 0;
-            const centerY = 0;
+        {romanNumerals.map((numeral, index) => {
+          const centerX = 0;
+          const centerY = 0;
 
-            const offset = 20; // <-- increase this number to move numerals further out
-            const radius = numerals[index].radius + offset;
+          const offset = 20; // <-- increase this number to move numerals further out
+          const radius = numerals[index].radius + offset;
 
-            const x =
-              centerX +
-              Math.cos((numerals[index].angle * Math.PI) / 180) * radius;
-            const y =
-              centerY -
-              Math.sin((numerals[index].angle * Math.PI) / 180) * radius;
+          const x =
+            centerX +
+            Math.cos((numerals[index].angle * Math.PI) / 180) * radius;
+          const y =
+            centerY -
+            Math.sin((numerals[index].angle * Math.PI) / 180) * radius;
 
-            return (
-              <div
-                key={numeral}
-                className="numeral"
-                style={{
-                  left: `calc(30% + ${x}px)`,
-                  top: `calc(50% + ${y}px)`,
-                  transform: `translate(-50%, -50%) scale(${numerals[index].scale})`,
-                  transformOrigin: 'center center',
-                }}
-              >
-                {numeral}
-              </div>
-            );
-          })}
-        </div>
+          return (
+            <div
+              key={numeral}
+              className="numeral"
+              style={{
+                left: `calc(30% + ${x}px)`,
+                top: `calc(50% + ${y}px)`,
+                transform: `translate(-50%, -50%) scale(${numerals[index].scale})`,
+                transformOrigin: 'center center',
+              }}
+            >
+              {numeral}
+            </div>
+          );
+        })}
       </div>
+    </div>
   );
-}
+};
 
 export default AnalogClock;
