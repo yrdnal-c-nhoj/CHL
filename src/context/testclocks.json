@@ -184,10 +184,7 @@
       "analog",
       "cold",
       "day-and-night",
-      "dry",
-      "earth",
       "ice",
-      "nature",
       "snow",
       "spin"
     ]
@@ -2570,9 +2567,7 @@
     "title": "Analemma",
     "tags": [
       "ampm",
-      "day",
       "digital",
-      "fast",
       "geometry",
       "move",
       "sky",
@@ -4843,7 +4838,7 @@
     "path": "26-08-14",
     "date": "26-08-14",
     "title": "Angel",
-    "tags": ["body", "digital", "float", "fly", "sky", "string", "up-and-down"]
+    "tags": ["body", "digital", "float", "fly", "sky", "string"]
   },
   {
     "path": "26-08-15",

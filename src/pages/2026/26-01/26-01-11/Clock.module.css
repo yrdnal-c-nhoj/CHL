@@ -26,7 +26,7 @@
 .bgLayer--1 {
   filter: hue-rotate(-40deg) saturate(0.7);
   opacity: 0.5;
-  z-index: 5;
+  z-index: 7;
 }
 
 .bgLayer--2 {

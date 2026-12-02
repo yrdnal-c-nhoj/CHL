@@ -184,10 +184,7 @@
       "analog",
       "cold",
       "day-and-night",
-      "dry",
-      "earth",
       "ice",
-      "nature",
       "snow",
       "spin"
     ]
@@ -2570,9 +2567,7 @@
     "title": "Analemma",
     "tags": [
       "ampm",
-      "day",
       "digital",
-      "fast",
       "geometry",
       "move",
       "sky",
@@ -4843,13 +4838,13 @@
     "path": "26-08-14",
     "date": "26-08-14",
     "title": "Angel",
-    "tags": ["body", "digital", "float", "fly", "sky", "string", "up-and-down"]
+    "tags": ["body", "digital", "float", "fly", "sky", "string"]
   },
   {
     "path": "26-08-15",
     "date": "26-08-15",
     "title": "Yellow Numbers",
-    "tags": ["analog", "color", "image-free", "yellow"]
+    "tags": ["analog", "color", "image-free", "numbers", "yellow"]
   },
   {
     "path": "26-08-16",
@@ -5400,7 +5395,7 @@
     "path": "26-11-02",
     "date": "26-11-02",
     "title": "Orange Numbers",
-    "tags": ["color", "digital", "image-free", "orange"]
+    "tags": ["color", "digital", "image-free", "numbers", "orange"]
   },
   {
     "path": "26-11-03",
@@ -5586,25 +5581,30 @@
     "path": "26-11-29",
     "date": "26-11-29",
     "title": "Ganymede",
-    "tags": ["moon", "satellite", "analog", "myth", "Jupiter"]
+    "tags": ["Jupiter", "analog", "moon", "myth", "satellite"]
   },
   {
     "path": "26-11-30",
     "date": "26-11-30",
     "title": "Green Water",
-    "tags": ["digital", "color", "transport", "green", "spin", "water"]
+    "tags": ["color", "digital", "green", "spin", "transport", "water"]
   },
   {
     "path": "26-12-01",
     "date": "26-12-01",
     "title": "Model Eye",
-    "tags": ["analog", "eye", "glass", "see", "Kubrick", "screen"]
+    "tags": ["Kubrick", "analog", "eye", "glass", "screen", "see"]
   },
-
   {
     "path": "26-12-02",
     "date": "26-12-02",
     "title": "Cumulonimbus",
     "tags": ["air", "clouds", "day", "digital", "sky"]
+  },
+  {
+    "path": "26-12-03",
+    "date": "26-12-03",
+    "title": "Classic Analog",
+    "tags": ["analog", "classic", "dial", "hands"]
   }
 ]
