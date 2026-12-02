@@ -4849,7 +4849,7 @@
     "path": "26-08-15",
     "date": "26-08-15",
     "title": "Yellow Numbers",
-    "tags": ["analog", "numbers", "color", "image-free", "yellow"]
+    "tags": ["analog", "color", "image-free", "numbers", "yellow"]
   },
   {
     "path": "26-08-16",
@@ -5400,7 +5400,7 @@
     "path": "26-11-02",
     "date": "26-11-02",
     "title": "Orange Numbers",
-    "tags": ["color", "numbers", "digital", "image-free", "orange"]
+    "tags": ["color", "digital", "image-free", "numbers", "orange"]
   },
   {
     "path": "26-11-03",
@@ -5586,24 +5586,25 @@
     "path": "26-11-29",
     "date": "26-11-29",
     "title": "Ganymede",
-    "tags": ["moon", "satellite", "analog", "myth", "Jupiter"]
+    "tags": ["Jupiter", "analog", "moon", "myth", "satellite"]
   },
   {
     "path": "26-11-30",
     "date": "26-11-30",
     "title": "Green Water",
-    "tags": ["digital", "color", "transport", "green", "spin", "water"]
+    "tags": ["color", "digital", "green", "spin", "transport", "water"]
   },
   {
     "path": "26-12-01",
     "date": "26-12-01",
     "title": "Model Eye",
-    "tags": ["analog", "eye", "glass", "see", "Kubrick", "screen"]
+    "tags": ["Kubrick", "analog", "eye", "glass", "screen", "see"]
   },
   {
     "path": "26-12-02",
     "date": "26-12-02",
-    "title": "Cumulonimbus"
+    "title": "Cumulonimbus",
+    "tags": ["air", "clouds", "day", "digital", "sky"]
   },
   {
     "path": "26-12-03",

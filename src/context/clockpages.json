@@ -5599,5 +5599,12 @@
     "date": "26-12-01",
     "title": "Model Eye",
     "tags": ["analog", "eye", "glass", "see", "Kubrick", "screen"]
+  },
+
+  {
+    "path": "26-12-02",
+    "date": "26-12-02",
+    "title": "Cumulonimbus",
+    "tags": ["air", "clouds", "day", "digital", "sky"]
   }
 ]
