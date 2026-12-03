@@ -70,18 +70,6 @@
   z-index: 4;
 }
 
-.starsImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  z-index: 10;
-  opacity: 0.6;
-  filter: saturate(10) contrast(0.9) brightness(2);
-  pointer-events: none;
-}
-
 @media (max-width: 480px) {
   .backgroundVideo {
     object-fit: contain;

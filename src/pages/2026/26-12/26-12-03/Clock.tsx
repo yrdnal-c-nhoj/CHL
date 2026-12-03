@@ -6,13 +6,19 @@ import saphVideo from '@/assets/images/26_images/26-12/26-12-03/saph.mp4';
 import hourHandImg from '@/assets/images/26_images/26-12/26-12-03/hour.webp';
 import minuteHandImg from '@/assets/images/26_images/26-12/26-12-03/minute.webp';
 import secondHandImg from '@/assets/images/26_images/26-12/26-12-03/second.webp';
+import starsImg from '@/assets/images/26_images/26-12/26-12-03/stars.webp';
 
-export const assets = [saphVideo, hourHandImg, minuteHandImg, secondHandImg];
+export const assets = [
+  saphVideo,
+  hourHandImg,
+  minuteHandImg,
+  secondHandImg,
+  starsImg,
+];
 
 import styles from './Clock.module.css';
 
 const minuteMarks = Array.from({ length: 60 }, (_, index) => index);
-const hourMarks = Array.from({ length: 12 }, (_, index) => index);
 
 const Clock_26_12_03 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -52,6 +58,13 @@ const Clock_26_12_03 = () => {
         aria-hidden="true"
       />
 
+      <img
+        className={styles.starsOverlay}
+        src={starsImg}
+        alt=""
+        aria-hidden="true"
+      />
+
       <SRTime time={time} />
       <div className={styles.clockFace} aria-hidden="true">
         {minuteMarks.map((mark) => (
@@ -61,26 +74,6 @@ const Clock_26_12_03 = () => {
             style={{ transform: `rotate(${mark * 6}deg)` }}
           />
         ))}
-
-        {hourMarks.map((mark) => {
-          const angle = mark * 30;
-          const hour = mark === 0 ? 12 : mark;
-
-          return (
-            <span
-              key={hour}
-              className={styles.hourSlot}
-              style={{ transform: `rotate(${angle}deg)` }}
-            >
-              <span
-                className={styles.numeral}
-                style={{ transform: `translateX(-50%) rotate(${-angle}deg)` }}
-              >
-                {hour}
-              </span>
-            </span>
-          );
-        })}
 
         {hands.map(({ className, angle, img }) => (
           <span

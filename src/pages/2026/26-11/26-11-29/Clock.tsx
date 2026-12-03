@@ -7,7 +7,6 @@ import overlayImage from '@/assets/images/26_images/26-11/26-11-29/ganymede.webp
 import hourHandImg from '@/assets/images/26_images/26-11/26-11-29/hour.webp';
 import minuteHandImg from '@/assets/images/26_images/26-11/26-11-29/minute.webp';
 import secondHandImg from '@/assets/images/26_images/26-11/26-11-29/second.webp';
-import starsImage from '@/assets/images/26_images/26-11/26-11-29/stars.webp';
 
 export const assets = [
   backgroundVideo,
@@ -15,7 +14,6 @@ export const assets = [
   hourHandImg,
   minuteHandImg,
   secondHandImg,
-  starsImage,
 ];
 
 type Hand = [string, string, number];
@@ -67,12 +65,6 @@ const Clock_26_11_29 = () => {
           />
         ))}
       </div>
-      <img
-        src={starsImage}
-        alt=""
-        aria-hidden="true"
-        className={styles.starsImage}
-      />
     </main>
   );
 };
