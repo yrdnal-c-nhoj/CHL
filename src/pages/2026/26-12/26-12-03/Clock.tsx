@@ -2,6 +2,13 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useEffect, useState } from 'react';
 
+import saphVideo from '@/assets/images/26_images/26-12/26-12-03/saph.mp4';
+import hourHandImg from '@/assets/images/26_images/26-12/26-12-03/hour.webp';
+import minuteHandImg from '@/assets/images/26_images/26-12/26-12-03/minute.webp';
+import secondHandImg from '@/assets/images/26_images/26-12/26-12-03/second.webp';
+
+export const assets = [saphVideo, hourHandImg, minuteHandImg, secondHandImg];
+
 import styles from './Clock.module.css';
 
 const minuteMarks = Array.from({ length: 60 }, (_, index) => index);
@@ -28,13 +35,23 @@ const Clock_26_12_03 = () => {
   const hours = (time.getHours() % 12) + minutes / 60;
 
   const hands = [
-    { className: styles.hourHand, angle: hours * 30 },
-    { className: styles.minuteHand, angle: minutes * 6 },
-    { className: styles.secondHand, angle: seconds * 6 },
+    { className: styles.hourHand, angle: hours * 30, img: hourHandImg },
+    { className: styles.minuteHand, angle: minutes * 6, img: minuteHandImg },
+    { className: styles.secondHand, angle: seconds * 6, img: secondHandImg },
   ];
 
   return (
     <main className={styles.container}>
+      <video
+        className={styles.backgroundVideo}
+        src={saphVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
+
       <SRTime time={time} />
       <div className={styles.clockFace} aria-hidden="true">
         {minuteMarks.map((mark) => (
@@ -65,15 +82,20 @@ const Clock_26_12_03 = () => {
           );
         })}
 
-        {hands.map(({ className, angle }) => (
+        {hands.map(({ className, angle, img }) => (
           <span
             key={className}
             className={`${styles.hand} ${className}`}
             style={{ transform: `translateX(-50%) rotate(${angle}deg)` }}
-          />
+          >
+            <img
+              className={styles.handImage}
+              src={img}
+              alt=""
+              draggable={false}
+            />
+          </span>
         ))}
-
-        <span className={styles.centerPin} />
       </div>
     </main>
   );
