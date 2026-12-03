@@ -27,7 +27,7 @@
   object-fit: cover;
   z-index: 9;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.2;
   filter: saturate(1.8) contrast(2.2) brightness(1.2);
   mix-blend-mode: screen;
 }
