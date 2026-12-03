@@ -80,40 +80,23 @@
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(0);
-  width: 20vmin;
+  width: 25vmin;
   height: auto;
   pointer-events: none;
   visibility: visible;
 }
 
 .hourHand {
-  width: clamp(0.3rem, 1vmin, 0.55rem);
   height: 10%;
 }
 
 .minuteHand {
-  width: clamp(0.2rem, 0.65vmin, 0.36rem);
-  height: 35%;
+  height: 20%;
 }
 
 .secondHand {
   z-index: 3;
-  width: clamp(0.09rem, 0.3vmin, 0.16rem);
-  height: 39%;
-}
-
-.centerPin {
-  position: absolute;
-  z-index: 4;
-  top: 50%;
-  left: 50%;
-  width: clamp(0.65rem, 1.8vmin, 1rem);
-  aspect-ratio: 1;
-  border: 0.15rem solid #f4ead7;
-  border-radius: 50%;
-  background: #a74737;
-  box-shadow: 0 0.1rem 0.4rem rgb(0 0 0 / 28%);
-  transform: translate(-50%, -50%);
+  height: 30%;
 }
 
 @media (prefers-reduced-motion: reduce) {
