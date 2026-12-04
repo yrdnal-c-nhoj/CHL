@@ -1,211 +1,94 @@
-import React, { useState } from 'react';
+import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import type { FontConfig } from '@/types/clock';
+
 import bg1 from '@/assets/images/25_images/25-11/25-11-17/mars2.webp';
 import bg2 from '@/assets/images/25_images/25-11/25-11-17/mars1.gif';
 import bg3 from '@/assets/images/25_images/25-11/25-11-17/mars1.gif';
 import bg4 from '@/assets/images/25_images/25-11/25-11-17/mars5.webp';
-import font2025_11_18 from '@/assets/fonts/25fonts/25-11-17-mars.ttf?url';
-import { useSuspenseFontLoader } from '@/utils/fontLoader';
-export const assets = [bg1, bg2, bg3, bg4, font2025_11_18];
+import font from '@/assets/fonts/25fonts/25-11-17-mars.ttf?url';
 
+export const assets = [bg1, bg2, bg3, bg4, font];
 
-export { bg1, bg2, bg3, bg4 };
+import styles from './Clock.module.css';
 
-export const fontConfigs = [
-  {
-    fontFamily: 'ClockFont',
-    fontUrl: font2025_11_18,
-  },
-];
+const fontConfig: FontConfig = {
+  fontFamily: 'ClockFont_25_11_17',
+  fontUrl: font,
+};
 
-// Helper function to pad numbers with a leading zero
 const two = (n: number) => String(n).padStart(2, '0');
 
-// DigitBox component extracted for clarity
-const DigitBox = ({ children }) => (
-  <div className="digitBox" style={localStyles.digitBox}>
-    {children}
-  </div>
-);
-
-export default function MarsDigitalClock() {
+const Clock_25_11_17 = () => {
+  useSuspenseFontLoader([fontConfig]);
   const time = useSmoothClock();
-  useSuspenseFontLoader(fontConfigs);
-
-  // Assume font is loaded by useSuspenseFontLoader for rendering purposes
-  const [fontLoaded] = useState<boolean>(true);
 
   const hoursStr = two(time.getHours());
   const minutesStr = two(time.getMinutes());
   const secondsStr = two(time.getSeconds());
-  const msStr = '00'; // Milliseconds not available with useClockTime
+  const msStr = '00';
+
   return (
-    <>
-      <style>{localStyles.fontFace}</style>
-      <style>{`
-        @media (max-width: 768px) {
-          .content {
-            flex-direction: column !important;
-          }
-          .digitBox {
-            font-size: 12vw !important;
-            width: 12vw !important;
-            height: 12vw !important;
-          }
+    <main className={styles.container}>
+      <div
+        className={styles.background4}
+        style={
+          { '--bg-image': `url(${bg4})` } as React.CSSProperties &
+            Record<string, string>
         }
-      `}</style>
+        aria-hidden="true"
+      />
+      <div className={styles.gradientBackground} aria-hidden="true" />
+      <div
+        className={styles.background1}
+        style={
+          { '--bg-image': `url(${bg1})` } as React.CSSProperties &
+            Record<string, string>
+        }
+        aria-hidden="true"
+      />
+      <div
+        className={styles.background2}
+        style={
+          { '--bg-image': `url(${bg2})` } as React.CSSProperties &
+            Record<string, string>
+        }
+        aria-hidden="true"
+      />
+      <div
+        className={styles.background3}
+        style={
+          { '--bg-image': `url(${bg3})` } as React.CSSProperties &
+            Record<string, string>
+        }
+        aria-hidden="true"
+      />
 
-      <div style={styles.root}>
-        <div style={localStyles.background4} aria-hidden="true" />
-        <div style={localStyles.gradientBackground} />
-        <div style={localStyles.background1} />
-        <div style={localStyles.background2} />
-        <div style={localStyles.background3} />
-
-        <div className="content" style={localStyles.content}>
-          <div className="group" style={localStyles.group}>
-            <DigitBox>{hoursStr[0]}</DigitBox>
-            <DigitBox>{hoursStr[1]}</DigitBox>
-          </div>
-
-          <div className="group" style={localStyles.group}>
-            <DigitBox>{minutesStr[0]}</DigitBox>
-            <DigitBox>{minutesStr[1]}</DigitBox>
-          </div>
-
-          <div className="group" style={localStyles.group}>
-            <DigitBox>{secondsStr[0]}</DigitBox>
-            <DigitBox>{secondsStr[1]}</DigitBox>
-          </div>
-
-          <div className="group" style={localStyles.group}>
-            <DigitBox>{msStr[0]}</DigitBox>
-            <DigitBox>{msStr[1]}</DigitBox>
-          </div>
+      <div className={styles.content}>
+        <div className={styles.group}>
+          <span className={styles.digitBox}>{hoursStr[0]}</span>
+          <span className={styles.digitBox}>{hoursStr[1]}</span>
+        </div>
+        <div className={styles.group}>
+          <span className={styles.digitBox}>{minutesStr[0]}</span>
+          <span className={styles.digitBox}>{minutesStr[1]}</span>
+        </div>
+        <div className={styles.group}>
+          <span className={styles.digitBox}>{secondsStr[0]}</span>
+          <span className={styles.digitBox}>{secondsStr[1]}</span>
+        </div>
+        <div className={styles.group}>
+          <span className={styles.digitBox}>{msStr[0]}</span>
+          <span className={styles.digitBox}>{msStr[1]}</span>
         </div>
       </div>
-    </>
+
+      <SRTime time={time} />
+    </main>
   );
-}
+};
 
-// Inline styles are often better moved to CSS modules or a separate file.
-// For now, keeping them as a local constant.
-const localStyles = {
-  fontFace: `
-    @font-face {
-      font-family: 'ClockFont';
-      src: url(${font2025_11_18}) format('truetype');
-      font-display: swap;
-    }
-  `,
-  /* Mars four - behind everything else */
-  background4: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundImage: `url(${bg4})`,
-    backgroundSize: '130% 130%',
-    opacity: 0.7,
-    backgroundBlendMode: 'multiply',
-    backgroundColor: 'red',
-    filter: 'brightness(1.7) contrast(1.2)',
-    // backgroundRepeat: "no-repeat",
-    backgroundPosition: 'center',
-    zIndex: 1,
-  },
+Clock_25_11_17.displayName = 'Clock_25_11_17';
 
-  root: {
-    minHeight: '100dvh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-    fontFamily:
-      "ClockFont, Inter, Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif",
-    overflow: 'hidden',
-    padding: '2dvh',
-    boxSizing: 'border-box',
-    opacity: 1, // Font loading is handled by useSuspenseFontLoader
-    transition: 'opacity 0.35s ease-out',
-  },
-  gradientBackground: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    background: 'linear-gradient(188deg, #F3061AFF, #181717FF)',
-    zIndex: 0, // gradient behind everything
-  },
-  background1: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundImage: `url(${bg1})`,
-    backgroundSize: 'contain',
-
-    backgroundPosition: 'center',
-    filter: 'hue-rotate(-20deg) saturate(1.8) contrast(1.8) brightness(1.2)',
-    zIndex: 1,
-    // opacity: 0.3, // 60% opacity
-  },
-  background2: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundRepeat: 'no-repeat',
-    backgroundImage: `url(${bg2})`,
-    backgroundSize: '100% 100%', // <— Stretch to fill container
-    backgroundPosition: 'center',
-    opacity: 0.5,
-    zIndex: 2,
-  },
-
-  background3: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundImage: `url(${bg3})`,
-    backgroundSize: '100% 100%', // <— Stretch to fill container
-    backgroundPosition: 'center',
-    transform: 'rotate(180deg)',
-    opacity: 0.5,
-    zIndex: 3,
-  },
-
-  content: {
-    position: 'relative',
-    zIndex: 4, // above all backgrounds
-    display: 'flex',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '2dvh',
-  },
-  group: {
-    display: 'flex',
-    flexDirection: 'row',
-    gap: '1dvh',
-  },
-  digitBox: {
-    width: '10dvh',
-    height: '11dvh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '11dvh',
-    color: '#EF2005FF',
-    lineHeight: 1,
-    whiteSpace: 'nowrap',
-    textShadow: '-1px -1px 0 #040404FF, 1px 1px 0 #F7F8BFFF',
-  },
-} as const;
+export default Clock_25_11_17;
