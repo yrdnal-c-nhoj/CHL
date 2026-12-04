@@ -15,21 +15,22 @@ const PAGES_DIR = path.join(__dirname, '../../src/pages');
 // Root output
 const SOCIAL_ROOT_DIR = path.join(__dirname, '../../src/assets/social_media');
 
-// Capture: supersample then resize with Sharp
-const CAPTURE_VIEWPORT = { width: 600, height: 600 };
-
 // Wait after the component has loaded (requested 0.5s)
 const PAGE_WAIT_MS = 500;
 
-// Export sets: take two different crops.
-// - square_1080x1080 for X/Twitter
-// - portrait_1080x1350 (Instagram-friendly)
+// Export sets: viewport per preset, then resize with Sharp
 const EXPORT_PRESETS = {
-  square_1080: { format: 'png', size: { w: 1080, h: 1080 }, quality: 100 },
+  square_1080: {
+    viewport: { width: 600, height: 600 },
+    format: 'webp',
+    size: { w: 1080, h: 1080 },
+    quality: 90,
+  },
   portrait_1080x1350: {
-    format: 'png',
+    viewport: { width: 600, height: 750 }, // 4:5 aspect ratio
+    format: 'webp',
     size: { w: 1080, h: 1350 },
-    quality: 100,
+    quality: 90,
   },
 };
 
@@ -102,32 +103,19 @@ function parseArgs(argv) {
 }
 
 function getTargetFolderForPreset(presetKey) {
-  // Two folders under src/assets/social_media/
-  // - instagram: portrait
-  // - x: square
   if (presetKey === 'portrait_1080x1350') return 'instagram';
   if (presetKey === 'square_1080') return 'x';
   return 'unknown';
 }
 
 async function captureOne({ browser, date, presets }) {
-  const page = await browser.newPage();
-  await page.setViewportSize(CAPTURE_VIEWPORT);
-
-  const url = `${CLOCK_BASE_URL}/${date}`;
-
   const tmpDir = path.join(__dirname, '.tmp');
   if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
 
-  const tmpPng = path.join(tmpDir, `raw-${date}.png`);
-
   try {
-    console.log(`📸 Capturing ${date} -> ${url}`);
+    console.log(`📸 Capturing ${date} for presets: ${presets.join(', ')}`);
 
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
-    await page.waitForTimeout(PAGE_WAIT_MS);
-
-    await page.screenshot({ path: tmpPng, fullPage: false });
+    const url = `${CLOCK_BASE_URL}/${date}`;
 
     await Promise.all(
       presets.map(async (presetKey) => {
@@ -138,35 +126,48 @@ async function captureOne({ browser, date, presets }) {
         if (folder === 'unknown')
           throw new Error(`No target folder mapping for preset: ${presetKey}`);
 
-        // Your request: move webp files up one level so they sit directly under:
-        //   src/assets/social_media/x/*.webp
-        //   src/assets/social_media/instagram/*.webp
-        const outDirForDate = path.join(SOCIAL_ROOT_DIR, folder);
-        if (!fs.existsSync(outDirForDate))
-          fs.mkdirSync(outDirForDate, { recursive: true });
+        const page = await browser.newPage();
+        await page.setViewportSize(preset.viewport);
 
-        const { w, h } = preset.size;
-        const outPath = path.join(
-          outDirForDate,
-          `${date}-${presetKey}.${preset.format}`,
-        );
+        const tmpPng = path.join(tmpDir, `raw-${date}-${presetKey}.png`);
 
-        // Crop/scale from the center.
-        await sharp(tmpPng)
-          .resize(w, h, { fit: 'cover', position: 'center' })
-          .png({ compressionLevel: 9, quality: preset.quality })
-          .toFile(outPath);
+        try {
+          console.log(`  📷 ${date} [${presetKey}] -> ${url} (viewport: ${preset.viewport.width}x${preset.viewport.height})`);
 
-        console.log(`✅ ${date} -> ${path.relative(process.cwd(), outPath)}`);
+          await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+          await page.waitForTimeout(PAGE_WAIT_MS);
+
+          await page.screenshot({ path: tmpPng, fullPage: false });
+          await page.close();
+
+          const outDirForDate = path.join(SOCIAL_ROOT_DIR, folder);
+          if (!fs.existsSync(outDirForDate))
+            fs.mkdirSync(outDirForDate, { recursive: true });
+
+          const { w, h } = preset.size;
+          const outPath = path.join(
+            outDirForDate,
+            `${date}-${presetKey}.${preset.format}`,
+          );
+
+          // Crop/scale from the center.
+          await sharp(tmpPng)
+            .resize(w, h, { fit: 'cover', position: 'center' })
+            .webp({ quality: preset.quality })
+            .toFile(outPath);
+
+          console.log(`  ✅ ${date} -> ${path.relative(process.cwd(), outPath)}`);
+        } finally {
+          try {
+            if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
+          } catch {
+            // ignore
+          }
+        }
       }),
     );
-  } finally {
-    await page.close();
-    try {
-      if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
-    } catch {
-      // ignore
-    }
+  } catch (err) {
+    console.error(`Failed to capture ${date}:`, err);
   }
 }
 

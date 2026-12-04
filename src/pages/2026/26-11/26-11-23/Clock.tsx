@@ -7,9 +7,9 @@ import bgVideo from '@/assets/images/26_images/26-11/26-11-23/uni.mp4';
 import poster from '@/assets/images/26_images/26-11/26-11-23/poster.webp';
 import clockFont from '@/assets/fonts/26fonts/26-11-23.ttf?url';
 
-export const assets = [bgVideo, poster, clockFont];
-
 import styles from './Clock.module.css';
+
+export const assets = [bgVideo, poster, clockFont];
 
 const fontConfig: FontConfig = {
   fontFamily: 'ClockFont_26_11_23',
@@ -32,7 +32,7 @@ const digits = Array.from({ length: 12 }, (_, index) => {
 });
 
 const Clock_26_11_23 = () => {
-  const time = useSmoothClock(16);
+  const time = useSmoothClock(50);
 
   useSuspenseFontLoader([fontConfig]);
 
@@ -57,7 +57,7 @@ const Clock_26_11_23 = () => {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
       />
 
