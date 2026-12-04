@@ -77,7 +77,7 @@
 }
 
 /* Laptop: 75vmin clock */
-@media (min-width: 1024px) and (max-width: 1440px) {
+@media (min-width: 500px) and (max-width: 1440px) {
   .analogClock {
     width: 40vmin;
     height: 40vmin;
