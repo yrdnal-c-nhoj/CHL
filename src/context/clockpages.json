@@ -5606,5 +5606,11 @@
     "date": "26-12-03",
     "title": "Sapphire",
     "tags": ["analog", "stone", "blue", "color"]
+  },
+  {
+    "path": "26-12-04",
+    "date": "26-12-04",
+    "title": "Eclipse II",
+    "tags": ["analog", "sun", "day", "light", "shadow", "sky", "moon"]
   }
 ]

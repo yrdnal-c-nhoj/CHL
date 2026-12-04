@@ -18,8 +18,6 @@ export const assets = [
 
 import styles from './Clock.module.css';
 
-const minuteMarks = Array.from({ length: 60 }, (_, index) => index);
-
 const Clock_26_12_03 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
@@ -67,14 +65,6 @@ const Clock_26_12_03 = () => {
 
       <SRTime time={time} />
       <div className={styles.clockFace} aria-hidden="true">
-        {minuteMarks.map((mark) => (
-          <span
-            key={mark}
-            className={`${styles.tick} ${mark % 5 === 0 ? styles.hourTick : ''}`}
-            style={{ transform: `rotate(${mark * 6}deg)` }}
-          />
-        ))}
-
         {hands.map(({ className, angle, img }) => (
           <span
             key={className}

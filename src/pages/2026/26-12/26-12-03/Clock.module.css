@@ -40,30 +40,6 @@
   border-radius: 50%;
 }
 
-.tick {
-  position: absolute;
-  inset: 0;
-}
-
-.tick::before {
-  position: absolute;
-  top: 3%;
-  left: 50%;
-  width: clamp(0.08rem, 0.22vmin, 0.14rem);
-  height: 2.2%;
-  border-radius: 999px;
-  background: #0e2f7e;
-  content: '';
-  transform: translateX(-50%);
-}
-
-.hourTick::before {
-  top: 2.6%;
-  width: clamp(0.14rem, 0.38vmin, 0.22rem);
-  height: 4.3%;
-  background: #0e2f7e;
-}
-
 .hand {
   position: absolute;
   z-index: 2;
