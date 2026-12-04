@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #861b1b;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -18,12 +18,12 @@
   object-fit: cover;
   z-index: 1;
   pointer-events: none;
-  /* transform: scaleX(0.8); */
   transform-origin: center center;
 }
 
 .clockWrapper {
   z-index: 10;
+  margin-top: -15vmin;
 }
 
 /* Analog Clock */
@@ -33,7 +33,6 @@
   height: 100vmin;
   border: 1px solid #ffffff;
   border-radius: 50%;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 /* Base Hand Styles */
@@ -49,19 +48,19 @@
 
 .hourHand {
   width: 1px;
-  height: 20vmin;
+  height: 26vmin;
   background-color: #ffffff;
 }
 
 .minuteHand {
   width: 1px;
-  height: 49vmin;
+  height: 50vmin;
   background-color: #ffffff;
 }
 
 .secondHand {
   width: 1px;
-  height: 49vmin;
+  height: 50vmin;
   background-color: #ffffff;
 }
 
@@ -75,6 +74,31 @@
   background-color: #ffffff;
   transform: translate(-50%, -50%);
   z-index: 10;
+}
+
+/* Laptop: 75vmin clock */
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .analogClock {
+    width: 40vmin;
+    height: 40vmin;
+  }
+
+  .clockWrapper {
+    z-index: 10;
+    margin-top: -1vmin;
+  }
+  .hourHand {
+    width: 1px;
+    height: 12vmin;
+  }
+  .minuteHand {
+    width: 1px;
+    height: 20vmin;
+  }
+  .secondHand {
+    width: 1px;
+    height: 20vmin;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
