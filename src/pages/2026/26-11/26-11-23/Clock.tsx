@@ -4,11 +4,12 @@ import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import type { FontConfig } from '@/types/clock';
 
 import bgVideo from '@/assets/images/26_images/26-11/26-11-23/uni.mp4';
+import poster from '@/assets/images/26_images/26-11/26-11-23/poster.webp';
 import clockFont from '@/assets/fonts/26fonts/26-11-23.ttf?url';
 
-import styles from './Clock.module.css';
+export const assets = [bgVideo, poster, clockFont];
 
-export const assets = [bgVideo, clockFont];
+import styles from './Clock.module.css';
 
 const fontConfig: FontConfig = {
   fontFamily: 'ClockFont_26_11_23',
@@ -51,10 +52,12 @@ const Clock_26_11_23 = () => {
       <video
         className={styles.backgroundVideo}
         src={bgVideo}
+        poster={poster}
         autoPlay
         loop
         muted
         playsInline
+        preload="auto"
         aria-hidden="true"
       />
 
