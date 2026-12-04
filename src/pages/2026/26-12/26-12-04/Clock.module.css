@@ -7,25 +7,32 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
 }
 
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  width: 125%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  transform: scaleX(0.8);
+  transform-origin: center center;
+}
+
 .clockWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+  z-index: 10;
 }
 
 /* Analog Clock */
 .analogClock {
   position: relative;
-  width: 40vmin;
-  height: 40vmin;
+  width: 100vmin;
+  height: 100vmin;
   border: 2px solid #ffffff;
   border-radius: 50%;
-  background-color: #111111;
   box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
@@ -41,20 +48,20 @@
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
+  width: 1px;
+  height: 20vmin;
   background-color: #ffffff;
 }
 
 .minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
+  width: 1px;
+  height: 49vmin;
   background-color: #ffffff;
 }
 
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
+  width: 1px;
+  height: 49vmin;
   background-color: #ff3333;
 }
 
@@ -70,18 +77,11 @@
   z-index: 10;
 }
 
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hand {
     will-change: auto;
+  }
+  .backgroundVideo {
+    /* Background video is decorative; motion reduced via JS interval */
   }
 }

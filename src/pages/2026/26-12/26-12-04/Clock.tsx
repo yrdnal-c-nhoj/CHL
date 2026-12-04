@@ -2,6 +2,10 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import eclipseVideo from '@/assets/images/26_images/26-12/26-12-04/eclipse.mp4';
+
+export const assets = [eclipseVideo];
+
 import styles from './Clock.module.css';
 
 const Clock_26_12_04 = () => {
@@ -32,15 +36,17 @@ const Clock_26_12_04 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
     <main className={styles.container}>
+      <video
+        className={styles.backgroundVideo}
+        src={eclipseVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
@@ -48,29 +54,29 @@ const Clock_26_12_04 = () => {
           <div
             className={`${styles.hand} ${styles.hourHand}`}
             style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
+              {
+                '--angle': `${hourAngle}deg`,
+              } as React.CSSProperties & Record<string, string>
             }
           />
           <div
             className={`${styles.hand} ${styles.minuteHand}`}
             style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
+              {
+                '--angle': `${minuteAngle}deg`,
+              } as React.CSSProperties & Record<string, string>
             }
           />
           <div
             className={`${styles.hand} ${styles.secondHand}`}
             style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
+              {
+                '--angle': `${secondAngle}deg`,
+              } as React.CSSProperties & Record<string, string>
             }
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
