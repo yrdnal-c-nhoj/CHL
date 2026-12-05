@@ -46,7 +46,7 @@
 }
 
 .digitImage {
-  width: clamp(6rem, 15vw, 12rem);
+  width: 27vw;
   height: auto;
   object-fit: contain;
   display: block;
@@ -64,7 +64,7 @@
     display: contents;
   }
   .digitImage {
-    width: clamp(5rem, 20vw, 8rem);
+    width: 50vw;
     height: auto;
   }
 }
