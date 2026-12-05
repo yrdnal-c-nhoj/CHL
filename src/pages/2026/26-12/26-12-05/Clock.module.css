@@ -53,7 +53,7 @@
 }
 
 /* Mobile: 2 columns × 3 rows - flatten timeColumn wrappers */
-@media (max-width: 767px) {
+@media (max-width: 500px) {
   .digitalClock {
     grid-template-columns: repeat(2, max-content);
     grid-template-rows: repeat(3, max-content);
