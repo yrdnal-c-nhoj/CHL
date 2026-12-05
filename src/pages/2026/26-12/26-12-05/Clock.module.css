@@ -2,86 +2,75 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #655d5d;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
+}
+
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  filter: brightness(1.1) saturate(1.6);
+  pointer-events: none;
 }
 
 .clockWrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-}
-
-/* Analog Clock */
-.analogClock {
-  position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
-}
-
-/* Base Hand Styles */
-.hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
-  will-change: transform;
-}
-
-.hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
-}
-
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
   z-index: 10;
 }
 
-/* Digital Clock */
+/* Digital Clock with digit images */
 .digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  grid-template-rows: repeat(2, max-content);
+  gap: 0;
+  justify-content: center;
+  align-content: center;
+}
+
+/* Time columns (hours, minutes, seconds) */
+.timeColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.digitImage {
+  width: clamp(6rem, 15vw, 12rem);
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Mobile: 2 columns × 3 rows - flatten timeColumn wrappers */
+@media (max-width: 767px) {
+  .digitalClock {
+    grid-template-columns: repeat(2, max-content);
+    grid-template-rows: repeat(3, max-content);
+    justify-content: center;
+    align-content: center;
+  }
+  .timeColumn {
+    display: contents;
+  }
+  .digitImage {
+    width: clamp(5rem, 20vw, 8rem);
+    height: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hand {
-    will-change: auto;
+  .backgroundVideo {
+    /* Background video is decorative; motion reduced via JS interval */
   }
 }
