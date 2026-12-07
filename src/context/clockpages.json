@@ -5605,30 +5605,30 @@
     "path": "26-12-03",
     "date": "26-12-03",
     "title": "Sapphire",
-    "tags": ["analog", "stone", "blue", "color"]
+    "tags": ["analog", "blue", "color", "stone"]
   },
   {
     "path": "26-12-04",
     "date": "26-12-04",
     "title": "Eclipse II",
-    "tags": ["analog", "sun", "day", "light", "shadow", "sky", "moon"]
+    "tags": ["analog", "day", "light", "moon", "shadow", "sky", "sun"]
   },
   {
     "path": "26-12-05",
     "date": "26-12-05",
     "title": "Charismatic Megafauna",
-    "tags": ["animal", "pictographic"]
+    "tags": ["animal", "pictographic", "smell", "sound", "walk"]
   },
   {
     "path": "26-12-06",
     "date": "26-12-06",
     "title": "Apple Picking",
-    "tags": ["digital", "food", "tree", "grow"]
+    "tags": ["day", "digital", "food", "grow", "mechanical", "tree"]
   },
   {
     "path": "26-12-07",
     "date": "26-12-07",
     "title": "Screen",
-    "tags": ["analog", "science", "screen"]
+    "tags": ["analog", "light", "science", "screen", "see", "tech"]
   }
 ]
