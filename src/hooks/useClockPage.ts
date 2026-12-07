@@ -11,7 +11,7 @@ type State =
 
 const VIDEO = /\.(mp4|webm|ogg)$/i;
 
-async function preloadWithTimeout(urls: string[], ms = 5000) {
+async function preloadWithTimeout(urls: string[], ms = 1000) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<void>((resolve) => {
     timer = setTimeout(resolve, ms);

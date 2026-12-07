@@ -1,6 +1,6 @@
 import SRTime from '@/components/SRTime';
 import { useClock } from '@/utils/hooks';
-import { useMemo } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 
 import backgroundImage from '@/assets/images/26_images/26-12/26-12-07/screen.webp';
 import styles from './Clock.module.css';
@@ -9,6 +9,7 @@ export const assets = [backgroundImage];
 
 const Clock_26_12_07 = () => {
   const time = useClock();
+  const [flickerDuration] = useState(() => 8 + Math.random() * 4);
 
   const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
     const ms = time.getMilliseconds();
@@ -35,8 +36,14 @@ const Clock_26_12_07 = () => {
       />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
+        <div
+          className={styles.analogClock}
+          style={
+            {
+              '--flicker-duration': `${flickerDuration}s`,
+            } as CSSProperties & { '--flicker-duration': string }
+          }
+        >
           <div
             className={`${styles.hand} ${styles.hourHand}`}
             style={
