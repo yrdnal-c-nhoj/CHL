@@ -1,6 +1,6 @@
 import SRTime from '@/components/SRTime';
-import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useClock } from '@/utils/hooks';
+import { useMemo } from 'react';
 
 import backgroundImage from '@/assets/images/26_images/26-12/26-12-07/screen.webp';
 import styles from './Clock.module.css';
@@ -8,20 +8,7 @@ import styles from './Clock.module.css';
 export const assets = [backgroundImage];
 
 const Clock_26_12_07 = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (e: MediaQueryListEvent) =>
-      setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-
-  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const time = useClock();
 
   const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
     const ms = time.getMilliseconds();
@@ -36,10 +23,16 @@ const Clock_26_12_07 = () => {
   }, [time]);
 
   return (
-    <main
-      className={styles.container}
-      style={{ backgroundImage: `url(${backgroundImage})` }}
-    >
+    <main className={styles.container}>
+      <img
+        className={styles.backgroundImage}
+        src={backgroundImage}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
+        decoding="sync"
+      />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
