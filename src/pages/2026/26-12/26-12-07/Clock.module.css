@@ -17,10 +17,11 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform: scaleY(1.2);
   pointer-events: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .backgroundImage {
     top: 50%;
     bottom: auto;
@@ -42,8 +43,8 @@
 /* Analog Clock */
 .analogClock {
   position: relative;
-  width: 30vmin;
-  height: 30vmin;
+  width: 35vmin;
+  height: 35vmin;
   border: 0.3vmin solid rgba(255, 235, 211, 0.82);
   border-radius: 50%;
   background:
@@ -55,8 +56,7 @@
     0 0 0 0.8vmin rgba(248, 207, 188, 0.16);
   filter: blur(0.38vmin);
   backdrop-filter: blur(1px) sepia(15%) saturate(75%);
-  animation: flicker var(--flicker-duration, 10s) steps(1, end) 6.6s infinite
-    alternate;
+  animation: flicker var(--flicker-duration, 10s) steps(1, end) 6.6s infinite;
 }
 
 @keyframes fade-in {
@@ -67,19 +67,29 @@
 
 @keyframes flicker {
   0%,
-  10%,
-  12%,
-  43%,
+  18%,
+  18.7%,
+  19.2%,
+  20.8%,
   45%,
-  78%,
-  80%,
+  45.5%,
+  47%,
+  70%,
+  73.3%,
+  85%,
+  85.4%,
   100% {
     opacity: 1;
   }
 
-  11%,
-  44%,
-  79% {
+  18.2%,
+  19%,
+  20%,
+  45.2%,
+  46.4%,
+  70.2%,
+  73%,
+  85.2% {
     opacity: 0;
   }
 }
@@ -96,21 +106,21 @@
 }
 
 .hourHand {
-  width: 1.2vmin;
+  width: 1.5vmin;
   height: 10vmin;
   background-color: #ffe8d2;
 }
 
 .minuteHand {
   width: 0.8vmin;
-  height: 18vmin;
+  height: 14vmin;
   background-color: #ffe8d2;
 }
 
 .secondHand {
   width: 0.4vmin;
-  height: 20vmin;
-  background-color: #b75a68;
+  height: 16vmin;
+  background-color: #dfaab2;
 }
 
 .centerPin {
