@@ -7,6 +7,10 @@ import styles from './Clock.module.css';
 
 export const assets = [backgroundImage];
 
+const backgroundStyle = {
+  '--background-image': `url(${backgroundImage})`,
+} as CSSProperties & { '--background-image': string };
+
 const Clock_26_12_07 = () => {
   const time = useClock();
   const [flickerDuration] = useState(() => 8 + Math.random() * 4);
@@ -24,16 +28,8 @@ const Clock_26_12_07 = () => {
   }, [time]);
 
   return (
-    <main className={styles.container}>
-      <img
-        className={styles.backgroundImage}
-        src={backgroundImage}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchPriority="high"
-        decoding="sync"
-      />
+    <main className={styles.container} style={backgroundStyle}>
+      <div className={styles.backgroundImage} aria-hidden="true" />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div
