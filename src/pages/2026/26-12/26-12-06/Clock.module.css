@@ -20,19 +20,20 @@
 .digitalClock {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 0;
 }
 
 .timeItem {
   font-family: 'Orbitron', monospace;
-  font-size: clamp(2rem, 6vh, 4rem);
+  font-size: 8vh;
   font-weight: 300;
   color: #b5473b;
+  opacity: 0.8;
   letter-spacing: 0.05em;
   text-shadow:
     1px 1px 0 rgba(203, 230, 94, 0.874),
-    0 0 20px rgba(243, 238, 238, 0.874);
+    0 0 20px rgba(243, 238, 238, 0.568);
   white-space: nowrap;
   line-height: 1;
   margin: 0;
@@ -40,23 +41,15 @@
 }
 
 /* Background Videos */
-.backgroundVideoLaptop {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-  pointer-events: none;
-}
-
+.backgroundVideoLaptop,
 .backgroundVideoPhone {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   z-index: 1;
+  filter: brightness(1.2) contrast(0.8) saturate(1.5) sa;
   pointer-events: none;
   display: none;
 }
