@@ -1,11 +1,16 @@
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+
+import harvestLaptop from '@/assets/images/26_images/26-12/26-12-06/harvest_laptop.mp4';
+import harvestPhone from '@/assets/images/26_images/26-12/26-12-06/harvest_phone.mp4';
+
+export const assets = [harvestLaptop, harvestPhone];
 
 import styles from './Clock.module.css';
 
 const Clock_26_12_06 = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+  const [_prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -18,59 +23,78 @@ const Clock_26_12_06 = () => {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  // Load Orbitron font from Google Fonts
+  useEffect(() => {
+    const preconnect = document.createElement('link');
+    preconnect.rel = 'preconnect';
+    preconnect.href = 'https://fonts.gstatic.com';
+    preconnect.crossOrigin = 'anonymous';
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href =
+      'https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap';
+
+    document.head.append(preconnect, stylesheet);
+    return () => {
+      preconnect.remove();
+      stylesheet.remove();
     };
-  }, [time]);
+  }, []);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+  const time = useSmoothClock();
+
+  const hours = time.getHours();
+  const minutes = time.getMinutes();
+  const seconds = time.getSeconds();
+
+  const isPM = hours >= 12;
+  const hour12 = hours % 12 || 12;
+
+  const items = [
+    Math.floor(hour12 / 10).toString(), // tens of hours
+    (hour12 % 10).toString(), // ones of hours
+    Math.floor(minutes / 10).toString(), // tens of minutes
+    (minutes % 10).toString(), // ones of minutes
+    Math.floor(seconds / 10).toString(), // tens of seconds
+    (seconds % 10).toString(), // ones of seconds
+    isPM ? 'P' : 'A', // A or P
+    'M', // M
+  ];
 
   return (
     <main className={styles.container}>
+      {!_prefersReducedMotion && (
+        <>
+          <video
+            className={styles.backgroundVideoLaptop}
+            src={harvestLaptop}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+          />
+          <video
+            className={styles.backgroundVideoPhone}
+            src={harvestPhone}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+          />
+        </>
+      )}
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div className={styles.centerPin} />
+        <div className={styles.digitalClock}>
+          {items.map((item, index) => (
+            <div key={index} className={styles.timeItem}>
+              {item}
+            </div>
+          ))}
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );

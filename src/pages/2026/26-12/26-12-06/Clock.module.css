@@ -7,81 +7,81 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
 }
 
 .clockWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-}
-
-/* Analog Clock */
-.analogClock {
-  position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
-}
-
-/* Base Hand Styles */
-.hand {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
-  will-change: transform;
-}
-
-.hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
-}
-
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
+  right: 1vw;
+  top: 1vh;
   z-index: 10;
 }
 
-/* Digital Clock */
 .digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.timeItem {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 6vh, 4rem);
+  font-weight: 300;
+  color: #c74f5f;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 20px rgba(32, 27, 27, 0.874);
+  white-space: nowrap;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Background Videos */
+.backgroundVideoLaptop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.backgroundVideoPhone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+/* Phone: show phone video, hide laptop video */
+@media (max-width: 767px) {
+  .backgroundVideoLaptop {
+    display: none;
+  }
+  .backgroundVideoPhone {
+    display: block;
+  }
+}
+
+/* Laptop: show laptop video, hide phone video */
+@media (min-width: 768px) {
+  .backgroundVideoLaptop {
+    display: block;
+  }
+  .backgroundVideoPhone {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hand {
-    will-change: auto;
+  .backgroundVideoLaptop,
+  .backgroundVideoPhone {
+    /* Background videos are decorative */
   }
 }
