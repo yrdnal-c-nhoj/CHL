@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #6f1818;
+  background-color: #a51d31;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,6 +20,7 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  filter: brightness(1.3) contrast(1.2);
   transform: scaleY(1.2);
   pointer-events: none;
 }
@@ -57,8 +58,7 @@
     inset 0 0 4vmin rgba(255, 209, 194, 0.18),
     0 0 3vmin rgba(77, 37, 45, 0.58),
     0 0 0 0.8vmin rgba(248, 207, 188, 0.16);
-  filter: blur(0.38vmin);
-  backdrop-filter: blur(1px) sepia(15%) saturate(75%);
+  filter: blur(0.3vmin);
   animation: flicker var(--flicker-duration, 10s) steps(1, end) 6.6s infinite;
 }
 
