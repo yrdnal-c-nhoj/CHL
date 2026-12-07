@@ -78,10 +78,3 @@
     display: none;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .backgroundVideoLaptop,
-  .backgroundVideoPhone {
-    /* Background videos are decorative */
-  }
-}
