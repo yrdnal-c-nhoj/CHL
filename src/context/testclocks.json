@@ -5624,5 +5624,31 @@
     "date": "26-12-06",
     "title": "Apple Picking",
     "tags": ["digital", "food", "tree", "grow"]
+  },
+  {
+    "path": "26-12-07",
+    "date": "26-12-07",
+    "title": "House of Scorpio",
+    "tags": [
+      "Mars",
+      "constellations",
+      "digital",
+      "myth",
+      "predator",
+      "scorpion",
+      "zodiac"
+    ]
+  },
+  {
+    "path": "26-12-08",
+    "date": "26-12-08",
+    "title": "Crescent Moon",
+    "tags": ["analog", "moon", "night", "sky", "space"]
+  },
+  {
+    "path": "26-12-09",
+    "date": "26-12-09",
+    "title": "Flock",
+    "tags": ["animal", "bird", "fly", "pictographic", "sound"]
   }
 ]

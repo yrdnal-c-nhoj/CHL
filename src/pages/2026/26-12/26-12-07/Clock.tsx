@@ -2,7 +2,10 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import backgroundImage from '@/assets/images/26_images/26-12/26-12-07/screen.webp';
 import styles from './Clock.module.css';
+
+export const assets = [backgroundImage];
 
 const Clock_26_12_07 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -32,15 +35,11 @@ const Clock_26_12_07 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
-    <main className={styles.container}>
+    <main
+      className={styles.container}
+      style={{ backgroundImage: `url(${backgroundImage})` }}
+    >
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
@@ -68,9 +67,6 @@ const Clock_26_12_07 = () => {
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );

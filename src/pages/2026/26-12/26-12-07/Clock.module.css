@@ -2,20 +2,23 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #a86572;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
 }
 
 .clockWrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
 }
 
 /* Analog Clock */
@@ -23,10 +26,17 @@
   position: relative;
   width: 40vmin;
   height: 40vmin;
-  border: 2px solid #ffffff;
+  border: 0.3vmin solid rgba(255, 235, 211, 0.82);
   border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle, rgba(255, 226, 212, 0.14) 0 58%, transparent 59%),
+    rgba(91, 52, 59, 0.72);
+  box-shadow:
+    inset 0 0 4vmin rgba(255, 209, 194, 0.18),
+    0 0 3vmin rgba(77, 37, 45, 0.58),
+    0 0 0 0.8vmin rgba(248, 207, 188, 0.16);
+  filter: blur(0.38vmin);
+  backdrop-filter: blur(1px) sepia(15%) saturate(75%);
 }
 
 /* Base Hand Styles */
@@ -43,19 +53,19 @@
 .hourHand {
   width: 1.2vmin;
   height: 10vmin;
-  background-color: #ffffff;
+  background-color: #ffe8d2;
 }
 
 .minuteHand {
   width: 0.8vmin;
   height: 18vmin;
-  background-color: #ffffff;
+  background-color: #ffe8d2;
 }
 
 .secondHand {
   width: 0.4vmin;
   height: 20vmin;
-  background-color: #ff3333;
+  background-color: #b75a68;
 }
 
 .centerPin {
@@ -65,19 +75,10 @@
   width: 1.5vmin;
   height: 1.5vmin;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: #ffe8d2;
+  box-shadow: 0 0 1vmin rgba(255, 226, 203, 0.5);
   transform: translate(-50%, -50%);
   z-index: 10;
-}
-
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
