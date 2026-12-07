@@ -28,9 +28,11 @@
   font-family: 'Orbitron', monospace;
   font-size: clamp(2rem, 6vh, 4rem);
   font-weight: 300;
-  color: #c74f5f;
+  color: #b5473b;
   letter-spacing: 0.05em;
-  text-shadow: 0 0 20px rgba(32, 27, 27, 0.874);
+  text-shadow:
+    1px 1px 0 rgba(203, 230, 94, 0.874),
+    0 0 20px rgba(243, 238, 238, 0.874);
   white-space: nowrap;
   line-height: 1;
   margin: 0;
