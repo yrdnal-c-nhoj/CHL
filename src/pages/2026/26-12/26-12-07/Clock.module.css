@@ -24,7 +24,7 @@
   pointer-events: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 750px) {
   .backgroundImage {
     top: 50%;
     bottom: auto;
