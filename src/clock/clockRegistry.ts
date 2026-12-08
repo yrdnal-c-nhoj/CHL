@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 export interface ClockModule {
   default: ComponentType;
   assets?: unknown;
+  preload?: boolean;
 }
 
 const CLOCK_MODULES = import.meta.glob('../pages/**/Clock.tsx') as Record<

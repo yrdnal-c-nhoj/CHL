@@ -41,7 +41,7 @@
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  animation: fade-in 600ms ease-out 6s forwards;
+  animation: fade-in 600ms ease-out 4.5s forwards;
 }
 
 /* Analog Clock */

@@ -40,6 +40,21 @@ describe('useClockPage', () => {
     expect(result.current.overlayVisible).toBe(false);
   });
 
+  it('skips asset preloading when the clock opts out', async () => {
+    const { preloadAssets } = await import('@/utils/assetLoader');
+    getClockImport.mockReturnValue(() =>
+      Promise.resolve({
+        default: Fake,
+        assets: ['/background.webp'],
+        preload: false,
+      }),
+    );
+
+    const { result } = renderHook(() => useClockPage('26-01-01'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    expect(preloadAssets).not.toHaveBeenCalled();
+  });
+
   it('trims whitespace from the date', async () => {
     getClockImport.mockReturnValue(() => Promise.resolve({ default: Fake }));
     renderHook(() => useClockPage('  26-01-01  '));

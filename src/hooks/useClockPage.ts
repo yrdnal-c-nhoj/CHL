@@ -49,12 +49,14 @@ export function useClockPage(date: string | undefined) {
         if (cancelled) return;
         if (!mod.default) throw new Error('Missing default export.');
 
-        const urls = Array.isArray(mod.assets)
-          ? mod.assets.filter((a): a is string => typeof a === 'string')
-          : [];
-        const toPreload =
-          urls.length > 1 ? urls.filter((u) => !VIDEO.test(u)) : urls;
-        if (toPreload.length) await preloadWithTimeout(toPreload);
+        if (mod.preload !== false) {
+          const urls = Array.isArray(mod.assets)
+            ? mod.assets.filter((a): a is string => typeof a === 'string')
+            : [];
+          const toPreload =
+            urls.length > 1 ? urls.filter((u) => !VIDEO.test(u)) : urls;
+          if (toPreload.length) await preloadWithTimeout(toPreload);
+        }
 
         if (!cancelled) setState({ status: 'ready', Clock: mod.default });
       } catch (err) {

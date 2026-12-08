@@ -6,6 +6,7 @@ import backgroundImage from '@/assets/images/26_images/26-12/26-12-07/screen.web
 import styles from './Clock.module.css';
 
 export const assets = [backgroundImage];
+export const preload = false;
 
 const backgroundStyle = {
   '--background-image': `url(${backgroundImage})`,
