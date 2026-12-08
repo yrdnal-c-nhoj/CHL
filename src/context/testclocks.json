@@ -5634,13 +5634,39 @@
   {
     "path": "26-12-08",
     "date": "26-12-08",
-    "title": "Crescent Moon",
-    "tags": ["analog", "moon", "night", "sky", "space"]
+    "title": "Nachos",
+    "tags": ["digital", "food", "hot", "smell"]
   },
   {
     "path": "26-12-09",
     "date": "26-12-09",
     "title": "Flack",
     "tags": ["animal", "bird", "fly", "pictographic", "sound"]
+  },
+  {
+    "path": "26-12-10",
+    "date": "26-12-10",
+    "title": "House of Scorpio",
+    "tags": [
+      "Mars",
+      "constellations",
+      "digital",
+      "myth",
+      "predator",
+      "scorpion",
+      "zodiac"
+    ]
+  },
+  {
+    "path": "26-12-11",
+    "date": "26-12-11",
+    "title": "Cumulus",
+    "tags": ["air", "clouds", "day", "digital", "sky"]
+  },
+  {
+    "path": "26-12-12",
+    "date": "26-12-12",
+    "title": "Pale Blue Dot",
+    "tags": ["analog", "Earth", "light", "planet", "space"]
   }
 ]

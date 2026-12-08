@@ -2,7 +2,11 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-11/lego.mp4';
+
 import styles from './Clock.module.css';
+
+export const assets = [backgroundVideo];
 
 const Clock_26_12_11 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -41,6 +45,16 @@ const Clock_26_12_11 = () => {
 
   return (
     <main className={styles.container}>
+      <video
+        src={backgroundVideo}
+        preload="none"
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className={styles.backgroundVideo}
+      />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}

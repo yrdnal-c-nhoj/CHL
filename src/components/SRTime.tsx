@@ -3,6 +3,7 @@ import styles from '@/styles/SRTime.module.css';
 
 interface SRTimeProps {
   time: Date;
+  formatOptions?: Intl.DateTimeFormatOptions;
 }
 
 /**
@@ -11,10 +12,10 @@ interface SRTimeProps {
  *
  * This centralizes the `srOnly` pattern for all clocks.
  */
-const SRTime: React.FC<SRTimeProps> = ({ time }) => {
+const SRTime: React.FC<SRTimeProps> = ({ time, formatOptions }) => {
   return (
     <time dateTime={time.toISOString()} className={styles.srOnly}>
-      {time.toLocaleTimeString()}
+      {time.toLocaleTimeString([], formatOptions)}
     </time>
   );
 };

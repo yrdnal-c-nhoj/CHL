@@ -24,6 +24,21 @@ describe('<SRTime />', () => {
     expect(timeElement).toBeInTheDocument();
   });
 
+  it('uses provided time format options', () => {
+    const testDate = new Date('2024-08-10T22:05:15.000Z');
+    const formatOptions = {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    } satisfies Intl.DateTimeFormatOptions;
+
+    render(<SRTime time={testDate} formatOptions={formatOptions} />);
+
+    expect(
+      screen.getByText(testDate.toLocaleTimeString([], formatOptions)),
+    ).toBeInTheDocument();
+  });
+
   it('applies the srOnly class for visual hiding', () => {
     const testDate = new Date();
     const { container } = render(<SRTime time={testDate} />);
