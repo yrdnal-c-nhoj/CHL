@@ -81,10 +81,3 @@
   white-space: nowrap;
   text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
 }
-
-.activeHour {
-  color: #ff3333;
-  text-shadow:
-    0 0 8px #33ff66,
-    0 0 16px #33ff58;
-}

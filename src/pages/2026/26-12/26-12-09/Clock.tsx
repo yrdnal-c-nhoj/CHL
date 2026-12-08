@@ -2,7 +2,6 @@ import SRTime from '@/components/SRTime';
 import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
-import { useEffect, useState } from 'react';
 
 import font from '@/assets/fonts/26fonts/26-12-09.ttf?url';
 
@@ -15,11 +14,11 @@ const fontConfig: FontConfig = {
   fontUrl: font,
 };
 
-const getSweepColor = (number: number, position: number) => {
+const getSweepColor = (number: number, position: number, ringSize: number) => {
   const lowerIndex = Math.floor(position);
   const fraction = position - lowerIndex;
-  const lowerNumber = lowerIndex === 0 ? 60 : lowerIndex;
-  const upperNumber = lowerNumber === 60 ? 1 : lowerNumber + 1;
+  const lowerNumber = lowerIndex === 0 ? ringSize : lowerIndex;
+  const upperNumber = lowerNumber === ringSize ? 1 : lowerNumber + 1;
   const redIntensity =
     number === lowerNumber
       ? 1 - fraction
@@ -34,20 +33,7 @@ const getSweepColor = (number: number, position: number) => {
 const Clock_26_12_09 = () => {
   useSuspenseFontLoader([fontConfig]);
 
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) =>
-      setPrefersReducedMotion(event.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const time = useSmoothClock(16);
 
   // Generate 60 tick marks (1-60) at 6-degree intervals
   const ticks = Array.from({ length: 60 }, (_, i) => i + 1);
@@ -57,8 +43,10 @@ const Clock_26_12_09 = () => {
   const minutePosition =
     time.getMinutes() + time.getSeconds() / 60 + time.getMilliseconds() / 60000;
   const hourPosition =
-    (time.getHours() % 12) + time.getMinutes() / 60 + time.getSeconds() / 3600;
-  const activeHour = Math.round(hourPosition) % 12 || 12;
+    (time.getHours() % 12) +
+    time.getMinutes() / 60 +
+    time.getSeconds() / 3600 +
+    time.getMilliseconds() / 3600000;
 
   return (
     <main className={styles.container}>
@@ -68,7 +56,7 @@ const Clock_26_12_09 = () => {
         <div className={styles.analogClock}>
           {/* Tick marks with numbers 1-60 */}
           {ticks.map((num) => {
-            const color = getSweepColor(num, secondPosition);
+            const color = getSweepColor(num, secondPosition, 60);
 
             return (
               <div
@@ -88,7 +76,7 @@ const Clock_26_12_09 = () => {
           })}
 
           {minuteTicks.map((num) => {
-            const color = getSweepColor(num, minutePosition);
+            const color = getSweepColor(num, minutePosition, 60);
 
             return (
               <div
@@ -107,23 +95,25 @@ const Clock_26_12_09 = () => {
             );
           })}
 
-          {hours.map((hour) => (
-            <div
-              key={hour}
-              className={styles.hourTick}
-              style={
-                {
-                  '--angle': `${hour * 30}deg`,
-                } as React.CSSProperties & Record<string, string>
-              }
-            >
-              <span
-                className={`${styles.hourNumber} ${hour === activeHour ? styles.activeHour : ''}`}
+          {hours.map((hour) => {
+            const color = getSweepColor(hour, hourPosition, 12);
+
+            return (
+              <div
+                key={hour}
+                className={styles.hourTick}
+                style={
+                  {
+                    '--angle': `${hour * 30}deg`,
+                  } as React.CSSProperties & Record<string, string>
+                }
               >
-                {hour.toString().padStart(2, '0')}
-              </span>
-            </div>
-          ))}
+                <span className={styles.hourNumber} style={{ color }}>
+                  {hour.toString().padStart(2, '0')}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </main>
