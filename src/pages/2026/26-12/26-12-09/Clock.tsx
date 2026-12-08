@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
@@ -7,31 +7,52 @@ import styles from './Clock.module.css';
 
 const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
-const INACTIVE_DIGIT_CHANNEL = 180;
-const INACTIVE_DIGIT_COLOR = `rgb(${INACTIVE_DIGIT_CHANNEL}, ${INACTIVE_DIGIT_CHANNEL}, ${INACTIVE_DIGIT_CHANNEL})`;
+const COLORS = {
+  background: '#05868d',
+  text: '#ffffff',
+  shadow: '0 0 4px rgba(0, 0, 0, 0.8)',
+  inactive: [180, 180, 180],
+  active: [255, 0, 0],
+} as const;
+
+type RGBColor = readonly [number, number, number];
+type ClockStyle = CSSProperties & {
+  '--clock-background': string;
+  '--clock-text': string;
+  '--clock-shadow': string;
+};
+
+const clockStyle: ClockStyle = {
+  '--clock-background': COLORS.background,
+  '--clock-text': COLORS.text,
+  '--clock-shadow': COLORS.shadow,
+};
+
+const toRgb = ([red, green, blue]: RGBColor) =>
+  `rgb(${red}, ${green}, ${blue})`;
+const INACTIVE_DIGIT_COLOR = toRgb(COLORS.inactive);
+
+const interpolateColor = (from: RGBColor, to: RGBColor, progress: number) =>
+  toRgb([
+    Math.round(from[0] + (to[0] - from[0]) * progress),
+    Math.round(from[1] + (to[1] - from[1]) * progress),
+    Math.round(from[2] + (to[2] - from[2]) * progress),
+  ]);
 
 const getSweepColor = (number: number, position: number, ringSize: number) => {
   const lowerIndex = Math.floor(position);
   const fraction = position - lowerIndex;
   const lowerNumber = lowerIndex === 0 ? ringSize : lowerIndex;
   const upperNumber = lowerNumber === ringSize ? 1 : lowerNumber + 1;
-  const redIntensity =
+  const intensity =
     number === lowerNumber
       ? 1 - fraction
       : number === upperNumber
         ? fraction
         : 0;
-  if (redIntensity === 0) return INACTIVE_DIGIT_COLOR;
-
-  // Lower INACTIVE_DIGIT_CHANNEL to dim inactive digits; full intensity stays pure red.
-  const redChannel = Math.round(
-    INACTIVE_DIGIT_CHANNEL + (255 - INACTIVE_DIGIT_CHANNEL) * redIntensity,
-  );
-  const greenBlueChannel = Math.round(
-    INACTIVE_DIGIT_CHANNEL * (1 - redIntensity),
-  );
-
-  return `rgb(${redChannel}, ${greenBlueChannel}, ${greenBlueChannel})`;
+  return intensity === 0
+    ? INACTIVE_DIGIT_COLOR
+    : interpolateColor(COLORS.inactive, COLORS.active, intensity);
 };
 
 const Clock_26_12_09 = () => {
@@ -65,7 +86,7 @@ const Clock_26_12_09 = () => {
     time.getMilliseconds() / 3600000;
 
   return (
-    <main className={styles.container}>
+    <main className={styles.container} style={clockStyle}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
