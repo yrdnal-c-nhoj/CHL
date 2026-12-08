@@ -1,35 +1,43 @@
-import { useEffect, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 
 import SRTime from '@/components/SRTime';
+import type { FontConfig } from '@/types/clock';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
 
+import font from '@/assets/fonts/26fonts/26-12-09.ttf?url';
+
 import styles from './Clock.module.css';
+
+export const assets = [font];
+
+const fontConfig: FontConfig = {
+  fontFamily: 'ClockFont_26_12_09',
+  fontUrl: font,
+};
 
 const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const COLORS = {
-  background: '#05868d',
-  text: '#ffffff',
-  shadow: '0 0 4px rgba(0, 0, 0, 0.8)',
-  inactive: [180, 180, 180],
-  active: [255, 0, 0],
+  background: '#030712',
+  inactive: [105, 122, 148],
+  active: [255, 245, 80],
+  edge: [74, 222, 128],
 } as const;
 
 type RGBColor = readonly [number, number, number];
 type ClockStyle = CSSProperties & {
   '--clock-background': string;
-  '--clock-text': string;
-  '--clock-shadow': string;
 };
 
 const clockStyle: ClockStyle = {
   '--clock-background': COLORS.background,
-  '--clock-text': COLORS.text,
-  '--clock-shadow': COLORS.shadow,
 };
 
 const toRgb = ([red, green, blue]: RGBColor) =>
   `rgb(${red}, ${green}, ${blue})`;
+const toRgba = ([red, green, blue]: RGBColor, alpha: number) =>
+  `rgba(${red}, ${green}, ${blue}, ${alpha})`;
 const INACTIVE_DIGIT_COLOR = toRgb(COLORS.inactive);
 
 const interpolateColor = (from: RGBColor, to: RGBColor, progress: number) =>
@@ -39,40 +47,34 @@ const interpolateColor = (from: RGBColor, to: RGBColor, progress: number) =>
     Math.round(from[2] + (to[2] - from[2]) * progress),
   ]);
 
-const getSweepColor = (number: number, position: number, ringSize: number) => {
-  const lowerIndex = Math.floor(position);
-  const fraction = position - lowerIndex;
-  const lowerNumber = lowerIndex === 0 ? ringSize : lowerIndex;
-  const upperNumber = lowerNumber === ringSize ? 1 : lowerNumber + 1;
-  const intensity =
-    number === lowerNumber
-      ? 1 - fraction
-      : number === upperNumber
-        ? fraction
-        : 0;
-  return intensity === 0
-    ? INACTIVE_DIGIT_COLOR
-    : interpolateColor(COLORS.inactive, COLORS.active, intensity);
+const getDigitStyle = (
+  number: number,
+  position: number,
+  ringSize: number,
+): CSSProperties => {
+  const directDistance = Math.abs((position % ringSize) - (number % ringSize));
+  const distance = Math.min(directDistance, ringSize - directDistance);
+  const sweepRadius = ringSize === 12 ? 2 : 3;
+  const intensity = Math.pow(Math.max(0, 1 - distance / sweepRadius), 2);
+  const color =
+    intensity === 0
+      ? INACTIVE_DIGIT_COLOR
+      : interpolateColor(COLORS.inactive, COLORS.active, intensity);
+  const glow =
+    intensity === 0
+      ? 'none'
+      : `0 0 ${0.18 * intensity}em ${toRgba(COLORS.edge, 0.3 * intensity)}`;
+
+  return {
+    color,
+    textShadow: glow,
+    WebkitTextStroke: `${0.6 * intensity}px ${toRgba(COLORS.edge, 0.8 * intensity)}`,
+    transform: `translateX(-50%) scale(${1 + intensity * 0.15})`,
+  };
 };
 
 const Clock_26_12_09 = () => {
-  useEffect(() => {
-    const preconnect = document.createElement('link');
-    preconnect.rel = 'preconnect';
-    preconnect.href = 'https://fonts.gstatic.com';
-    preconnect.crossOrigin = 'anonymous';
-
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href =
-      'https://fonts.googleapis.com/css2?family=Martian+Mono:wght@800&display=swap';
-
-    document.head.append(preconnect, stylesheet);
-    return () => {
-      preconnect.remove();
-      stylesheet.remove();
-    };
-  }, []);
+  useSuspenseFontLoader([fontConfig]);
 
   const time = useSmoothClock(16);
 
@@ -93,7 +95,7 @@ const Clock_26_12_09 = () => {
         <div className={styles.analogClock}>
           {/* Tick marks with numbers 1-60 */}
           {SIXTY_MARKS.map((num) => {
-            const color = getSweepColor(num, secondPosition, 60);
+            const digitStyle = getDigitStyle(num, secondPosition, 60);
 
             return (
               <div
@@ -105,7 +107,7 @@ const Clock_26_12_09 = () => {
                   } as React.CSSProperties & Record<string, string>
                 }
               >
-                <span className={styles.tickNumber} style={{ color }}>
+                <span className={styles.tickNumber} style={digitStyle}>
                   {num.toString().padStart(2, '0')}
                 </span>
               </div>
@@ -113,7 +115,7 @@ const Clock_26_12_09 = () => {
           })}
 
           {SIXTY_MARKS.map((num) => {
-            const color = getSweepColor(num, minutePosition, 60);
+            const digitStyle = getDigitStyle(num, minutePosition, 60);
 
             return (
               <div
@@ -125,7 +127,7 @@ const Clock_26_12_09 = () => {
                   } as React.CSSProperties & Record<string, string>
                 }
               >
-                <span className={styles.minuteNumber} style={{ color }}>
+                <span className={styles.minuteNumber} style={digitStyle}>
                   {num.toString().padStart(2, '0')}
                 </span>
               </div>
@@ -133,7 +135,7 @@ const Clock_26_12_09 = () => {
           })}
 
           {HOUR_MARKS.map((hour) => {
-            const color = getSweepColor(hour, hourPosition, 12);
+            const digitStyle = getDigitStyle(hour, hourPosition, 12);
 
             return (
               <div
@@ -145,7 +147,7 @@ const Clock_26_12_09 = () => {
                   } as React.CSSProperties & Record<string, string>
                 }
               >
-                <span className={styles.hourNumber} style={{ color }}>
+                <span className={styles.hourNumber} style={digitStyle}>
                   {hour.toString().padStart(2, '0')}
                 </span>
               </div>
