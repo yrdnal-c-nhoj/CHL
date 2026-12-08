@@ -5,11 +5,12 @@ import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
 
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-08/lego.mp4';
 import font from '@/assets/fonts/26fonts/26-12-09.ttf?url';
 
 import styles from './Clock.module.css';
 
-export const assets = [font];
+export const assets = [font, backgroundVideo];
 
 const fontConfig: FontConfig = {
   fontFamily: 'ClockFont_26_12_09',
@@ -105,6 +106,15 @@ const Clock_26_12_09 = () => {
 
   return (
     <main className={styles.container} style={clockStyle}>
+      <video
+        src={backgroundVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className={styles.backgroundVideo}
+      />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}

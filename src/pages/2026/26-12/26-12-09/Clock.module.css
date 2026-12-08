@@ -16,7 +16,20 @@
   overflow: hidden;
 }
 
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
 .clockWrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -65,4 +78,10 @@
 .hourNumber {
   top: 21%;
   font-size: 11.7vmin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backgroundVideo {
+    display: none;
+  }
 }
