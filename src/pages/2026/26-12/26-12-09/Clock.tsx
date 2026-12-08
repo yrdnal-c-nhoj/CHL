@@ -1,18 +1,14 @@
-import SRTime from '@/components/SRTime';
-import type { FontConfig } from '@/types/clock';
-import { useSuspenseFontLoader } from '@/utils/fontLoader';
-import { useSmoothClock } from '@/utils/hooks';
+import { useEffect } from 'react';
 
-import font from '@/assets/fonts/26fonts/26-12-09.ttf?url';
+import SRTime from '@/components/SRTime';
+import { useSmoothClock } from '@/utils/hooks';
 
 import styles from './Clock.module.css';
 
-export const assets = [font];
-
-const fontConfig: FontConfig = {
-  fontFamily: 'ClockFont_26_12_09',
-  fontUrl: font,
-};
+const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
+const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
+const INACTIVE_DIGIT_CHANNEL = 180;
+const INACTIVE_DIGIT_COLOR = `rgb(${INACTIVE_DIGIT_CHANNEL}, ${INACTIVE_DIGIT_CHANNEL}, ${INACTIVE_DIGIT_CHANNEL})`;
 
 const getSweepColor = (number: number, position: number, ringSize: number) => {
   const lowerIndex = Math.floor(position);
@@ -25,27 +21,40 @@ const getSweepColor = (number: number, position: number, ringSize: number) => {
       : number === upperNumber
         ? fraction
         : 0;
-  // Lower this value to dim inactive digits further; full intensity stays pure red.
-  const inactiveDigitChannel = 180;
+  if (redIntensity === 0) return INACTIVE_DIGIT_COLOR;
+
+  // Lower INACTIVE_DIGIT_CHANNEL to dim inactive digits; full intensity stays pure red.
   const redChannel = Math.round(
-    inactiveDigitChannel + (255 - inactiveDigitChannel) * redIntensity,
+    INACTIVE_DIGIT_CHANNEL + (255 - INACTIVE_DIGIT_CHANNEL) * redIntensity,
   );
   const greenBlueChannel = Math.round(
-    inactiveDigitChannel * (1 - redIntensity),
+    INACTIVE_DIGIT_CHANNEL * (1 - redIntensity),
   );
 
   return `rgb(${redChannel}, ${greenBlueChannel}, ${greenBlueChannel})`;
 };
 
 const Clock_26_12_09 = () => {
-  useSuspenseFontLoader([fontConfig]);
+  useEffect(() => {
+    const preconnect = document.createElement('link');
+    preconnect.rel = 'preconnect';
+    preconnect.href = 'https://fonts.gstatic.com';
+    preconnect.crossOrigin = 'anonymous';
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href =
+      'https://fonts.googleapis.com/css2?family=Martian+Mono:wght@800&display=swap';
+
+    document.head.append(preconnect, stylesheet);
+    return () => {
+      preconnect.remove();
+      stylesheet.remove();
+    };
+  }, []);
 
   const time = useSmoothClock(16);
 
-  // Generate 60 tick marks (1-60) at 6-degree intervals
-  const ticks = Array.from({ length: 60 }, (_, i) => i + 1);
-  const minuteTicks = Array.from({ length: 60 }, (_, i) => i + 1);
-  const hours = Array.from({ length: 12 }, (_, i) => i + 1);
   const secondPosition = time.getSeconds() + time.getMilliseconds() / 1000;
   const minutePosition =
     time.getMinutes() + time.getSeconds() / 60 + time.getMilliseconds() / 60000;
@@ -62,7 +71,7 @@ const Clock_26_12_09 = () => {
         {/* Analog Clock */}
         <div className={styles.analogClock}>
           {/* Tick marks with numbers 1-60 */}
-          {ticks.map((num) => {
+          {SIXTY_MARKS.map((num) => {
             const color = getSweepColor(num, secondPosition, 60);
 
             return (
@@ -82,7 +91,7 @@ const Clock_26_12_09 = () => {
             );
           })}
 
-          {minuteTicks.map((num) => {
+          {SIXTY_MARKS.map((num) => {
             const color = getSweepColor(num, minutePosition, 60);
 
             return (
@@ -102,7 +111,7 @@ const Clock_26_12_09 = () => {
             );
           })}
 
-          {hours.map((hour) => {
+          {HOUR_MARKS.map((hour) => {
             const color = getSweepColor(hour, hourPosition, 12);
 
             return (
