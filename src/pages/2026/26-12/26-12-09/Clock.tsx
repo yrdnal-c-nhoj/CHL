@@ -25,9 +25,16 @@ const getSweepColor = (number: number, position: number, ringSize: number) => {
       : number === upperNumber
         ? fraction
         : 0;
-  const channel = Math.round(255 - 204 * redIntensity);
+  // Lower this value to dim inactive digits further; full intensity stays pure red.
+  const inactiveDigitChannel = 180;
+  const redChannel = Math.round(
+    inactiveDigitChannel + (255 - inactiveDigitChannel) * redIntensity,
+  );
+  const greenBlueChannel = Math.round(
+    inactiveDigitChannel * (1 - redIntensity),
+  );
 
-  return `rgb(255, ${channel}, ${channel})`;
+  return `rgb(${redChannel}, ${greenBlueChannel}, ${greenBlueChannel})`;
 };
 
 const Clock_26_12_09 = () => {

@@ -23,10 +23,8 @@
   position: relative;
   width: 100vmin;
   height: 100vmin;
-  /* border: 2px solid #ffffff; */
   border-radius: 50%;
-  /* background-color: #111111; */
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.649);
+  /* box-shadow: 0 0 30px rgba(255, 255, 255, 0.649); */
 }
 
 /* Tick marks around perimeter (numbers 1-60) */
@@ -38,6 +36,7 @@
   left: 50%;
   width: 100%;
   height: 100%;
+  letter-spacing: -2px;
   transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
   transform-origin: 50% 50%;
 }
@@ -48,7 +47,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: 'ClockFont_26_12_09', monospace;
-  font-size: 9vmin;
+  font-size: 5vmin;
   font-weight: 400;
   color: #ffffff;
   white-space: nowrap;
@@ -62,7 +61,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: 'ClockFont_26_12_09', monospace;
-  font-size: 7vmin;
+  font-size: 4vmin;
   font-weight: 400;
   color: #ffffff;
   white-space: nowrap;
@@ -75,7 +74,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: 'ClockFont_26_12_09', monospace;
-  font-size: 15vmin;
+  font-size: 10vmin;
   font-weight: 400;
   color: #ffffff;
   white-space: nowrap;
