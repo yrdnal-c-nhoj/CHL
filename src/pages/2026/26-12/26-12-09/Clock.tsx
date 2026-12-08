@@ -19,13 +19,14 @@ const fontConfig: FontConfig = {
 const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const COLORS = {
-  background: '#030712',
-  backgroundGlow: '#072a4a',
-  inactive: [105, 122, 148],
-  active: [255, 245, 80],
-  edge: [74, 222, 128],
+  background: '#02123c',
+  backgroundGlow: '#2a084f',
+  inactive: '#697a94',
+  active: '#fff204',
+  edge: '#fa070f',
 } as const;
 
+type HexColor = `#${string}`;
 type RGBColor = readonly [number, number, number];
 type ClockStyle = CSSProperties & {
   '--clock-background': string;
@@ -37,14 +38,25 @@ const clockStyle: ClockStyle = {
   '--clock-background-glow': COLORS.backgroundGlow,
 };
 
-const toRgb = ([red, green, blue]: RGBColor) =>
-  `rgb(${red}, ${green}, ${blue})`;
-const toRgba = ([red, green, blue]: RGBColor, alpha: number) =>
-  `rgba(${red}, ${green}, ${blue}, ${alpha})`;
-const INACTIVE_DIGIT_COLOR = toRgb(COLORS.inactive);
+const hexToRgb = (hex: HexColor): RGBColor => {
+  const value = Number.parseInt(hex.slice(1), 16);
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+};
+
+const rgbToHex = ([red, green, blue]: RGBColor) =>
+  `#${[red, green, blue]
+    .map((channel) => channel.toString(16).padStart(2, '0'))
+    .join('')}`;
+
+const toRgba = (hex: HexColor, alpha: number) => {
+  const [red, green, blue] = hexToRgb(hex);
+  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+};
+const INACTIVE_DIGIT_RGB = hexToRgb(COLORS.inactive);
+const ACTIVE_DIGIT_RGB = hexToRgb(COLORS.active);
 
 const interpolateColor = (from: RGBColor, to: RGBColor, progress: number) =>
-  toRgb([
+  rgbToHex([
     Math.round(from[0] + (to[0] - from[0]) * progress),
     Math.round(from[1] + (to[1] - from[1]) * progress),
     Math.round(from[2] + (to[2] - from[2]) * progress),
@@ -61,8 +73,8 @@ const getDigitStyle = (
   const intensity = Math.pow(Math.max(0, 1 - distance / sweepRadius), 2);
   const color =
     intensity === 0
-      ? INACTIVE_DIGIT_COLOR
-      : interpolateColor(COLORS.inactive, COLORS.active, intensity);
+      ? COLORS.inactive
+      : interpolateColor(INACTIVE_DIGIT_RGB, ACTIVE_DIGIT_RGB, intensity);
   const glow =
     intensity === 0
       ? 'none'
@@ -71,7 +83,8 @@ const getDigitStyle = (
   return {
     color,
     textShadow: glow,
-    WebkitTextStroke: `${0.6 * intensity}px ${toRgba(COLORS.edge, 0.8 * intensity)}`,
+    // Increase 1.2 to make the green outline thicker.
+    WebkitTextStroke: `${2.2 * intensity}px ${toRgba(COLORS.edge, 0.8 * intensity)}`,
     transform: `translateX(-50%) scale(${1 + intensity * 0.15})`,
   };
 };
