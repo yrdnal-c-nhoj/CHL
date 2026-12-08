@@ -20,6 +20,7 @@ const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const COLORS = {
   background: '#030712',
+  backgroundGlow: '#072a4a',
   inactive: [105, 122, 148],
   active: [255, 245, 80],
   edge: [74, 222, 128],
@@ -28,10 +29,12 @@ const COLORS = {
 type RGBColor = readonly [number, number, number];
 type ClockStyle = CSSProperties & {
   '--clock-background': string;
+  '--clock-background-glow': string;
 };
 
 const clockStyle: ClockStyle = {
   '--clock-background': COLORS.background,
+  '--clock-background-glow': COLORS.backgroundGlow,
 };
 
 const toRgb = ([red, green, blue]: RGBColor) =>
