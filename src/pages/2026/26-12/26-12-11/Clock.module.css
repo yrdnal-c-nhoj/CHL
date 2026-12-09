@@ -44,10 +44,6 @@
   position: relative;
   width: 40vmin;
   height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
