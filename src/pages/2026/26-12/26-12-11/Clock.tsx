@@ -36,13 +36,6 @@ const Clock_26_12_11 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
     <main className={styles.container}>
       <video
@@ -82,9 +75,6 @@ const Clock_26_12_11 = () => {
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );

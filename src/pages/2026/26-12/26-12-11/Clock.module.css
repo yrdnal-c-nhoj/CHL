@@ -1,3 +1,4 @@
+/* Full-screen clock layout. */
 .container {
   position: relative;
   width: 100vw;
@@ -12,14 +13,21 @@
 }
 
 .backgroundVideo {
+  /* Laptop: 1.0 keeps the original size. Increase to zoom in. */
+  --desktop-video-scale: 1;
+  /* Laptop: 0% is centered; negative moves left, positive moves right. */
+  --desktop-video-x: 0%;
+
   position: absolute;
   inset: 0;
   z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.24;
+  object-position: center center;
   pointer-events: none;
+  transform: translateX(var(--desktop-video-x))
+    scale(var(--desktop-video-scale));
 }
 
 .clockWrapper {
@@ -42,6 +50,29 @@
   box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
+@media (max-width: 600px) and (orientation: portrait) {
+  .backgroundVideo {
+    /* Phone: 100% fills the width; lower values shrink it while keeping aspect ratio. */
+    --phone-video-width: 100%;
+    /* Phone: 0% is centered; negative moves left, positive moves right. */
+    --phone-video-x: 0%;
+
+    inset: auto 0;
+    top: 50%;
+    width: var(--phone-video-width);
+    height: auto;
+    object-fit: contain;
+    object-position: center center;
+    transform: translate(var(--phone-video-x), -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    will-change: auto;
+  }
+}
+
 /* Base Hand Styles */
 .hand {
   position: absolute;
@@ -49,26 +80,51 @@
   left: 50%;
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
+  border-radius: 50% 50% 25% 25%;
   will-change: transform;
+
+  /* Shiny black plastic */
+  background: linear-gradient(
+    90deg,
+    #080808 0%,
+    #242424 15%,
+    #080808 30%,
+    #555555 48%,
+    #171717 62%,
+    #030303 85%,
+    #202020 100%
+  );
+
+  box-shadow:
+    inset 1px 0 2px rgba(255, 255, 255, 0.45),
+    inset -2px 0 3px rgba(0, 0, 0, 0.9),
+    inset 0 2px 2px rgba(255, 255, 255, 0.35),
+    0 2px 5px rgba(0, 0, 0, 0.8),
+    0 0 3px rgba(255, 255, 255, 0.2);
 }
 
 .hourHand {
   width: 1.2vmin;
   height: 10vmin;
-  background-color: #ffffff;
 }
 
 .minuteHand {
   width: 0.8vmin;
   height: 18vmin;
-  background-color: #ffffff;
 }
 
 .secondHand {
   width: 0.4vmin;
   height: 20vmin;
-  background-color: #ff3333;
+
+  background: linear-gradient(
+    90deg,
+    #030303 0%,
+    #292929 25%,
+    #777777 48%,
+    #181818 70%,
+    #000000 100%
+  );
 }
 
 .centerPin {
@@ -78,27 +134,19 @@
   width: 1.5vmin;
   height: 1.5vmin;
   border-radius: 50%;
-  background-color: #ffffff;
   transform: translate(-50%, -50%);
   z-index: 10;
-}
 
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-}
+  background: radial-gradient(
+    circle at 35% 30%,
+    #777777 0%,
+    #292929 25%,
+    #080808 65%,
+    #000000 100%
+  );
 
-@media (prefers-reduced-motion: reduce) {
-  .backgroundVideo {
-    display: none;
-  }
-
-  .hand {
-    will-change: auto;
-  }
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.9),
+    0 1px 5px rgba(0, 0, 0, 0.8);
 }
