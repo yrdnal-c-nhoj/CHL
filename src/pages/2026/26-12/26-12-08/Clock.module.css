@@ -33,13 +33,13 @@
 .digitalClock {
   display: flex;
   align-items: center;
-  gap: 0.12em;
+  /* gap: 0.12em; */
   color: #f33cb9;
   font-family: 'ClockFont_26_12_08', monospace;
   font-size: clamp(2rem, 10vw, 5rem);
   font-weight: 400;
-  letter-spacing: 0;
-  text-shadow: -2px -2px 0 rgba(34, 237, 247, 0.999);
+  letter-spacing: -10;
+  text-shadow: -3px -3px 0 rgba(34, 237, 247, 0.999);
 }
 
 .digitGroup {
