@@ -5641,7 +5641,7 @@
     "path": "26-12-09",
     "date": "26-12-09",
     "title": "Glimmer",
-    "tags": ["image-free", "analog", "typeface"]
+    "tags": ["analog", "hand", "image-free", "typeface"]
   },
   {
     "path": "26-12-10",
@@ -5667,6 +5667,6 @@
     "path": "26-12-12",
     "date": "26-12-12",
     "title": "Pale Blue Dot",
-    "tags": ["analog", "Earth", "light", "planet", "space"]
+    "tags": ["Earth", "analog", "light", "planet", "space"]
   }
 ]

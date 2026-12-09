@@ -98,11 +98,13 @@ const Clock_26_12_09 = () => {
   const currentSecond = Math.floor(secondPosition) || 60;
   const minutePosition =
     time.getMinutes() + time.getSeconds() / 60 + time.getMilliseconds() / 60000;
+  const currentMinute = Math.floor(minutePosition) || 60;
   const hourPosition =
     (time.getHours() % 12) +
     time.getMinutes() / 60 +
     time.getSeconds() / 3600 +
     time.getMilliseconds() / 3600000;
+  const currentHour = Math.floor(hourPosition) || 12;
 
   return (
     <main className={styles.container} style={clockStyle}>
@@ -151,7 +153,14 @@ const Clock_26_12_09 = () => {
                   } as React.CSSProperties & Record<string, string>
                 }
               >
-                <span className={styles.minuteNumber} style={digitStyle}>
+                <span
+                  className={
+                    num === currentMinute
+                      ? `${styles.minuteNumber} ${styles.twinkle}`
+                      : styles.minuteNumber
+                  }
+                  style={digitStyle}
+                >
                   {num.toString().padStart(2, '0')}
                 </span>
               </div>
@@ -171,7 +180,14 @@ const Clock_26_12_09 = () => {
                   } as React.CSSProperties & Record<string, string>
                 }
               >
-                <span className={styles.hourNumber} style={digitStyle}>
+                <span
+                  className={
+                    hour === currentHour
+                      ? `${styles.hourNumber} ${styles.twinkle}`
+                      : styles.hourNumber
+                  }
+                  style={digitStyle}
+                >
                   {hour.toString().padStart(2, '0')}
                 </span>
               </div>
