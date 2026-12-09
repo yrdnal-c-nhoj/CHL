@@ -19,7 +19,7 @@ const fontConfig: FontConfig = {
 const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const COLORS = {
-  background: '#02123c',
+  background: '#034448',
   backgroundGlow: '#2a084f',
   inactive: '#697a94',
   active: '#fff204',
@@ -78,7 +78,7 @@ const getDigitStyle = (
   const glow =
     intensity === 0
       ? 'none'
-      : `0 0 ${0.18 * intensity}em ${toRgba(COLORS.edge, 0.3 * intensity)}`;
+      : `0 0 ${0.32 * intensity}em ${toRgba(COLORS.edge, 0.7 * intensity)}, 0 0 ${0.72 * intensity}em ${toRgba(COLORS.active, 0.55 * intensity)}, 0 0 ${1.1 * intensity}em ${toRgba(COLORS.edge, 0.4 * intensity)}`;
 
   return {
     color,
@@ -95,6 +95,7 @@ const Clock_26_12_09 = () => {
   const time = useSmoothClock(16);
 
   const secondPosition = time.getSeconds() + time.getMilliseconds() / 1000;
+  const currentSecond = Math.floor(secondPosition) || 60;
   const minutePosition =
     time.getMinutes() + time.getSeconds() / 60 + time.getMilliseconds() / 60000;
   const hourPosition =
@@ -123,7 +124,14 @@ const Clock_26_12_09 = () => {
                   } as React.CSSProperties & Record<string, string>
                 }
               >
-                <span className={styles.tickNumber} style={digitStyle}>
+                <span
+                  className={
+                    num === currentSecond
+                      ? `${styles.tickNumber} ${styles.twinkle}`
+                      : styles.tickNumber
+                  }
+                  style={digitStyle}
+                >
                   {num.toString().padStart(2, '0')}
                 </span>
               </div>

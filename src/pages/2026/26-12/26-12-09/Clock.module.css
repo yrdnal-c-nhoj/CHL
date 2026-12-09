@@ -6,13 +6,12 @@
   background-image: radial-gradient(
     circle at center,
     var(--clock-background-glow) 0%,
-    var(--clock-background) 72%
+    var(--clock-background) 42%
   );
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
 }
 
@@ -26,9 +25,9 @@
 
 .analogClock {
   position: relative;
-  width: 100vmin;
-  height: 100vmin;
-  letter-spacing: -0.2em;
+  width: 103vmin;
+  height: 103vmin;
+  font-weight: bold;
   border-radius: 50%;
 }
 
@@ -56,15 +55,41 @@
 
 .tickNumber {
   top: 1%;
-  font-size: 5.5vmin;
+  font-size: 6vmin;
+  letter-spacing: -0.1em;
 }
 
 .minuteNumber {
-  top: 10%;
-  font-size: 5vmin;
+  top: 8%;
+  font-size: 5.3vmin;
+  letter-spacing: -0.1em;
 }
 
 .hourNumber {
-  top: 21%;
-  font-size: 11.7vmin;
+  top: 18%;
+  font-size: 13vmin;
+  letter-spacing: -0.1em;
+}
+
+.twinkle {
+  animation: time-hit-twinkle 420ms ease-out;
+}
+
+@keyframes time-hit-twinkle {
+  0% {
+    filter: brightness(1);
+  }
+  35% {
+    filter: brightness(2.4) drop-shadow(0 0 0.6em #fff204)
+      drop-shadow(0 0 1.2em rgba(250, 7, 15, 0.9));
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+  }
 }
