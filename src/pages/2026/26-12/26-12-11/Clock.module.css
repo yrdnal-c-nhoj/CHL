@@ -3,7 +3,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #0377f3;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,9 +14,9 @@
 
 .backgroundVideo {
   /* Laptop: 1.0 keeps the original size. Increase to zoom in. */
-  --desktop-video-scale: 1;
+  --desktop-video-scale: 1.12;
   /* Laptop: 0% is centered; negative moves left, positive moves right. */
-  --desktop-video-x: 0%;
+  --desktop-video-x: -2%;
 
   position: absolute;
   inset: 0;
@@ -31,12 +31,15 @@
 }
 
 .clockWrapper {
+  /* Move the clock up: decrease this value toward -10dvh or more. */
+  --clock-offset-y: -6dvh;
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  /* gap: 222rem; */
+  transform: translateY(var(--clock-offset-y));
 }
 
 /* Analog Clock */
@@ -47,11 +50,15 @@
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
+  .clockWrapper {
+    /* Move the clock up: decrease this value toward -10dvh or more. */
+    --clock-offset-y: -3dvh;
+  }
   .backgroundVideo {
     /* Phone: 100% fills the width; lower values shrink it while keeping aspect ratio. */
-    --phone-video-width: 100%;
+    --phone-video-width: 200%;
     /* Phone: 0% is centered; negative moves left, positive moves right. */
-    --phone-video-x: 0%;
+    --phone-video-x: -26%;
 
     inset: auto 0;
     top: 50%;
@@ -71,32 +78,69 @@
 
 /* Base Hand Styles */
 .hand {
+  --tube-shadow: #0e438d;
+  --tube-base: #0756a6;
+  --tube-light: #168ef0;
+  --tube-highlight: #a6dfff;
+
   position: absolute;
   top: 50%;
   left: 50%;
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 50% 50% 25% 25%;
+  border-radius: 0;
   will-change: transform;
 
-  /* Shiny black plastic */
-  background: linear-gradient(
-    90deg,
-    #080808 0%,
-    #242424 15%,
-    #080808 30%,
-    #555555 48%,
-    #171717 62%,
-    #030303 85%,
-    #202020 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0 8%,
+      transparent 20% 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--tube-shadow) 0%,
+      var(--tube-base) 16%,
+      var(--tube-light) 34%,
+      var(--tube-highlight) 43%,
+      var(--tube-light) 54%,
+      var(--tube-base) 72%,
+      var(--tube-shadow) 100%
+    );
 
   box-shadow:
-    inset 1px 0 2px rgba(255, 255, 255, 0.45),
-    inset -2px 0 3px rgba(0, 0, 0, 0.9),
-    inset 0 2px 2px rgba(255, 255, 255, 0.35),
-    0 2px 5px rgba(0, 0, 0, 0.8),
-    0 0 3px rgba(255, 255, 255, 0.2);
+    inset 1px 0 2px rgba(202, 239, 255, 0.75),
+    inset -2px 0 3px rgba(1, 25, 67, 0.85),
+    0 2px 5px rgba(0, 20, 62, 0.9),
+    0 0 4px rgba(62, 181, 255, 0.45);
+}
+
+.hand::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 180%;
+  aspect-ratio: 1.5;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 42% 35%,
+      #d7f3ff 0 8%,
+      var(--tube-highlight) 12% 24%,
+      var(--tube-light) 32% 43%,
+      var(--tube-shadow) 52% 58%,
+      transparent 62%
+    ),
+    linear-gradient(
+      90deg,
+      var(--tube-shadow),
+      var(--tube-light),
+      var(--tube-highlight),
+      var(--tube-shadow)
+    );
+  filter: drop-shadow(0 1px 1px rgba(0, 20, 62, 0.9));
 }
 
 .hourHand {
@@ -112,37 +156,4 @@
 .secondHand {
   width: 0.4vmin;
   height: 20vmin;
-
-  background: linear-gradient(
-    90deg,
-    #030303 0%,
-    #292929 25%,
-    #777777 48%,
-    #181818 70%,
-    #000000 100%
-  );
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-
-  background: radial-gradient(
-    circle at 35% 30%,
-    #777777 0%,
-    #292929 25%,
-    #080808 65%,
-    #000000 100%
-  );
-
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.65),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.9),
-    0 1px 5px rgba(0, 0, 0, 0.8);
 }
