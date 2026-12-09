@@ -37,6 +37,7 @@
   font-family: 'ClockFont_26_12_08', monospace;
   font-size: clamp(2rem, 18vw, 15rem);
   font-weight: 400;
+  opacity: 0.9;
   text-shadow: -3px -3px 0 rgba(34, 237, 247, 0.999);
 }
 
