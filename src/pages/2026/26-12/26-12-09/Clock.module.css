@@ -6,7 +6,7 @@
   background-image: radial-gradient(
     circle at center,
     var(--clock-background-glow) 0%,
-    var(--clock-background) 42%
+    var(--clock-background) 9%
   );
   display: flex;
   flex-direction: column;
@@ -80,8 +80,8 @@
     filter: brightness(1);
   }
   35% {
-    filter: brightness(2.4) drop-shadow(0 0 0.6em #fff204)
-      drop-shadow(0 0 1.2em rgba(250, 7, 15, 0.9));
+    filter: brightness(2.4) drop-shadow(0 0 0.6em #ffffff)
+      drop-shadow(0 0 1.2em rgb(165, 250, 7));
   }
   100% {
     filter: brightness(1);

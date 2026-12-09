@@ -19,8 +19,8 @@ const fontConfig: FontConfig = {
 const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const COLORS = {
-  background: '#034448',
-  backgroundGlow: '#2a084f',
+  background: '#021516',
+  backgroundGlow: '#2e1845a1',
   inactive: '#697a94',
   active: '#fff204',
   edge: '#fa070f',
