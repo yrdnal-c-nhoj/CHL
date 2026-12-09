@@ -52,7 +52,7 @@
 @media (max-width: 600px) and (orientation: portrait) {
   .digitalClock {
     transform: rotate(90deg);
-    font-size: clamp(1.5rem, 10vw, 8rem);
+    font-size: clamp(1.5rem, 18dvh, 14rem);
   }
 }
 
