@@ -19,9 +19,10 @@ const fontConfig: FontConfig = {
 const SIXTY_MARKS = Array.from({ length: 60 }, (_, index) => index + 1);
 const HOUR_MARKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const COLORS = {
-  background: '#021516',
+  background: '#194134',
   backgroundGlow: '#2e1845a1',
-  inactive: '#697a94',
+  backgroundMid: '#0b2d37',
+  inactive: '#946c69',
   active: '#fff204',
   edge: '#fa070f',
 } as const;
@@ -31,11 +32,13 @@ type RGBColor = readonly [number, number, number];
 type ClockStyle = CSSProperties & {
   '--clock-background': string;
   '--clock-background-glow': string;
+  '--clock-background-mid': string;
 };
 
 const clockStyle: ClockStyle = {
   '--clock-background': COLORS.background,
   '--clock-background-glow': COLORS.backgroundGlow,
+  '--clock-background-mid': COLORS.backgroundMid,
 };
 
 const hexToRgb = (hex: HexColor): RGBColor => {
