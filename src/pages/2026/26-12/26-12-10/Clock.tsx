@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect } from 'react';
 
 import styles from './Clock.module.css';
 
-const Clock_26_12_10 = () => {
+const Clock_26_12_12 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -76,6 +76,6 @@ const Clock_26_12_10 = () => {
   );
 };
 
-Clock_26_12_10.displayName = 'Clock_26_12_10';
+Clock_26_12_12.displayName = 'Clock_26_12_12';
 
-export default Clock_26_12_10;
+export default Clock_26_12_12;
