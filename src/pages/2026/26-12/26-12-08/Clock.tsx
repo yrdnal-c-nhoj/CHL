@@ -18,7 +18,6 @@ const fontConfig: FontConfig = {
 const screenReaderTimeFormat: Intl.DateTimeFormatOptions = {
   hour: 'numeric',
   minute: '2-digit',
-  second: '2-digit',
   hour12: true,
 };
 
@@ -27,11 +26,8 @@ const Clock_26_12_08 = () => {
 
   const time = useClock();
   const hour24 = time.getHours();
-  const hours = String(hour24 % 12 || 12)
-    .padStart(2, '0')
-    .split('');
+  const hours = String(hour24 % 12 || 12).split('');
   const minutes = String(time.getMinutes()).padStart(2, '0').split('');
-  const seconds = String(time.getSeconds()).padStart(2, '0').split('');
   const period = hour24 < 12 ? 'AM' : 'PM';
 
   return (
@@ -51,25 +47,13 @@ const Clock_26_12_08 = () => {
         <div className={styles.digitalClock}>
           <div className={styles.digitGroup}>
             {hours.map((digit, index) => (
-              <span key={`hour-${index}`} className={styles.digit}>
-                {digit}
-              </span>
+              <span key={`hour-${index}`}>{digit}</span>
             ))}
           </div>
           <span>:</span>
           <div className={styles.digitGroup}>
             {minutes.map((digit, index) => (
-              <span key={`minute-${index}`} className={styles.digit}>
-                {digit}
-              </span>
-            ))}
-          </div>
-          <span>:</span>
-          <div className={styles.digitGroup}>
-            {seconds.map((digit, index) => (
-              <span key={`second-${index}`} className={styles.digit}>
-                {digit}
-              </span>
+              <span key={`minute-${index}`}>{digit}</span>
             ))}
           </div>
           <span className={styles.period}>{period}</span>
