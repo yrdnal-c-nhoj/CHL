@@ -35,7 +35,7 @@
   align-items: center;
   color: #f33cb9;
   font-family: 'ClockFont_26_12_08', monospace;
-  font-size: clamp(2rem, 18vw, 8rem);
+  font-size: clamp(2rem, 18vw, 15rem);
   font-weight: 400;
   text-shadow: -3px -3px 0 rgba(34, 237, 247, 0.999);
 }
@@ -47,6 +47,13 @@
 
 .period {
   margin-left: 0.12em;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .digitalClock {
+    transform: rotate(90deg);
+    font-size: clamp(1.5rem, 10vw, 8rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
