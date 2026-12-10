@@ -26,8 +26,8 @@
   justify-content: flex-start;
   width: 100%;
   height: 100%;
-  padding-right: 34vw;
-  transform: perspective(55vmin) rotateY(-32deg) rotate(-4deg);
+  /* padding-right: 34vw; */
+  transform: perspective(25vmin) rotateY(-32deg) rotate(-4deg);
   transform-origin: center;
 }
 
@@ -38,7 +38,7 @@
   font-family:
     'ClockFont_26_12_10', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono',
     monospace;
-  font-size: clamp(7rem, 24vw, 15rem);
+  font-size: clamp(7rem, 25vw, 25rem);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   color: transparent;
@@ -61,7 +61,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 0.65em;
+  width: 0.4em;
   line-height: 1;
   text-align: center;
 }
@@ -69,11 +69,11 @@
 @media (max-width: 600px) {
   .clockWrapper {
     padding-right: 64vh;
-    transform: perspective(20vh) rotateY(-32deg) rotate(-6deg);
+    transform: perspective(20vh) rotateY(-32deg) rotate(-3deg);
   }
 
   .digitalClock {
-    font-size: clamp(3rem, 19vh, 11rem);
+    font-size: clamp(3rem, 24vh, 11rem);
   }
 
   .digit {
