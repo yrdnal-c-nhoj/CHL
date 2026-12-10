@@ -5,10 +5,11 @@ import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 
 import curtainVideo from '@/assets/images/26_images/26-12/26-12-10/curtain.mp4';
-import font_26_12_10 from '@/assets/fonts/26fonts/26-12-10.otf?url';
+import glitterImage from '@/assets/images/26_images/26-12/26-12-10/glitter.webp';
+import font_26_12_10 from '@/assets/fonts/26fonts/26-12-10.ttf?url';
 import styles from './Clock.module.css';
 
-export const assets = [curtainVideo, font_26_12_10];
+export const assets = [curtainVideo, glitterImage, font_26_12_10];
 
 const fontConfig: FontConfig = {
   fontFamily: 'ClockFont_26_12_10',
@@ -47,7 +48,12 @@ const Clock_26_12_10 = () => {
   const seconds = String(time.getSeconds()).padStart(2, '0');
 
   return (
-    <main className={styles.container}>
+    <main
+      className={styles.container}
+      style={
+        { '--glitter-image': `url(${glitterImage})` } as React.CSSProperties
+      }
+    >
       <SRTime time={time} />
       <video
         ref={videoRef}
@@ -63,10 +69,8 @@ const Clock_26_12_10 = () => {
         <div className={styles.digitalClock}>
           <span className={styles.digit}>{hours.charAt(0)}</span>
           <span className={styles.digit}>{hours.charAt(1)}</span>
-          <span className={styles.colon}>:</span>
           <span className={styles.digit}>{minutes.charAt(0)}</span>
           <span className={styles.digit}>{minutes.charAt(1)}</span>
-          <span className={styles.colon}>:</span>
           <span className={styles.digit}>{seconds.charAt(0)}</span>
           <span className={styles.digit}>{seconds.charAt(1)}</span>
         </div>
