@@ -4,84 +4,66 @@
   height: 100dvh;
   background-color: #000000;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
 }
 
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+}
+
 .clockWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-}
-
-/* Analog Clock */
-.analogClock {
   position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: perspective(55vmin) rotateY(-32deg);
+  transform-origin: center center;
 }
 
-/* Base Hand Styles */
-.hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
-  will-change: transform;
-}
-
-.hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
-}
-
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
-/* Digital Clock */
 .digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family:
+    'ClockFont_26_12_10', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono',
+    monospace;
   font-size: clamp(2rem, 8vw, 5rem);
   font-weight: 400;
   color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 20px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.65em;
+  line-height: 1;
+  text-align: center;
+}
+
+.colon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.35em;
+  line-height: 1;
+  transform: translateY(-0.08em);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hand {
-    will-change: auto;
+  .backgroundVideo {
+    display: none;
   }
 }
