@@ -19,6 +19,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: grayscale(1) invert(1);
   pointer-events: none;
 }
 
@@ -35,7 +36,16 @@
   font-size: clamp(2rem, 18vw, 8rem);
   font-weight: 400;
   color: #f1e8db;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  text-shadow:
+    -0.04em -0.04em 0 #000,
+    0 -0.04em 0 #000,
+    0.04em -0.04em 0 #000,
+    -0.04em 0 0 #000,
+    0.04em 0 0 #000,
+    -0.04em 0.04em 0 #000,
+    0 0.04em 0 #000,
+    0.04em 0.04em 0 #000,
+    0 0 20px rgba(255, 255, 255, 0.5);
   position: relative;
   z-index: 1;
 }
