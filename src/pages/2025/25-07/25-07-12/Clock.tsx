@@ -116,7 +116,6 @@ const FibonacciClock = () => {
         {numbers.map(({ angle, value }, i) => (
           <div
             key={i}
-            className="number"
             style={{
               position: 'absolute',
               top: '50%',

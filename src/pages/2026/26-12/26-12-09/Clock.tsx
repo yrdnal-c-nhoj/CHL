@@ -1,3 +1,4 @@
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 
 import SRTime from '@/components/SRTime';
@@ -49,15 +50,15 @@ const hexToRgb = (hex: string): RGB => {
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
 };
 
-const rgbToHex = ([red, green, blue]: RGB) =>
-  `#${[red, green, blue]
+const rgbToHex = ([r, g, b]: RGB) =>
+  `#${[r, g, b]
     .map((channel) => Math.round(channel).toString(16).padStart(2, '0'))
     .join('')}`;
 
 const toRgba = (hex: string, alpha: number) => {
-  const [red, green, blue] = hexToRgb(hex);
+  const [r, g, b] = hexToRgb(hex);
 
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
 const INACTIVE_RGB = hexToRgb(COLORS.inactive);
@@ -81,7 +82,9 @@ const getDigitStyle = (
   sweep: number,
 ): CSSProperties => {
   const difference = Math.abs((position % size) - number);
+
   const distance = Math.min(difference, size - difference);
+
   const intensity = Math.pow(Math.max(0, 1 - distance / sweep), 2);
 
   if (intensity === 0) {
@@ -111,6 +114,77 @@ const getDigitStyle = (
 const getCurrentValue = (position: number, size: number) =>
   Math.floor(position) || size;
 
+interface RingProps {
+  size: number;
+  step: number;
+  sweep: number;
+  position: number;
+  className: string | undefined;
+  ringId: string;
+}
+
+const Ring = memo(
+  ({ size, step, sweep, position, className, ringId }: RingProps) => {
+    const current = getCurrentValue(position, size);
+
+    const previousValue = useRef(current);
+    const [twinkleValue, setTwinkleValue] = useState(0);
+
+    useEffect(() => {
+      if (previousValue.current !== current) {
+        previousValue.current = current;
+        setTwinkleValue(current);
+      }
+    }, [current]);
+
+    const ticks = useMemo(
+      () =>
+        Array.from({ length: size }, (_, index) => {
+          const number = index + 1;
+
+          return {
+            number,
+            angle: `${number * step}deg`,
+          };
+        }),
+      [size, step],
+    );
+
+    return (
+      <>
+        {ticks.map(({ number, angle }) => {
+          const tickStyle: TickStyle = {
+            '--angle': angle,
+          };
+
+          return (
+            <div
+              key={`${ringId}-${number}`}
+              className={styles.tick}
+              style={tickStyle}
+            >
+              <span
+                key={`${ringId}-${number}-${twinkleValue === number ? twinkleValue : 0}`}
+                className={[
+                  className,
+                  twinkleValue === number ? styles.twinkle : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                style={getDigitStyle(number, position, size, sweep)}
+              >
+                {number.toString().padStart(2, '0')}
+              </span>
+            </div>
+          );
+        })}
+      </>
+    );
+  },
+);
+
+Ring.displayName = 'Ring';
+
 const Clock_26_12_09 = () => {
   useSuspenseFontLoader([fontConfig]);
 
@@ -127,70 +201,38 @@ const Clock_26_12_09 = () => {
     time.getSeconds() / 3600 +
     time.getMilliseconds() / 3600000;
 
-  const rings = [
-    {
-      size: 60,
-      step: 6,
-      sweep: 3,
-      className: styles.tickNumber,
-      position: secondsPosition,
-    },
-    {
-      size: 60,
-      step: 6,
-      sweep: 3,
-      className: styles.minuteNumber,
-      position: minutesPosition,
-    },
-    {
-      size: 12,
-      step: 30,
-      sweep: 2,
-      className: styles.hourNumber,
-      position: hoursPosition,
-    },
-  ] as const;
-
   return (
     <main className={styles.container} style={clockStyle}>
       <SRTime time={time} />
 
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.analogClock}>
-          {rings.map((ring, ringIndex) => {
-            const current = getCurrentValue(ring.position, ring.size);
+          <Ring
+            ringId="seconds"
+            size={60}
+            step={6}
+            sweep={3}
+            position={secondsPosition}
+            className={styles.tickNumber}
+          />
 
-            return Array.from({ length: ring.size }, (_, index) => {
-              const number = index + 1;
-              const active = number === current;
+          <Ring
+            ringId="minutes"
+            size={60}
+            step={6}
+            sweep={3}
+            position={minutesPosition}
+            className={styles.minuteNumber}
+          />
 
-              const tickStyle: TickStyle = {
-                '--angle': `${number * ring.step}deg`,
-              };
-
-              return (
-                <div
-                  key={`${ringIndex}-${number}`}
-                  className={styles.tick}
-                  style={tickStyle}
-                >
-                  <span
-                    className={[ring.className, active ? styles.twinkle : '']
-                      .filter(Boolean)
-                      .join(' ')}
-                    style={getDigitStyle(
-                      number,
-                      ring.position,
-                      ring.size,
-                      ring.sweep,
-                    )}
-                  >
-                    {number.toString().padStart(2, '0')}
-                  </span>
-                </div>
-              );
-            });
-          })}
+          <Ring
+            ringId="hours"
+            size={12}
+            step={30}
+            sweep={2}
+            position={hoursPosition}
+            className={styles.hourNumber}
+          />
         </div>
       </div>
     </main>
