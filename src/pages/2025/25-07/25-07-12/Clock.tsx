@@ -171,7 +171,6 @@ const FibonacciClock = () => {
         />
         <div
           ref={secondHandRef}
-          className="hand second-hand"
           style={{
             position: 'absolute',
             bottom: '50%',
