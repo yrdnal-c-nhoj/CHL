@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useMemo } from 'react';
 import type { CSSProperties } from 'react';
 
 import SRTime from '@/components/SRTime';
@@ -50,12 +50,12 @@ const hexToRgb = (hex: string): RGB => {
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
 };
 
-const rgbToHex = ([r, g, b]: RGB) =>
+const rgbToHex = ([r, g, b]: RGB): string =>
   `#${[r, g, b]
     .map((channel) => Math.round(channel).toString(16).padStart(2, '0'))
     .join('')}`;
 
-const toRgba = (hex: string, alpha: number) => {
+const toRgba = (hex: string, alpha: number): string => {
   const [r, g, b] = hexToRgb(hex);
 
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
@@ -64,7 +64,7 @@ const toRgba = (hex: string, alpha: number) => {
 const INACTIVE_RGB = hexToRgb(COLORS.inactive);
 const ACTIVE_RGB = hexToRgb(COLORS.active);
 
-const interpolateColor = (progress: number) => {
+const interpolateColor = (progress: number): string => {
   const [ir, ig, ib] = INACTIVE_RGB;
   const [ar, ag, ab] = ACTIVE_RGB;
 
@@ -82,12 +82,11 @@ const getDigitStyle = (
   sweep: number,
 ): CSSProperties => {
   const difference = Math.abs((position % size) - number);
-
   const distance = Math.min(difference, size - difference);
 
   const intensity = Math.pow(Math.max(0, 1 - distance / sweep), 2);
 
-  if (intensity === 0) {
+  if (intensity <= 0) {
     return {
       color: COLORS.inactive,
       textShadow: 'none',
@@ -98,20 +97,22 @@ const getDigitStyle = (
 
   return {
     color: interpolateColor(intensity),
-    textShadow: [
-      `0 0 ${0.32 * intensity}em ${toRgba(COLORS.edge, 0.7 * intensity)}`,
-      `0 0 ${0.72 * intensity}em ${toRgba(COLORS.active, 0.55 * intensity)}`,
-      `0 0 ${1.1 * intensity}em ${toRgba(COLORS.edge, 0.4 * intensity)}`,
-    ].join(', '),
-    WebkitTextStroke: `${2.2 * intensity}px ${toRgba(
+
+    textShadow: `
+      0 0 ${0.45 * intensity}em ${toRgba(COLORS.edge, 0.65 * intensity)},
+      0 0 ${0.9 * intensity}em ${toRgba(COLORS.active, 0.45 * intensity)}
+    `,
+
+    WebkitTextStroke: `${1.5 * intensity}px ${toRgba(
       COLORS.edge,
-      0.8 * intensity,
+      0.7 * intensity,
     )}`,
-    transform: `translateX(-50%) scale(${1 + intensity * 0.15})`,
+
+    transform: `translateX(-50%) scale(${1 + intensity * 0.12})`,
   };
 };
 
-const getCurrentValue = (position: number, size: number) =>
+const getCurrentValue = (position: number, size: number): number =>
   Math.floor(position) || size;
 
 interface RingProps {
@@ -127,26 +128,12 @@ const Ring = memo(
   ({ size, step, sweep, position, className, ringId }: RingProps) => {
     const current = getCurrentValue(position, size);
 
-    const previousValue = useRef(current);
-    const [twinkleValue, setTwinkleValue] = useState(0);
-
-    useEffect(() => {
-      if (previousValue.current !== current) {
-        previousValue.current = current;
-        setTwinkleValue(current);
-      }
-    }, [current]);
-
     const ticks = useMemo(
       () =>
-        Array.from({ length: size }, (_, index) => {
-          const number = index + 1;
-
-          return {
-            number,
-            angle: `${number * step}deg`,
-          };
-        }),
+        Array.from({ length: size }, (_, index) => ({
+          number: index + 1,
+          angle: `${(index + 1) * step}deg`,
+        })),
       [size, step],
     );
 
@@ -157,6 +144,8 @@ const Ring = memo(
             '--angle': angle,
           };
 
+          const isCurrent = current === number;
+
           return (
             <div
               key={`${ringId}-${number}`}
@@ -164,16 +153,12 @@ const Ring = memo(
               style={tickStyle}
             >
               <span
-                key={`${ringId}-${number}-${twinkleValue === number ? twinkleValue : 0}`}
-                className={[
-                  className,
-                  twinkleValue === number ? styles.twinkle : '',
-                ]
+                className={[className, isCurrent ? styles.twinkle : '']
                   .filter(Boolean)
                   .join(' ')}
                 style={getDigitStyle(number, position, size, sweep)}
               >
-                {number.toString().padStart(2, '0')}
+                {String(number).padStart(2, '0')}
               </span>
             </div>
           );
@@ -188,18 +173,20 @@ Ring.displayName = 'Ring';
 const Clock_26_12_09 = () => {
   useSuspenseFontLoader([fontConfig]);
 
-  const time = useSmoothClock(16);
+  // Lower rendering frequency for mobile performance.
+  const time = useSmoothClock(50);
 
-  const secondsPosition = time.getSeconds() + time.getMilliseconds() / 1000;
+  const milliseconds = time.getMilliseconds();
+  const seconds = time.getSeconds();
+  const minutes = time.getMinutes();
+  const hours = time.getHours();
 
-  const minutesPosition =
-    time.getMinutes() + time.getSeconds() / 60 + time.getMilliseconds() / 60000;
+  const secondsPosition = seconds + milliseconds / 1000;
+
+  const minutesPosition = minutes + seconds / 60 + milliseconds / 60000;
 
   const hoursPosition =
-    (time.getHours() % 12) +
-    time.getMinutes() / 60 +
-    time.getSeconds() / 3600 +
-    time.getMilliseconds() / 3600000;
+    (hours % 12) + minutes / 60 + seconds / 3600 + milliseconds / 3600000;
 
   return (
     <main className={styles.container} style={clockStyle}>
