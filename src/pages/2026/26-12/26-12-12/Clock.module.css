@@ -17,9 +17,9 @@
   z-index: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   object-position: center;
-  filter: grayscale(1) invert(1);
+  filter: grayscale(1);
   pointer-events: none;
 }
 
@@ -35,7 +35,7 @@
   font-family: 'ClockFont_26_12_12', monospace;
   font-size: clamp(2rem, 18vw, 8rem);
   font-weight: 400;
-  color: #f1e8db;
+  color: #efddc4;
   text-shadow:
     -0.04em -0.04em 0 #000,
     0 -0.04em 0 #000,

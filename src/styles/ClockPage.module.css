@@ -11,8 +11,17 @@
 }
 
 .container video::-webkit-media-controls,
-.container video::-webkit-media-controls-start-playback-button {
+.container video::-webkit-media-controls-enclosure,
+.container video::-webkit-media-controls-panel,
+.container video::-webkit-media-controls-play-button,
+.container video::-webkit-media-controls-start-playback-button,
+.container video::-webkit-media-controls-overlay-play-button,
+.container video::-webkit-media-controls-timeline,
+.container video::-webkit-media-controls-current-time-display,
+.container video::-webkit-media-controls-time-remaining-display {
   display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
 }
 
 .loadingOverlay {
