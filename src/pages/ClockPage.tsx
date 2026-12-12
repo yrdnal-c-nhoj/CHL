@@ -54,6 +54,29 @@ export default function ClockPage() {
     return () => window.removeEventListener('keydown', handleKey);
   }, []);
 
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    const stripVideoControls = () => {
+      root.querySelectorAll('video').forEach((video) => {
+        video.controls = false;
+        video.removeAttribute('controls');
+        video.setAttribute(
+          'controlsList',
+          'nodownload noplaybackrate noremoteplayback nofullscreen',
+        );
+        video.setAttribute('disablepictureinpicture', '');
+        video.setAttribute('disableremoteplayback', '');
+      });
+    };
+
+    stripVideoControls();
+    const observer = new MutationObserver(stripVideoControls);
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [date]);
+
   // Swipe left/right navigates the clock sequence. We use `replace` so the
   // exploratory swipe trail does not flood the browser history; the back
   // button still returns to the real previous page (home, list, etc.).
