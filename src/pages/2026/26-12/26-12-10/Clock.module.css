@@ -28,7 +28,7 @@
   width: 100%;
   height: 100%;
   /* padding-right: 34vw; */
-  transform: perspective(25vmin) rotateY(-32deg) rotate(-4deg);
+  transform: perspective(25vmin) rotateY(-32deg) rotate(-2deg);
   transform-origin: center;
 }
 
@@ -70,11 +70,11 @@
 @media (max-width: 600px) {
   .clockWrapper {
     padding-right: 64vh;
-    transform: perspective(20vh) rotateY(-32deg) rotate(-3deg);
+    transform: perspective(20vh) rotateY(-32deg);
   }
 
   .digitalClock {
-    font-size: clamp(3rem, 24dvh, 11rem);
+    font-size: clamp(3rem, 44vw, 11rem);
   }
 
   .digit {
