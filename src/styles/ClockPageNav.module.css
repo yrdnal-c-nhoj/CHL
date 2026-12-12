@@ -218,4 +218,8 @@
   .footerCenter {
     padding: 0.001rem;
   }
+
+  .footerStrip.visible {
+    opacity: 0;
+  }
 }
