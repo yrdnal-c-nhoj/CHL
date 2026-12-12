@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #d7f25e;
+  background: linear-gradient(to bottom, #edf25e 0%, #d1ef4b 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
