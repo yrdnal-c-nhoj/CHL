@@ -64,7 +64,7 @@ vi.mock('../analytics', () => ({
   pageview: vi.fn(),
 }));
 
-const waitForEffects = () => new Promise(resolve => setTimeout(resolve, 0));
+const waitForEffects = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('App Regression Tests', () => {
   beforeEach(() => {
@@ -146,7 +146,7 @@ describe('ClockPage Regression Tests', () => {
     it('ClockPage.module.css .container should have overflow: hidden', () => {
       const fs = require('fs');
       const path = require('path');
-      const cssPath = path.join(process.cwd(), 'src/pages/ClockPage.module.css');
+      const cssPath = path.resolve('src/styles/ClockPage.module.css');
       const cssContent = fs.readFileSync(cssPath, 'utf8');
       expect(cssContent).toMatch(/\.container\s*\{[^}]*overflow:\s*hidden/);
     });
@@ -154,7 +154,7 @@ describe('ClockPage Regression Tests', () => {
     it('ClockPage.module.css .container should have width: 100%', () => {
       const fs = require('fs');
       const path = require('path');
-      const cssPath = path.join(process.cwd(), 'src/pages/ClockPage.module.css');
+      const cssPath = path.resolve('src/styles/ClockPage.module.css');
       const cssContent = fs.readFileSync(cssPath, 'utf8');
       expect(cssContent).toMatch(/\.container\s*\{[^}]*width:\s*100%/);
     });
@@ -162,9 +162,19 @@ describe('ClockPage Regression Tests', () => {
     it('ClockPage.module.css .container should have height: 100dvh', () => {
       const fs = require('fs');
       const path = require('path');
-      const cssPath = path.join(process.cwd(), 'src/pages/ClockPage.module.css');
+      const cssPath = path.resolve('src/styles/ClockPage.module.css');
       const cssContent = fs.readFileSync(cssPath, 'utf8');
       expect(cssContent).toMatch(/\.container\s*\{[^}]*height:\s*100dvh/);
+    });
+
+    it('clock videos should not receive touch or click interaction', () => {
+      const fs = require('fs');
+      const path = require('path');
+      const cssPath = path.resolve('src/styles/ClockPage.module.css');
+      const cssContent = fs.readFileSync(cssPath, 'utf8');
+      expect(cssContent).toMatch(
+        /\.container\s+video\s*\{[^}]*pointer-events:\s*none/,
+      );
     });
   });
 
@@ -172,9 +182,9 @@ describe('ClockPage Regression Tests', () => {
     it('should render ClockPage without horizontal scroll enabling properties', () => {
       const fs = require('fs');
       const path = require('path');
-      const cssPath = path.join(process.cwd(), 'src/pages/ClockPage.module.css');
+      const cssPath = path.resolve('src/styles/ClockPage.module.css');
       const cssContent = fs.readFileSync(cssPath, 'utf8');
-      
+
       // Should not have width > 100% or any horizontal scroll enabling properties
       expect(cssContent).not.toMatch(/width:\s*(?:100vw|calc\(.*100vw)/);
       expect(cssContent).not.toMatch(/overflow-x:\s*(?:auto|scroll)/);

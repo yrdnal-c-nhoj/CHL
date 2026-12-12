@@ -6,6 +6,10 @@
   overflow: hidden;
 }
 
+.container video {
+  pointer-events: none;
+}
+
 .loadingOverlay {
   position: fixed;
   inset: 0;
