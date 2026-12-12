@@ -29,7 +29,7 @@ const TopNav = () => {
       <div className={styles.topnavbgcolor}>
         <div className={styles.topnavchl}>Cubist Heart Laboratories</div>
         <div className={styles.topnavbt}>BorrowedTime</div>
-        <div className={styles.topnavtag}>A new clock every day</div>
+        <div className={styles.topnavtag}>A new clock every day forever</div>
       </div>
 
       <nav className={styles.navbar}>
