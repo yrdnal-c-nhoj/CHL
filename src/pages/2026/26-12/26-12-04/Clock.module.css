@@ -24,6 +24,7 @@
 .clockWrapper {
   z-index: 10;
   margin-top: -15vmin;
+  filter: blur(2px);
 }
 
 /* Analog Clock */
@@ -31,7 +32,7 @@
   position: relative;
   width: 100vmin;
   height: 100vmin;
-  border: 1px solid #ffffff;
+  border: 2px solid #f6db8c;
   border-radius: 50%;
 }
 
@@ -47,21 +48,21 @@
 }
 
 .hourHand {
-  width: 1px;
+  width: 2px;
   height: 26vmin;
-  background-color: #ffffff;
+  background-color: #f6db8c;
 }
 
 .minuteHand {
-  width: 1px;
+  width: 2px;
   height: 50vmin;
-  background-color: #ffffff;
+  background-color: #f6db8c;
 }
 
 .secondHand {
-  width: 1px;
+  width: 2px;
   height: 50vmin;
-  background-color: #ffffff;
+  background-color: #f6db8c;
 }
 
 .centerPin {
@@ -88,15 +89,15 @@
     margin-top: -1vmin;
   }
   .hourHand {
-    width: 1px;
+    width: 2px;
     height: 12vmin;
   }
   .minuteHand {
-    width: 1px;
+    width: 2px;
     height: 20vmin;
   }
   .secondHand {
-    width: 1px;
+    width: 2px;
     height: 20vmin;
   }
 }
