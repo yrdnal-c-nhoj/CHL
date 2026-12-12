@@ -10,6 +10,11 @@
   pointer-events: none;
 }
 
+.container video::-webkit-media-controls,
+.container video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
 .loadingOverlay {
   position: fixed;
   inset: 0;

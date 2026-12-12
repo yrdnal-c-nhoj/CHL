@@ -5,8 +5,7 @@ import { useClock } from '@/utils/hooks';
 import React, { useMemo } from 'react';
 export const assets = [mapFont];
 
-
-const WarholGraveCamClock =  () => {
+const WarholGraveCamClock = () => {
   const fontConfigs = useMemo<FontConfig[]>(
     () => [
       {
@@ -35,7 +34,7 @@ const WarholGraveCamClock =  () => {
   return (
     <>
       <iframe
-        src="https://www.youtube.com/embed/JHpJvvn9hvk?autoplay=1&mute=1"
+        src="https://www.youtube.com/embed/JHpJvvn9hvk?autoplay=1&mute=1&controls=0"
         title="Live YouTube Stream"
         allow="autoplay; encrypted-media"
         allowFullScreen
