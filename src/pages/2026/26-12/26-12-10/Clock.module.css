@@ -74,7 +74,7 @@
   }
 
   .digitalClock {
-    font-size: clamp(3rem, 24vh, 11rem);
+    font-size: clamp(3rem, 24dvh, 11rem);
   }
 
   .digit {
