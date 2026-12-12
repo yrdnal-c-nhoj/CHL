@@ -69,12 +69,12 @@
 
 @media (max-width: 600px) {
   .clockWrapper {
-    padding-right: 64vh;
+    padding-right: 44vh;
     transform: perspective(20vh) rotateY(-32deg);
   }
 
   .digitalClock {
-    font-size: clamp(3rem, 44vw, 11rem);
+    font-size: clamp(3rem, 34vw, 11rem);
   }
 
   .digit {
