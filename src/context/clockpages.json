@@ -5654,5 +5654,11 @@
     "date": "26-12-11",
     "title": "Orrery",
     "tags": ["analog", "day-and-night", "mechanical", "earth", "moon"]
+  },
+  {
+    "path": "26-12-12",
+    "date": "26-12-12",
+    "title": "Biomorphic",
+    "tags": ["digital", "image-free", "animal"]
   }
 ]

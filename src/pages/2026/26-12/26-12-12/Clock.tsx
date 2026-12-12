@@ -58,6 +58,10 @@ const Clock_26_12_12 = () => {
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
