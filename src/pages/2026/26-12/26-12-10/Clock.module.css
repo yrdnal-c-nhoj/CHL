@@ -69,7 +69,7 @@
 
 @media (max-width: 600px) {
   .clockWrapper {
-    padding-right: 44vh;
+    padding-right: 54vh;
     transform: perspective(20vh) rotateY(-32deg);
   }
 
