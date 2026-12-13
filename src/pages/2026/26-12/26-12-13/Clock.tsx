@@ -1,8 +1,11 @@
+import { useEffect, useMemo, useState } from 'react';
 import SRTime from '@/components/SRTime';
-import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useClock, useSmoothClock } from '@/utils/hooks';
 
+import fornaxImage from '@/assets/images/26_images/26-12/26-12-13/Fornax-A-galaxy-4096-awarded-scaled.webp';
 import styles from './Clock.module.css';
+
+export const assets = [fornaxImage];
 
 const Clock_26_12_13 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -18,30 +21,49 @@ const Clock_26_12_13 = () => {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const smoothTime = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const tickTime = useClock();
+
+  const cycleSecond = smoothTime.getSeconds() % 2;
+  const backgroundSmoothPhase = cycleSecond === 1;
+
+  const smoothSecond =
+    smoothTime.getSeconds() + smoothTime.getMilliseconds() / 1000;
+  const tickSecond = tickTime.getSeconds();
 
   const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
+    const minuteSource = backgroundSmoothPhase ? smoothTime : tickTime;
+    const seconds =
+      minuteSource.getSeconds() +
+      (backgroundSmoothPhase ? minuteSource.getMilliseconds() / 1000 : 0);
+    const minutes = minuteSource.getMinutes() + seconds / 60;
+    const hours = (minuteSource.getHours() % 12) + minutes / 60;
+    const handSeconds = backgroundSmoothPhase ? tickSecond : smoothSecond;
     return {
       hourAngle: hours * 30,
       minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
+      secondAngle: handSeconds * 6,
     };
-  }, [time]);
+  }, [smoothTime, tickTime, backgroundSmoothPhase, smoothSecond, tickSecond]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+  const backgroundAngle = -(backgroundSmoothPhase
+    ? smoothSecond * 6
+    : tickSecond * 6);
 
   return (
     <main className={styles.container}>
-      <SRTime time={time} />
+      <SRTime time={smoothTime} />
+      <img
+        src={fornaxImage}
+        alt=""
+        aria-hidden="true"
+        className={styles.backgroundImage}
+        style={
+          {
+            transform: `translate(-50%, -50%) rotate(${prefersReducedMotion ? 0 : backgroundAngle}deg)`,
+          } as React.CSSProperties
+        }
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
         <div className={styles.analogClock}>
@@ -66,11 +88,7 @@ const Clock_26_12_13 = () => {
                 Record<string, string>
             }
           />
-          <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );

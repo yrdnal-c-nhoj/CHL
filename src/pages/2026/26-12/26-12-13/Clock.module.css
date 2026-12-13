@@ -11,7 +11,26 @@
   overflow: hidden;
 }
 
+.backgroundImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 100dvh);
+  height: max(100vw, 100dvh);
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: center;
+}
+
+.reducedMotion {
+  animation: none;
+}
+
 .clockWrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -23,10 +42,6 @@
   position: relative;
   width: 40vmin;
   height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 /* Base Hand Styles */
@@ -38,38 +53,24 @@
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
   will-change: transform;
+  background-color: #ffffff;
+  mix-blend-mode: difference;
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
+  width: 1px;
+  height: 20vmin;
 }
 
 .minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
+  width: 1px;
+  height: 36vmin;
 }
 
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
+  width: 1px;
+  height: 40vmin;
 }
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
 /* Digital Clock */
 .digitalClock {
   font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
@@ -83,5 +84,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hand {
     will-change: auto;
+  }
+
+  .backgroundImage {
+    animation: none;
   }
 }

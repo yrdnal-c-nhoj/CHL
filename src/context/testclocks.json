@@ -5660,5 +5660,23 @@
     "date": "26-12-12",
     "title": "Biomorphic",
     "tags": ["digital", "image-free", "animal"]
+  },
+  {
+    "path": "26-12-13",
+    "date": "26-12-13",
+    "title": "Crescent",
+    "tags": ["analog", "day-and-night", "moon", "sky", "sun"]
+  },
+  {
+    "path": "26-12-14",
+    "date": "26-12-14",
+    "title": "Turbine",
+    "tags": ["analog", "air", "mechanical", "spin", "wind"]
+  },
+  {
+    "path": "26-12-15",
+    "date": "26-12-15",
+    "title": "House of Scorpio",
+    "tags": ["Mars", "constellations", "digital", "myth"]
   }
 ]
