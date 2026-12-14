@@ -1,20 +1,22 @@
-import React, { useEffect, useRef } from 'react';
-import { useMultiAssetLoader } from '@/utils/assetLoader';
-import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import React from 'react';
 import boneFont from '@/assets/fonts/25fonts/25-06-25-bone.ttf';
 import bone from '@/assets/images/25_images/25-06/25-06-25/bone.png';
 import bone1 from '@/assets/images/25_images/25-06/25-06-25/bone1.png';
 import bone2 from '@/assets/images/25_images/25-06/25-06-25/bone2.png';
 import bgImage from '@/assets/images/25_images/25-06/25-06-25/bon.png';
 import { useClock } from '@/utils/hooks';
+
 export const assets = [boneFont, bone, bone1, bone2, bgImage];
 
-const BoneClock =  () => {
-  const hourRef = useRef(null);
-  const minuteRef = useRef(null);
-  const secondRef = useRef(null);
-  const numberContainerRef = useRef(null);
-  // useEffect for updateClock removed - time is reactive via useClock
+const BoneClock = () => {
+  const time = useClock();
+  const seconds = time.getSeconds();
+  const minutes = time.getMinutes();
+  const hours = time.getHours() % 12;
+
+  const secondDeg = seconds * 6;
+  const minuteDeg = minutes * 6 + seconds * 0.1;
+  const hourDeg = hours * 30 + minutes * 0.5;
 
   return (
     <div
@@ -69,7 +71,6 @@ const BoneClock =  () => {
           decoding="async"
           loading="lazy"
           src={bone2}
-          ref={hourRef}
           className="hand-img"
           alt="hour hand"
           style={{
@@ -77,7 +78,7 @@ const BoneClock =  () => {
             bottom: '50%',
             left: '50%',
             transformOrigin: 'bottom center',
-            transform: 'translateX(-50%) rotate(0deg)',
+            transform: `translateX(-50%) rotate(${hourDeg}deg)`,
             height: '4rem',
             zIndex: 3,
             pointerEvents: 'none',
@@ -88,7 +89,6 @@ const BoneClock =  () => {
           decoding="async"
           loading="lazy"
           src={bone1}
-          ref={minuteRef}
           className="hand-img"
           alt="minute hand"
           style={{
@@ -96,7 +96,7 @@ const BoneClock =  () => {
             bottom: '50%',
             left: '50%',
             transformOrigin: 'bottom center',
-            transform: 'translateX(-50%) rotate(0deg)',
+            transform: `translateX(-50%) rotate(${minuteDeg}deg)`,
             height: '7rem',
             zIndex: 2,
             pointerEvents: 'none',
@@ -107,7 +107,6 @@ const BoneClock =  () => {
           decoding="async"
           loading="lazy"
           src={bone}
-          ref={secondRef}
           className="hand-img"
           alt="second hand"
           style={{
@@ -115,7 +114,7 @@ const BoneClock =  () => {
             bottom: '50%',
             left: '50%',
             transformOrigin: 'bottom center',
-            transform: 'translateX(-50%) rotate(0deg)',
+            transform: `translateX(-50%) rotate(${secondDeg}deg)`,
             height: '8rem',
             filter: 'brightness(0.8) contrast(1.3)',
             zIndex: 1,
@@ -124,7 +123,6 @@ const BoneClock =  () => {
         />
 
         <div
-          ref={numberContainerRef}
           style={{
             position: 'absolute',
             top: 0,
