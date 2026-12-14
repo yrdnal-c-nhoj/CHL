@@ -24,31 +24,21 @@ const Clock_26_12_13 = () => {
   const smoothTime = useSmoothClock(prefersReducedMotion ? 1000 : 16);
   const tickTime = useClock();
 
-  const cycleSecond = smoothTime.getSeconds() % 2;
-  const backgroundSmoothPhase = cycleSecond === 1;
+  const { hourAngle, minuteAngle, secondAngle, smoothBackgroundAngle } =
+    useMemo(() => {
+      const seconds =
+        smoothTime.getSeconds() + smoothTime.getMilliseconds() / 1000;
+      const minutes = smoothTime.getMinutes() + seconds / 60;
+      const hours = (smoothTime.getHours() % 12) + minutes / 60;
+      return {
+        hourAngle: hours * 30,
+        minuteAngle: minutes * 6,
+        secondAngle: seconds * 6,
+        smoothBackgroundAngle: seconds * 6,
+      };
+    }, [smoothTime]);
 
-  const smoothSecond =
-    smoothTime.getSeconds() + smoothTime.getMilliseconds() / 1000;
-  const tickSecond = tickTime.getSeconds();
-
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const minuteSource = backgroundSmoothPhase ? smoothTime : tickTime;
-    const seconds =
-      minuteSource.getSeconds() +
-      (backgroundSmoothPhase ? minuteSource.getMilliseconds() / 1000 : 0);
-    const minutes = minuteSource.getMinutes() + seconds / 60;
-    const hours = (minuteSource.getHours() % 12) + minutes / 60;
-    const handSeconds = backgroundSmoothPhase ? tickSecond : smoothSecond;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: handSeconds * 6,
-    };
-  }, [smoothTime, tickTime, backgroundSmoothPhase, smoothSecond, tickSecond]);
-
-  const backgroundAngle = -(backgroundSmoothPhase
-    ? smoothSecond * 6
-    : tickSecond * 6);
+  const tickBackgroundAngle = -(tickTime.getSeconds() * 6);
 
   return (
     <main className={styles.container}>
@@ -60,33 +50,34 @@ const Clock_26_12_13 = () => {
         className={styles.backgroundImage}
         style={
           {
-            transform: `translate(-50%, -50%) rotate(${prefersReducedMotion ? 0 : backgroundAngle}deg)`,
+            transform: `translate(-50%, -50%) rotate(${prefersReducedMotion ? 0 : smoothBackgroundAngle}deg)`,
+          } as React.CSSProperties
+        }
+      />
+      <img
+        src={fornaxImage}
+        alt=""
+        aria-hidden="true"
+        className={styles.backgroundImage}
+        style={
+          {
+            transform: `translate(-50%, -50%) rotate(${prefersReducedMotion ? 0 : tickBackgroundAngle}deg)`,
           } as React.CSSProperties
         }
       />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
         <div className={styles.analogClock}>
           <div
             className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${hourAngle}deg` } as React.CSSProperties}
           />
           <div
             className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${minuteAngle}deg` } as React.CSSProperties}
           />
           <div
             className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${secondAngle}deg` } as React.CSSProperties}
           />
         </div>
       </div>
