@@ -23,7 +23,6 @@
   pointer-events: none;
   transform: translate(-50%, -50%) rotate(0deg);
   transform-origin: center;
-  opacity: 0.5;
 }
 
 .reducedMotion {
@@ -60,18 +59,13 @@
 }
 
 .hourHand {
-  width: 14vmin;
+  width: 2px;
   height: 20vmin;
 }
 
 .minuteHand {
-  width: 5vmin;
-  height: 36vmin;
-}
-
-.secondHand {
-  width: 0vmin;
-  height: 250vmin;
+  width: 2px;
+  height: 44vmin;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 
-import fornaxImage from '@/assets/images/26_images/26-12/26-12-13/Fornax-A-galaxy-4096-awarded-scaled.webp';
+import fornaxImage from '@/assets/images/26_images/26-12/26-12-15/fornax.webp';
 import styles from './Clock.module.css';
 
 export const assets = [fornaxImage];
 
-const Clock_26_12_13 = () => {
+const Clock_26_12_15 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -22,19 +22,29 @@ const Clock_26_12_13 = () => {
   }, []);
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const [zoomStartMs] = useState(() => time.getTime());
 
-  const { hourAngle, minuteAngle, secondAngle, backgroundAngle } =
-    useMemo(() => {
-      const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
-      const minutes = time.getMinutes() + seconds / 60;
-      const hours = (time.getHours() % 12) + minutes / 60;
-      return {
-        hourAngle: hours * 30,
-        minuteAngle: minutes * 6,
-        secondAngle: seconds * 6,
-        backgroundAngle: seconds * 6,
-      };
-    }, [time]);
+  const { hourAngle, minuteAngle, backgroundAngle, zoomScale } = useMemo(() => {
+    const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
+    const minutes = time.getMinutes() + seconds / 60;
+    const hours = (time.getHours() % 12) + minutes / 60;
+
+    // Zoom cycle: starts fully zoomed out, zooms in toward center, then back out, repeating forever.
+    // - Constant speed (linear) the whole time.
+    // - Cycle length is 30s total (15s in + 15s out). Change `30` / `15` to adjust speed.
+    // - Max zoom is `1 + progress * ZOOM_AMOUNT` (scale 1 = original/fully zoomed out).
+    //   Increase ZOOM_AMOUNT to zoom in closer (e.g. 2 => 3x, 3 => 4x).
+    const ZOOM_AMOUNT = 5;
+    const elapsedSeconds = (time.getTime() - zoomStartMs) / 1000;
+    const cycle = elapsedSeconds % 30; // 15s in, 15s out
+    const progress = cycle < 15 ? cycle / 15 : (30 - cycle) / 15; // linear = constant speed
+    return {
+      hourAngle: hours * 30,
+      minuteAngle: minutes * 6,
+      backgroundAngle: seconds * 6,
+      zoomScale: 1 + progress * ZOOM_AMOUNT,
+    };
+  }, [time, zoomStartMs]);
 
   return (
     <main className={styles.container}>
@@ -46,7 +56,7 @@ const Clock_26_12_13 = () => {
         className={styles.backgroundImage}
         style={
           {
-            transform: `translate(-50%, -50%) rotate(${prefersReducedMotion ? 0 : backgroundAngle}deg)`,
+            transform: `translate(-50%, -50%) rotate(${prefersReducedMotion ? 0 : backgroundAngle}deg) scale(${prefersReducedMotion ? 1 : zoomScale})`,
           } as React.CSSProperties
         }
       />
@@ -60,16 +70,12 @@ const Clock_26_12_13 = () => {
             className={`${styles.hand} ${styles.minuteHand}`}
             style={{ '--angle': `${minuteAngle}deg` } as React.CSSProperties}
           />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={{ '--angle': `${secondAngle}deg` } as React.CSSProperties}
-          />
         </div>
       </div>
     </main>
   );
 };
 
-Clock_26_12_13.displayName = 'Clock_26_12_13';
+Clock_26_12_15.displayName = 'Clock_26_12_15';
 
-export default Clock_26_12_13;
+export default Clock_26_12_15;
