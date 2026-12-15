@@ -29,8 +29,8 @@
 
 .analogClock {
   position: relative;
-  width: min(80vmin, 42rem);
-  height: min(80vmin, 42rem);
+  width: min(100vmin, 49rem);
+  height: min(100vmin, 49rem);
   border-radius: 50%;
 }
 
