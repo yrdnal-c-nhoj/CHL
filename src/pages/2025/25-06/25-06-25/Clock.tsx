@@ -18,6 +18,15 @@ const BoneClock = () => {
   const minuteDeg = minutes * 6 + seconds * 0.1;
   const hourDeg = hours * 30 + minutes * 0.5;
 
+  const numbers = Array.from({ length: 12 }, (_, index) => {
+    const value = index + 1;
+    const angle = (value - 3) * 30 * (Math.PI / 180);
+    const radius = 45;
+    const x = 50 + radius * Math.cos(angle);
+    const y = 50 + radius * Math.sin(angle);
+    return { value, x, y };
+  });
+
   return (
     <div
       style={{
@@ -67,6 +76,26 @@ const BoneClock = () => {
           zIndex: 5,
         }}
       >
+        {numbers.map(({ value, x, y }) => (
+          <span
+            key={value}
+            style={{
+              position: 'absolute',
+              left: `${x}%`,
+              top: `${y}%`,
+              transform: 'translate(-50%, -50%)',
+              fontSize: '3.5rem',
+              fontFamily: 'bone, sans-serif',
+              color: 'rgb(223, 213, 187)',
+              textShadow: '#1b1b1a 1px 1px 0px, #141412 -1px -1px 0px',
+              lineHeight: 1,
+              userSelect: 'none',
+            }}
+          >
+            {value}
+          </span>
+        ))}
+
         <img
           decoding="async"
           loading="lazy"

@@ -4,32 +4,102 @@
   height: 100dvh;
   background-color: #000000;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
 }
 
-.clockWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* Analog Clock */
+.clockWrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .analogClock {
   position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
+  width: min(80vmin, 42rem);
+  height: min(80vmin, 42rem);
   border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
-/* Base Hand Styles */
+.marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(5.5rem, 16vmin, 11rem);
+  height: clamp(5.5rem, 16vmin, 11rem);
+  object-fit: cover;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(var(--pos-angle)) translateY(-32vmin)
+    rotate(calc(-1 * var(--pos-angle)));
+  /* Soft vignette + blurry edge fade */
+  -webkit-mask-image: radial-gradient(
+    circle,
+    #000 55%,
+    rgba(0, 0, 0, 0.75) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle,
+    #000 55%,
+    rgba(0, 0, 0, 0.75) 68%,
+    transparent 100%
+  );
+  filter: blur(0.6px) saturate(0.9) brightness(0.85)
+    drop-shadow(0 0 0.6rem rgba(0, 0, 0, 0.8));
+  user-select: none;
+  pointer-events: none;
+}
+
+.marker12 {
+  --pos-angle: 0deg;
+}
+.marker1 {
+  --pos-angle: 30deg;
+}
+.marker2 {
+  --pos-angle: 60deg;
+}
+.marker3 {
+  --pos-angle: 90deg;
+}
+.marker4 {
+  --pos-angle: 120deg;
+}
+.marker5 {
+  --pos-angle: 150deg;
+}
+.marker6 {
+  --pos-angle: 180deg;
+}
+.marker7 {
+  --pos-angle: 210deg;
+}
+.marker8 {
+  --pos-angle: 240deg;
+}
+.marker9 {
+  --pos-angle: 270deg;
+}
+.marker10 {
+  --pos-angle: 300deg;
+}
+.marker11 {
+  --pos-angle: 330deg;
+}
+
 .hand {
   position: absolute;
   top: 50%;
@@ -42,42 +112,36 @@
 
 .hourHand {
   width: 1.2vmin;
-  height: 10vmin;
+  height: 22%;
   background-color: #ffffff;
+  box-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.6);
 }
 
 .minuteHand {
   width: 0.8vmin;
-  height: 18vmin;
+  height: 32%;
   background-color: #ffffff;
+  box-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.6);
 }
 
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
+  width: 0.35vmin;
+  height: 38%;
+  background-color: #ff4d4d;
+  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.6);
 }
 
 .centerPin {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
+  width: 1.6vmin;
+  height: 1.6vmin;
   border-radius: 50%;
   background-color: #ffffff;
   transform: translate(-50%, -50%);
   z-index: 10;
-}
-
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,38 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
 
+import img2 from '@/assets/images/26_images/26-12/26-12-13/1.webp';
+import img1 from '@/assets/images/26_images/26-12/26-12-13/2.webp';
+import img5 from '@/assets/images/26_images/26-12/26-12-13/3.webp';
+import img7 from '@/assets/images/26_images/26-12/26-12-13/4.webp';
+import img3 from '@/assets/images/26_images/26-12/26-12-13/5.webp';
+import img9 from '@/assets/images/26_images/26-12/26-12-13/6.webp';
+import img8 from '@/assets/images/26_images/26-12/26-12-13/7.webp';
+import img4 from '@/assets/images/26_images/26-12/26-12-13/8.webp';
+import img6 from '@/assets/images/26_images/26-12/26-12-13/9.webp';
+import img10 from '@/assets/images/26_images/26-12/26-12-13/10.webp';
+import img12 from '@/assets/images/26_images/26-12/26-12-13/11.webp';
+import img11 from '@/assets/images/26_images/26-12/26-12-13/12.webp';
 import styles from './Clock.module.css';
 
-const Clock_26_12_15 = () => {
+export const assets = [
+  img1,
+  img2,
+  img3,
+  img4,
+  img5,
+  img6,
+  img7,
+  img8,
+  img9,
+  img10,
+  img11,
+  img12,
+];
+
+const Clock_26_12_13 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -32,50 +60,91 @@ const Clock_26_12_15 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
         <div className={styles.analogClock}>
+          <img
+            src={img12}
+            alt=""
+            className={`${styles.marker} ${styles.marker12}`}
+          />
+          <img
+            src={img1}
+            alt=""
+            className={`${styles.marker} ${styles.marker1}`}
+          />
+          <img
+            src={img2}
+            alt=""
+            className={`${styles.marker} ${styles.marker2}`}
+          />
+          <img
+            src={img3}
+            alt=""
+            className={`${styles.marker} ${styles.marker3}`}
+          />
+          <img
+            src={img4}
+            alt=""
+            className={`${styles.marker} ${styles.marker4}`}
+          />
+          <img
+            src={img5}
+            alt=""
+            className={`${styles.marker} ${styles.marker5}`}
+          />
+          <img
+            src={img6}
+            alt=""
+            className={`${styles.marker} ${styles.marker6}`}
+          />
+          <img
+            src={img7}
+            alt=""
+            className={`${styles.marker} ${styles.marker7}`}
+          />
+          <img
+            src={img8}
+            alt=""
+            className={`${styles.marker} ${styles.marker8}`}
+          />
+          <img
+            src={img9}
+            alt=""
+            className={`${styles.marker} ${styles.marker9}`}
+          />
+          <img
+            src={img10}
+            alt=""
+            className={`${styles.marker} ${styles.marker10}`}
+          />
+          <img
+            src={img11}
+            alt=""
+            className={`${styles.marker} ${styles.marker11}`}
+          />
+
           <div
             className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${hourAngle}deg` } as CSSProperties}
           />
           <div
             className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${minuteAngle}deg` } as CSSProperties}
           />
           <div
             className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${secondAngle}deg` } as CSSProperties}
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
 };
 
-Clock_26_12_15.displayName = 'Clock_26_12_15';
+Clock_26_12_13.displayName = 'Clock_26_12_13';
 
-export default Clock_26_12_15;
+export default Clock_26_12_13;
