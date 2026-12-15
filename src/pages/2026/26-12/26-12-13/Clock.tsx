@@ -16,6 +16,9 @@ import img10 from '@/assets/images/26_images/26-12/26-12-13/10.webp';
 import img12 from '@/assets/images/26_images/26-12/26-12-13/11.webp';
 import img11 from '@/assets/images/26_images/26-12/26-12-13/12.webp';
 import bakeVideo from '@/assets/images/26_images/26-12/26-12-13/bake.mp4';
+import hourHandImg from '@/assets/images/26_images/26-12/26-12-13/hour.webp';
+import minuteHandImg from '@/assets/images/26_images/26-12/26-12-13/minute.webp';
+import secondHandImg from '@/assets/images/26_images/26-12/26-12-13/second.webp';
 import styles from './Clock.module.css';
 
 export const assets = [
@@ -32,6 +35,9 @@ export const assets = [
   img11,
   img12,
   bakeVideo,
+  hourHandImg,
+  minuteHandImg,
+  secondHandImg,
 ];
 
 const Clock_26_12_13 = () => {
@@ -137,19 +143,24 @@ const Clock_26_12_13 = () => {
             className={`${styles.marker} ${styles.marker11}`}
           />
 
-          <div
+          <img
+            src={hourHandImg}
+            alt=""
             className={`${styles.hand} ${styles.hourHand}`}
             style={{ '--angle': `${hourAngle}deg` } as CSSProperties}
           />
-          <div
+          <img
+            src={minuteHandImg}
+            alt=""
             className={`${styles.hand} ${styles.minuteHand}`}
             style={{ '--angle': `${minuteAngle}deg` } as CSSProperties}
           />
-          <div
+          <img
+            src={secondHandImg}
+            alt=""
             className={`${styles.hand} ${styles.secondHand}`}
             style={{ '--angle': `${secondAngle}deg` } as CSSProperties}
           />
-          <div className={styles.centerPin} />
         </div>
       </div>
     </main>

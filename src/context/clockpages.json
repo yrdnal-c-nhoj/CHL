@@ -5641,7 +5641,7 @@
     "path": "26-12-09",
     "date": "26-12-09",
     "title": "Glimmer",
-    "tags": ["image-free", "analog", "typeface"]
+    "tags": ["analog", "hand", "image-free", "typeface"]
   },
   {
     "path": "26-12-10",
@@ -5660,5 +5660,11 @@
     "date": "26-12-12",
     "title": "Biomorphic",
     "tags": ["digital", "image-free", "animal"]
+  },
+  {
+    "path": "26-12-13",
+    "date": "26-12-13",
+    "title": "Cake",
+    "tags": ["analog", "food", "smell", "hand", "hot"]
   }
 ]

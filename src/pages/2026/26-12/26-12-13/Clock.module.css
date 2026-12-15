@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #ebb9db;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,7 +14,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
+  transform: rotate(180deg);
   z-index: 0;
   pointer-events: none;
 }
@@ -25,12 +26,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100vmin;
+  height: 100vmin;
 }
 
 .analogClock {
   position: relative;
-  width: min(80vmin, 42rem);
-  height: min(80vmin, 42rem);
+  width: 100vmin;
+  height: 100vmin;
   border-radius: 50%;
 }
 
@@ -38,13 +41,21 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(5.5rem, 16vmin, 11rem);
-  height: clamp(5.5rem, 16vmin, 11rem);
+  /*
+    Max-size layout (12 markers): touching each other and touching viewport edge, no clipping.
+    For 12-around: D = 2*R*sin(15deg). No clip: R + D/2 = 50vmin.
+    => D ~= 20.56vmin, R ~= 39.72vmin.
+    Adjust together: keep R + D/2 <= 50vmin and D <= 2*R*sin(15deg).
+  */
+  --marker-size: 20.56vmin;
+  --marker-radius: 39.72vmin;
+  width: var(--marker-size);
+  height: var(--marker-size);
   object-fit: cover;
   border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(var(--pos-angle)) translateY(-32vmin)
+  transform: translate(-50%, -50%) rotate(var(--pos-angle))
+    translateY(calc(-1 * var(--marker-radius)))
     rotate(calc(-1 * var(--pos-angle)));
-  /* Soft vignette + blurry edge fade */
   -webkit-mask-image: radial-gradient(
     circle,
     #000 55%,
@@ -57,8 +68,7 @@
     rgba(0, 0, 0, 0.75) 68%,
     transparent 100%
   );
-  filter: saturate(1.3) brightness(0.85)
-    drop-shadow(0 0 0.6rem rgba(0, 0, 0, 0.8));
+  filter: saturate(1.3) brightness(0.85);
   user-select: none;
   pointer-events: none;
 }
@@ -106,42 +116,29 @@
   left: 50%;
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
   will-change: transform;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.7));
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 22%;
-  background-color: #ffffff;
-  box-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.6);
+  width: 12vmin;
+  height: 30%;
+  z-index: 3;
 }
 
 .minuteHand {
-  width: 0.8vmin;
-  height: 32%;
-  background-color: #ffffff;
-  box-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.6);
+  width: 12vmin;
+  height: 50%;
+  z-index: 4;
 }
 
 .secondHand {
-  width: 0.35vmin;
-  height: 38%;
-  background-color: #ff4d4d;
-  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.6);
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.6vmin;
-  height: 1.6vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.7);
+  width: 27vmin;
+  height: 50%;
+  z-index: 5;
 }
 
 @media (prefers-reduced-motion: reduce) {
