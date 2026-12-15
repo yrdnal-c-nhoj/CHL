@@ -29,16 +29,13 @@ const Clock_26_12_14 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const digitalTime = useMemo(
-    () =>
-      time.toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      }),
-    [time],
-  );
+  const digitalTime = useMemo(() => {
+    const hh = String(time.getHours()).padStart(2, '0');
+    const mm = String(time.getMinutes()).padStart(2, '0');
+    const ss = String(time.getSeconds()).padStart(2, '0');
+    const ms = String(Math.floor(time.getMilliseconds() / 10)).padStart(2, '0');
+    return `${hh}${mm}${ss}${ms}`;
+  }, [time]);
 
   return (
     <main className={styles.container}>
@@ -53,7 +50,13 @@ const Clock_26_12_14 = () => {
         aria-hidden="true"
       />
       <div className={styles.clockWrapper} aria-hidden="true">
-        <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitalClock}>
+          {digitalTime.split('').map((char, i) => (
+            <span key={i} className={styles.digit}>
+              {char}
+            </span>
+          ))}
+        </div>
       </div>
     </main>
   );

@@ -29,7 +29,14 @@
   font-weight: 400;
   color: #fff;
   letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  display: inline-flex;
+}
+
+.digit {
+  display: inline-block;
+  text-shadow:
+    0.08em 0.08em 0 #000,
+    0.16em 0.16em 0 #000;
 }
 
 @media (prefers-reduced-motion: reduce) {
