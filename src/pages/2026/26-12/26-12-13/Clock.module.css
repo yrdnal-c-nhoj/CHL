@@ -53,23 +53,25 @@
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   object-fit: contain;
   pointer-events: none;
+  filter: drop-shadow(0.5px 0 0 #000) drop-shadow(-0.5px 0 0 #000)
+    drop-shadow(0 0.5px 0 #000) drop-shadow(0 -0.5px 0 #000);
 }
 
 .hourHand {
   width: 12vmin;
-  height: 34%;
-  z-index: 3;
+  height: 30%;
+  z-index: 4;
 }
 
 .minuteHand {
   width: 12vmin;
-  height: 60%;
-  z-index: 4;
+  height: 50%;
+  z-index: 3;
 }
 
 .secondHand {
   width: 27vmin;
-  height: 60%;
+  height: 50%;
   z-index: 5;
 }
 
