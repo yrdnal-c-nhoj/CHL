@@ -1,10 +1,19 @@
+import { useEffect, useMemo, useState } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import type { FontConfig } from '@/types/clock';
 
+import clothoVideo from '@/assets/images/26_images/26-12/26-12-14/clotho.mp4';
+import font from '@/assets/fonts/26fonts/26-12-14.ttf?url';
 import styles from './Clock.module.css';
 
+export const assets = [clothoVideo, font];
+
+const FONT: FontConfig = { fontFamily: 'ClockFont_26_12_14', fontUrl: font };
+
 const Clock_26_12_14 = () => {
+  useSuspenseFontLoader([FONT]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -20,56 +29,30 @@ const Clock_26_12_14 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
-    };
-  }, [time]);
-
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+  const digitalTime = useMemo(
+    () =>
+      time.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }),
+    [time],
+  );
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
+      <video
+        className={styles.backgroundVideo}
+        src={clothoVideo}
+        autoPlay={!prefersReducedMotion}
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div className={styles.centerPin} />
-        </div>
-
-        {/* Digital Clock */}
         <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
