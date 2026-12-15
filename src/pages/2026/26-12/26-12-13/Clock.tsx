@@ -15,6 +15,7 @@ import img6 from '@/assets/images/26_images/26-12/26-12-13/9.webp';
 import img10 from '@/assets/images/26_images/26-12/26-12-13/10.webp';
 import img12 from '@/assets/images/26_images/26-12/26-12-13/11.webp';
 import img11 from '@/assets/images/26_images/26-12/26-12-13/12.webp';
+import bakeVideo from '@/assets/images/26_images/26-12/26-12-13/bake.mp4';
 import styles from './Clock.module.css';
 
 export const assets = [
@@ -30,6 +31,7 @@ export const assets = [
   img10,
   img11,
   img12,
+  bakeVideo,
 ];
 
 const Clock_26_12_13 = () => {
@@ -63,6 +65,15 @@ const Clock_26_12_13 = () => {
   return (
     <main className={styles.container}>
       <SRTime time={time} />
+      <video
+        className={styles.backgroundVideo}
+        src={bakeVideo}
+        autoPlay={!prefersReducedMotion}
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.analogClock}>
           <img
