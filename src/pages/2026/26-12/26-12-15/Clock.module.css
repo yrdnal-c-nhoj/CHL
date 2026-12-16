@@ -20,6 +20,7 @@
   height: max(100vw, 100dvh);
   object-fit: cover;
   z-index: 0;
+  filter: saturate(2);
   pointer-events: none;
   transform: translate(-50%, -50%) rotate(0deg);
   transform-origin: center;
