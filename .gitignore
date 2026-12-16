@@ -89,3 +89,6 @@ playwright-report/
 shots/
 audit-runtime.json
 static.json
+
+# VibeFree agent scratch (screenshots, caches)
+.vibefree/

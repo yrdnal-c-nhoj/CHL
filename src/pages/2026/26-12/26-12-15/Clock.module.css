@@ -57,6 +57,9 @@
   will-change: transform;
   background-color: #ffffff;
   mix-blend-mode: difference;
+  /* Hard-edged, fully opaque shadow offset far enough to read as a separate object
+     sitting away from the hand, not a soft glow attached to it. */
+  filter: drop-shadow(-0.3vmin 0.3vmin 0 rgba(255, 1, 1, 0.991));
 }
 
 .hourHand {
@@ -65,8 +68,16 @@
 }
 
 .minuteHand {
-  width: 2px;
+  width: 1px;
   height: 44vmin;
+}
+
+/* Thin hand starting at the centre of the dial and reaching out to the edge,
+   like the others: pivot at the bottom, growing upward from the middle. */
+.secondHand {
+  width: 0.5px;
+  height: 47vmin;
+  border-radius: 0.5vmin;
 }
 
 @media (prefers-reduced-motion: reduce) {

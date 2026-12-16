@@ -24,30 +24,33 @@ const Clock_26_12_15 = () => {
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
   const [zoomStartMs] = useState(() => time.getTime());
 
-  const { hourAngle, minuteAngle, backgroundAngle, zoomScale } = useMemo(() => {
-    const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
+  const { hourAngle, minuteAngle, secondAngle, backgroundAngle, zoomScale } =
+    useMemo(() => {
+      const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
+      const minutes = time.getMinutes() + seconds / 60;
+      const hours = (time.getHours() % 12) + minutes / 60;
 
-    // Zoom cycle: starts fully zoomed IN on open, pulls back to fully zoomed out, then in again, forever.
-    // - Easing: cosine ease-in-out, so the push-out decelerates smoothly into the turn (no abrupt
-    //   halt at fully zoomed out) and then accelerates smoothly back in.
-    // - Cycle length is 30s total (15s out + 15s back in). Change `30` / `15` to adjust speed.
-    // - Scale sweeps between `1 + ZOOM_AMOUNT` (fully zoomed in) and 1 (fully zoomed out).
-    //   Increase ZOOM_AMOUNT to open closer in (e.g. 2 => opens at 3x, 3 => opens at 4x).
-    const ZOOM_AMOUNT = 5;
-    const elapsedSeconds = (time.getTime() - zoomStartMs) / 1000;
-    const cycle = elapsedSeconds % 30; // 15s out, 15s back in
-    const half = cycle < 15 ? cycle / 15 : (30 - cycle) / 15; // 0..1 within each half
-    const eased = 0.5 - 0.5 * Math.cos(Math.PI * half); // ease-in-out, zero velocity at the turn
-    // eased: 0 at open (fully zoomed in) -> 1 (fully zoomed out) -> 0 (fully zoomed in again)
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      backgroundAngle: seconds * 6,
-      zoomScale: 1 + (1 - eased) * ZOOM_AMOUNT,
-    };
-  }, [time, zoomStartMs]);
+      // Zoom cycle: starts fully zoomed IN on open, pulls back to fully zoomed out, then in again, forever.
+      // - Easing: cosine ease-in-out, so the push-out decelerates smoothly into the turn (no abrupt
+      //   halt at fully zoomed out) and then accelerates smoothly back in.
+      // - Cycle length is 30s total (15s out + 15s back in). Change `30` / `15` to adjust speed.
+      // - Scale sweeps between `1 + ZOOM_AMOUNT` (fully zoomed in) and 1 (fully zoomed out).
+      //   Increase ZOOM_AMOUNT to open closer in (e.g. 2 => opens at 3x, 3 => opens at 4x).
+      const ZOOM_AMOUNT = 5;
+      const elapsedSeconds = (time.getTime() - zoomStartMs) / 1000;
+      const cycle = elapsedSeconds % 30; // 15s out, 15s back in
+      const half = cycle < 15 ? cycle / 15 : (30 - cycle) / 15; // 0..1 within each half
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * half); // ease-in-out, zero velocity at the turn
+      // eased: 0 at open (fully zoomed in) -> 1 (fully zoomed out) -> 0 (fully zoomed in again)
+      return {
+        hourAngle: hours * 30,
+        minuteAngle: minutes * 6,
+        // Negative so the second hand sweeps counterclockwise.
+        secondAngle: -seconds * 6,
+        backgroundAngle: seconds * 6,
+        zoomScale: 1 + (1 - eased) * ZOOM_AMOUNT,
+      };
+    }, [time, zoomStartMs]);
 
   return (
     <main className={styles.container}>
@@ -72,6 +75,10 @@ const Clock_26_12_15 = () => {
           <div
             className={`${styles.hand} ${styles.minuteHand}`}
             style={{ '--angle': `${minuteAngle}deg` } as React.CSSProperties}
+          />
+          <div
+            className={`${styles.hand} ${styles.secondHand}`}
+            style={{ '--angle': `${secondAngle}deg` } as React.CSSProperties}
           />
         </div>
       </div>
