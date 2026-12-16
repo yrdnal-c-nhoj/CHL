@@ -45,9 +45,10 @@ const Clock_26_12_15 = () => {
       return {
         hourAngle: hours * 30,
         minuteAngle: minutes * 6,
-        // Negative so the second hand sweeps counterclockwise.
-        secondAngle: -seconds * 6,
-        backgroundAngle: seconds * 6,
+        // Positive so the second hand sweeps clockwise.
+        secondAngle: seconds * 6,
+        // Negative so the background image spins counterclockwise beneath it.
+        backgroundAngle: -seconds * 6,
         zoomScale: 1 + (1 - eased) * ZOOM_AMOUNT,
       };
     }, [time, zoomStartMs]);

@@ -5678,5 +5678,25 @@
     "date": "26-12-15",
     "title": "Fornax A",
     "tags": ["stars", "constellations", "analog"]
+  },
+  {
+    "path": "26-12-16",
+    "date": "26-12-16",
+    "title": "Crescent",
+    "tags": ["analog", "day-and-night", "moon", "shadow", "sky", "sun"]
+  },
+  {
+    "path": "26-12-17",
+    "date": "26-12-17",
+    "title": "House of Scorpio",
+    "tags": [
+      "Mars",
+      "constellations",
+      "digital",
+      "myth",
+      "predator",
+      "scorpion",
+      "zodiac"
+    ]
   }
 ]
