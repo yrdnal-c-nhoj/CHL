@@ -29,20 +29,21 @@ const Clock_26_12_15 = () => {
     const minutes = time.getMinutes() + seconds / 60;
     const hours = (time.getHours() % 12) + minutes / 60;
 
-    // Zoom cycle: starts fully zoomed out, zooms in toward center, then back out, repeating forever.
+    // Zoom cycle: starts fully zoomed IN on open, pulls back to fully zoomed out, then in again, forever.
     // - Constant speed (linear) the whole time.
-    // - Cycle length is 30s total (15s in + 15s out). Change `30` / `15` to adjust speed.
-    // - Max zoom is `1 + progress * ZOOM_AMOUNT` (scale 1 = original/fully zoomed out).
-    //   Increase ZOOM_AMOUNT to zoom in closer (e.g. 2 => 3x, 3 => 4x).
+    // - Cycle length is 30s total (15s out + 15s back in). Change `30` / `15` to adjust speed.
+    // - Scale starts at `1 + ZOOM_AMOUNT` (fully zoomed in) and eases out to 1 (fully zoomed out).
+    //   Increase ZOOM_AMOUNT to open closer in (e.g. 2 => opens at 3x, 3 => opens at 4x).
     const ZOOM_AMOUNT = 5;
     const elapsedSeconds = (time.getTime() - zoomStartMs) / 1000;
-    const cycle = elapsedSeconds % 30; // 15s in, 15s out
+    const cycle = elapsedSeconds % 30; // 15s out, 15s back in
     const progress = cycle < 15 ? cycle / 15 : (30 - cycle) / 15; // linear = constant speed
+    // progress: 0 at open (fully zoomed in) -> 1 (fully zoomed out) -> 0 (fully zoomed in again)
     return {
       hourAngle: hours * 30,
       minuteAngle: minutes * 6,
       backgroundAngle: seconds * 6,
-      zoomScale: 1 + progress * ZOOM_AMOUNT,
+      zoomScale: 1 + (1 - progress) * ZOOM_AMOUNT,
     };
   }, [time, zoomStartMs]);
 
