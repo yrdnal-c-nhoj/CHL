@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import stretchFont from '@/assets/fonts/25fonts/25-06-29-stretch.ttf';
 import { useClock } from '@/utils/hooks';
 export const assets = [stretchFont];
 
-const StretchClock =  () => {
-  const [time, setTime] = useState<any>({
-    hours: '',
-    minutes: '',
-    seconds: '',
-  });
+const StretchClock = () => {
+  const time = useClock();
+  const hours = String(time.getHours()).padStart(2, '0');
+  const minutes = String(time.getMinutes()).padStart(2, '0');
+  const seconds = String(time.getSeconds()).padStart(2, '0');
 
   // Standardized font loading with font-display: swap to avoid FOUC
   const fontConfigs = [
@@ -22,10 +21,7 @@ const StretchClock =  () => {
       },
     },
   ];
-  const fontsLoaded = useSuspenseFontLoader(fontConfigs);
-
-  // Font loading handled by useSuspenseFontLoader
-  // useEffect for updateClock removed - time is reactive via useClock
+  useSuspenseFontLoader(fontConfigs);
 
   const clockStyle = {
     height: '100dvh',
@@ -37,13 +33,17 @@ const StretchClock =  () => {
       'repeating-linear-gradient(335deg, #07bb4f 0, #e51a8a 0.2px, transparent 0, transparent 50%)',
     backgroundSize: '1.1vw 1.1vw',
     backgroundColor: '#bbcdc4',
-    position: 'relative',
+    position: 'relative' as const,
     fontSize: '4rem',
   };
 
-  const baseTimeUnitStyle = (color, opacity, zIndex) => ({
+  const baseTimeUnitStyle = (
+    color: string,
+    opacity: number,
+    zIndex: number,
+  ) => ({
     fontFamily: 'stretch',
-    position: 'absolute',
+    position: 'absolute' as const,
     width: '100%',
     height: '100%',
     fontSize: '7rem',
@@ -51,7 +51,7 @@ const StretchClock =  () => {
     justifyContent: 'center',
     alignItems: 'center',
     lineHeight: 1,
-    textAlign: 'center',
+    textAlign: 'center' as const,
     overflow: 'hidden',
     margin: 0,
     padding: 0,
@@ -73,18 +73,18 @@ const StretchClock =  () => {
   return (
     <div style={clockStyle}>
       <div style={baseTimeUnitStyle('#090213', 1, 1)}>
-        <span key={time.hours} style={spanStyle} className="morph">
-          {time.hours}
+        <span key={hours} style={spanStyle} className="morph">
+          {hours}
         </span>
       </div>
       <div style={baseTimeUnitStyle('#76f705', 0.8, 2)}>
-        <span key={time.minutes} style={spanStyle} className="morph">
-          {time.minutes}
+        <span key={minutes} style={spanStyle} className="morph">
+          {minutes}
         </span>
       </div>
       <div style={baseTimeUnitStyle('#eefa03', 0.6, 3)}>
-        <span key={time.seconds} style={spanStyle} className="morph">
-          {time.seconds}
+        <span key={seconds} style={spanStyle} className="morph">
+          {seconds}
         </span>
       </div>
       <style>{`
@@ -109,6 +109,6 @@ const StretchClock =  () => {
       `}</style>
     </div>
   );
-}
+};
 
 export default StretchClock;
