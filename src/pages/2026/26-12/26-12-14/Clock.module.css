@@ -29,7 +29,7 @@
   font-family: 'ClockFont_26_12_14', monospace;
   font-size: clamp(2rem, 11vw, 7rem);
   font-weight: 400;
-  color: #fccfcf;
+  color: #ebdfc9;
   letter-spacing: 0.01em;
   display: inline-flex;
 }
