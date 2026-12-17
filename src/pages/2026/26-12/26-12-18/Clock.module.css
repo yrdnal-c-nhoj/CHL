@@ -21,11 +21,11 @@
 /* Digital Clock */
 .digitalClock {
   font-family: 'ClockFont_26_12_18', 'SF Mono', 'Monaco', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
+  font-size: clamp(2rem, 18vw, 10rem);
   font-weight: 400;
   color: #ffffff;
   /* letter-spacing: 0.1em; */
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.9);
 }
 
 .meridiem {

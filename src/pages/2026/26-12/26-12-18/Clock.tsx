@@ -35,14 +35,14 @@ const Clock_26_12_18 = () => {
   });
 
   const digits = digitalTime.replace(/\D/g, '');
-  const meridiem = time.getHours() < 12 ? 'AM' : 'PM';
+  const meridiem = time.getHours() < 12 ? 'A.M.' : 'P.M.';
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
-          {digits}
+          {digits.slice(0, 2)}:{digits.slice(2)}
           <span className={styles.meridiem}>{meridiem}</span>
         </div>
       </div>
