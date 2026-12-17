@@ -31,7 +31,6 @@ const Clock_26_12_18 = () => {
   const digitalTime = time.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
     hour12: false,
   });
 
@@ -39,7 +38,9 @@ const Clock_26_12_18 = () => {
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitalClock}>
+          {digitalTime.replace(/\D/g, '')}
+        </div>
       </div>
     </main>
   );
