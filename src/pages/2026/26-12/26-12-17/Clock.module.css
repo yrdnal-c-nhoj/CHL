@@ -21,7 +21,7 @@
   background-image: var(--background-image);
   background-repeat: repeat;
   background-size: var(--tile-size) auto;
-  background-position: bottom right;
+  background-position: top right;
 }
 
 .tileLayer {
