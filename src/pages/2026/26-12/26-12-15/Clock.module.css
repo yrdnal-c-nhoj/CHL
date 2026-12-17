@@ -57,8 +57,10 @@
   background-color: #ffffff;
   mix-blend-mode: difference;
   /* Hard-edged, fully opaque shadow offset far enough to read as a separate object
-     sitting away from the hand, not a soft glow attached to it. */
-  filter: drop-shadow(-0.3vmin 0.3vmin 0 rgba(255, 1, 1, 0.991));
+     sitting away from the hand, not a soft glow attached to it.
+     box-shadow (not filter: drop-shadow) avoids a mobile WebKit bug where filter
+     is dropped when combined with mix-blend-mode + a transformed compositor layer. */
+  box-shadow: -0.3vmin 0.3vmin 0 0 rgba(255, 1, 1, 0.991);
 }
 
 .hourHand {
