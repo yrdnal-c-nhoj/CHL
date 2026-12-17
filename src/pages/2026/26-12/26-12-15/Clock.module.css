@@ -71,6 +71,14 @@
   height: 44vmin;
 }
 
+/* Thin hand starting at the centre of the dial and reaching out to the edge,
+   like the others: pivot at the bottom, growing upward from the middle. */
+.secondHand {
+  width: 0.5px;
+  height: 47vmin;
+  border-radius: 0.5vmin;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hand {
     will-change: auto;
