@@ -23,6 +23,13 @@ interface RawClockMetadata {
   tags?: unknown;
 }
 
+// Matches testclocks.json only if it exists locally. The file is gitignored,
+// so it's absent in CI; in that case this is {} and neither tsc nor Vite
+// complains about a missing module.
+const localTestModules = import.meta.glob('./testclocks.json', {
+  import: 'default',
+});
+
 /**
  * Build the public clock list from clockpages.json entries.
  * Only clocks listed in the JSON are displayed.
@@ -33,16 +40,18 @@ function buildClockItems(data: unknown): ClockItem[] {
   }
 
   return data
-    .filter((entry): entry is RawClockMetadata & { date: string; path: string } => {
-      return (
-        entry &&
-        typeof entry === 'object' &&
-        typeof entry.date === 'string' &&
-        entry.date.trim() !== '' &&
-        typeof entry.path === 'string' &&
-        entry.path.trim() !== ''
-      );
-    })
+    .filter(
+      (entry): entry is RawClockMetadata & { date: string; path: string } => {
+        return (
+          entry &&
+          typeof entry === 'object' &&
+          typeof entry.date === 'string' &&
+          entry.date.trim() !== '' &&
+          typeof entry.path === 'string' &&
+          entry.path.trim() !== ''
+        );
+      },
+    )
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((item, index) => {
       const tags = Array.isArray(item.tags)
@@ -52,9 +61,7 @@ function buildClockItems(data: unknown): ClockItem[] {
         path: item.path,
         date: item.date,
         title:
-          typeof item.title === 'string' && item.title
-            ? item.title
-            : item.date,
+          typeof item.title === 'string' && item.title ? item.title : item.date,
         clockNumber: index + 1,
       };
       if (tags !== undefined) {
@@ -75,7 +82,12 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
         let data: unknown;
 
         if (import.meta.env.DEV || import.meta.env.MODE === 'test') {
-          data = (await import('./testclocks.json')).default;
+          // Prefer local test data if present; otherwise fall back to the
+          // tracked clockpages.json (e.g. in CI).
+          const loadLocal = localTestModules['./testclocks.json'];
+          data = loadLocal
+            ? await loadLocal()
+            : (await import('./clockpages.json')).default;
         } else {
           const clockPagesUrl = (await import('./clockpages.json?url')).default;
           const response = await fetch(clockPagesUrl);
