@@ -24,7 +24,7 @@ const Clock_26_12_17 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
+  const { hourAngle, minuteAngle, secondAngle, avoAngle } = useMemo(() => {
     const ms = time.getMilliseconds();
     const seconds = time.getSeconds() + ms / 1000;
     const minutes = time.getMinutes() + seconds / 60;
@@ -33,6 +33,7 @@ const Clock_26_12_17 = () => {
       hourAngle: hours * 30,
       minuteAngle: minutes * 6,
       secondAngle: seconds * 6,
+      avoAngle: seconds * 6,
     };
   }, [time]);
 
@@ -67,6 +68,9 @@ const Clock_26_12_17 = () => {
         alt=""
         aria-hidden="true"
         className={styles.overlayImage}
+        style={{
+          transform: `rotate(${prefersReducedMotion ? 0 : avoAngle}deg)`,
+        }}
       />
     </main>
   );
