@@ -36,9 +36,20 @@
   position: relative;
   width: 20vmin;
   height: 20vmin;
-  border: 5px solid #ffffff;
+  border: 4px solid #ddfbfe;
   border-radius: 50%;
   box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.twelveMarker {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 1.2vmin;
+  height: 1.2vmin;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transform: translateX(-50%);
 }
 
 /* Base Hand Styles */
@@ -53,19 +64,19 @@
 }
 
 .hourHand {
-  width: 5px;
+  width: 4px;
   height: 6vmin;
   background-color: #ffffff;
 }
 
 .minuteHand {
-  width: 5px;
+  width: 4px;
   height: 9vmin;
   background-color: #ffffff;
 }
 
 .secondHand {
-  width: 5px;
+  width: 4px;
   height: 9vmin;
   background-color: #ffffff;
 }

@@ -114,6 +114,7 @@ const Clock_26_12_19 = () => {
             }}
           >
             <div className={styles.analogClock}>
+              <div className={styles.twelveMarker} />
               <div
                 className={`${styles.hand} ${styles.hourHand}`}
                 style={{ '--angle': `${hourAngle}deg` } as React.CSSProperties}
