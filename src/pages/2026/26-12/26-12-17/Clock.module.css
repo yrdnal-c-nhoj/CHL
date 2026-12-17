@@ -17,7 +17,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  filter: saturate(1.8) hue-rotate(40deg);
+  filter: saturate(1.8) hue-rotate(40deg) brightness(0.7);
   background-image: var(--background-image);
   background-repeat: repeat;
   background-size: var(--tile-size) auto;
@@ -33,7 +33,7 @@
   background-repeat: repeat;
   background-size: 18rem 18rem;
   filter: contrast(0.7);
-  /* opacity: 0.6; */
+  opacity: 0.9;
   background-position: center;
 }
 
