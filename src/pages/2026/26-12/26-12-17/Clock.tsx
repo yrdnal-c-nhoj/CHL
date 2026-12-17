@@ -1,8 +1,12 @@
+import { useEffect, useMemo, useState } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
 
+import shagImage from '@/assets/images/26_images/26-12/26-12-17/shag.webp';
+import avoImage from '@/assets/images/26_images/26-12/26-12-17/avo.webp';
 import styles from './Clock.module.css';
+
+export const assets = [shagImage, avoImage];
 
 const Clock_26_12_17 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -32,46 +36,38 @@ const Clock_26_12_17 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
     <main className={styles.container}>
       <SRTime time={time} />
+      <img
+        src={shagImage}
+        alt=""
+        aria-hidden="true"
+        className={styles.backgroundImage}
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
         <div className={styles.analogClock}>
           <div
             className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${hourAngle}deg` } as React.CSSProperties}
           />
           <div
             className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${minuteAngle}deg` } as React.CSSProperties}
           />
           <div
             className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={{ '--angle': `${secondAngle}deg` } as React.CSSProperties}
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
+      <img
+        src={avoImage}
+        alt=""
+        aria-hidden="true"
+        className={styles.overlayImage}
+      />
     </main>
   );
 };
