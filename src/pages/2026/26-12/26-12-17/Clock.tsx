@@ -63,18 +63,18 @@ const Clock_26_12_17 = () => {
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.analogClock}>
           <img
-            src={hourHandImage}
-            alt=""
-            aria-hidden="true"
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={{ '--angle': `${hourAngle}deg` } as React.CSSProperties}
-          />
-          <img
             src={minuteHandImage}
             alt=""
             aria-hidden="true"
             className={`${styles.hand} ${styles.minuteHand}`}
             style={{ '--angle': `${minuteAngle}deg` } as React.CSSProperties}
+          />
+          <img
+            src={hourHandImage}
+            alt=""
+            aria-hidden="true"
+            className={`${styles.hand} ${styles.hourHand}`}
+            style={{ '--angle': `${hourAngle}deg` } as React.CSSProperties}
           />
         </div>
       </div>
