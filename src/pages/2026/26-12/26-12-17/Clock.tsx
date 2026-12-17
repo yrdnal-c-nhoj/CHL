@@ -4,9 +4,18 @@ import { useSmoothClock } from '@/utils/hooks';
 
 import shagImage from '@/assets/images/26_images/26-12/26-12-17/shag.webp';
 import avoImage from '@/assets/images/26_images/26-12/26-12-17/avo.webp';
+import avocImage from '@/assets/images/26_images/26-12/26-12-17/avoc.webp';
+import hourHandImage from '@/assets/images/26_images/26-12/26-12-17/hour.webp';
+import minuteHandImage from '@/assets/images/26_images/26-12/26-12-17/minute.webp';
 import styles from './Clock.module.css';
 
-export const assets = [shagImage, avoImage];
+export const assets = [
+  shagImage,
+  avoImage,
+  avocImage,
+  hourHandImage,
+  minuteHandImage,
+];
 
 const Clock_26_12_17 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -24,7 +33,7 @@ const Clock_26_12_17 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const { hourAngle, minuteAngle, secondAngle, avoAngle } = useMemo(() => {
+  const { hourAngle, minuteAngle, avoAngle } = useMemo(() => {
     const ms = time.getMilliseconds();
     const seconds = time.getSeconds() + ms / 1000;
     const minutes = time.getMinutes() + seconds / 60;
@@ -32,7 +41,6 @@ const Clock_26_12_17 = () => {
     return {
       hourAngle: hours * 30,
       minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
       avoAngle: seconds * 6,
     };
   }, [time]);
@@ -46,21 +54,27 @@ const Clock_26_12_17 = () => {
         aria-hidden="true"
         className={styles.backgroundImage}
       />
+      <div
+        className={styles.tileLayer}
+        aria-hidden="true"
+        style={{ '--tile-image': `url(${avocImage})` } as React.CSSProperties}
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.analogClock}>
-          <div
+          <img
+            src={hourHandImage}
+            alt=""
+            aria-hidden="true"
             className={`${styles.hand} ${styles.hourHand}`}
             style={{ '--angle': `${hourAngle}deg` } as React.CSSProperties}
           />
-          <div
+          <img
+            src={minuteHandImage}
+            alt=""
+            aria-hidden="true"
             className={`${styles.hand} ${styles.minuteHand}`}
             style={{ '--angle': `${minuteAngle}deg` } as React.CSSProperties}
           />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={{ '--angle': `${secondAngle}deg` } as React.CSSProperties}
-          />
-          <div className={styles.centerPin} />
         </div>
       </div>
       <img
