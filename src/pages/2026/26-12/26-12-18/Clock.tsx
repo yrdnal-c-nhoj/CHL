@@ -28,21 +28,16 @@ const Clock_26_12_18 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  });
-
-  const digits = digitalTime.replace(/\D/g, '');
   const meridiem = time.getHours() < 12 ? 'A.M.' : 'P.M.';
+  const hours = String(time.getHours() % 12 || 12);
+  const minutes = String(time.getMinutes()).padStart(2, '0');
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
-          {digits.slice(0, 2)}:{digits.slice(2)}
+          {hours}:{minutes}
           <span className={styles.digitalClock}>{meridiem}</span>
         </div>
       </div>
