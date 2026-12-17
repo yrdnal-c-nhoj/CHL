@@ -43,7 +43,7 @@ const Clock_26_12_18 = () => {
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
           {digits.slice(0, 2)}:{digits.slice(2)}
-          <span className={styles.meridiem}>{meridiem}</span>
+          <span className={styles.digitalClock}>{meridiem}</span>
         </div>
       </div>
     </main>
