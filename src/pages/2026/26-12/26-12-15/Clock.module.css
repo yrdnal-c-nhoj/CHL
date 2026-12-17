@@ -56,6 +56,9 @@
   will-change: transform;
   background-color: #ffffff;
   mix-blend-mode: difference;
+  /* Hard-edged, fully opaque shadow offset far enough to read as a separate object
+     sitting away from the hand, not a soft glow attached to it. */
+  filter: drop-shadow(-0.3vmin 0.3vmin 0 rgba(255, 1, 1, 0.991));
 }
 
 .hourHand {
