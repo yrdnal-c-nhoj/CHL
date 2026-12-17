@@ -1,18 +1,39 @@
 // MediaClock.jsx
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useRef, useState, useMemo } from 'react';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import { useClock } from '@/utils/hooks';
 import bgVideo from '@/assets/images/25_images/25-10/25-10-18/total.mp4';
 import fallbackImg from '@/assets/images/25_images/25-10/25-10-18/tot.webp';
 import font_20251018 from '@/assets/fonts/25fonts/25-10-18-tot.ttf?url';
 import styles from './Clock.module.css';
 
-export const assets = [];
+export const assets = [bgVideo, fallbackImg, font_20251018];
 
-export default function MediaClock() {
+function MediaClock() {
   const [mediaReady, setMediaReady] = useState<boolean>(false);
   const [videoFailed, setVideoFailed] = useState<boolean>(false);
-  const [time, setTime] = useState<string>('--:--');
-  const videoRef = useRef(null);
+  const now = useClock();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Displayed clock time: HHMM
+  const time = useMemo(() => {
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    return `${hh}${mm}`;
+  }, [now]);
+
+  // Machine-readable timestamp with local offset (toISOString is UTC-only)
+  const isoDateTime = useMemo(() => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const offset = -now.getTimezoneOffset();
+    const sign = offset >= 0 ? '+' : '-';
+    const abs = Math.abs(offset);
+    return (
+      `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` +
+      `T${pad(now.getHours())}:${pad(now.getMinutes())}:00` +
+      `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
+    );
+  }, [now]);
 
   const backgroundShiftX = '49%';
   const backgroundShiftY = 'center';
@@ -23,19 +44,6 @@ export default function MediaClock() {
   );
 
   useSuspenseFontLoader(fontConfigs);
-
-  // Update time
-  useEffect(() => {
-    function updateTime() {
-      const d = new Date();
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      setTime(`${hh}${mm}`);
-    }
-    updateTime();
-    const id = setInterval(updateTime, 60 * 1000);
-    return () => clearInterval(id);
-  }, []);
 
   const handleVideoLoaded = () => setMediaReady(true);
   const handleVideoError = () => {
@@ -54,7 +62,9 @@ export default function MediaClock() {
         backgroundColor: '#F9F985FF',
       }}
     >
-      <time dateTime={time.toISOString()} className={styles.srOnly}>{time.toLocaleTimeString()}</time>
+      <time dateTime={isoDateTime} className={styles.srOnly}>
+        {now.toLocaleTimeString()}
+      </time>
 
       {/* BACKGROUND MEDIA */}
       {!videoFailed ? (
@@ -83,7 +93,8 @@ export default function MediaClock() {
           decoding="async"
           loading="lazy"
           src={fallbackImg}
-          alt=""
+          alt="Total solar eclipse over a yellow-green sky"
+          aria-hidden="true"
           onLoad={handleImageLoad}
           onError={() => setMediaReady(true)}
           style={{
@@ -132,3 +143,7 @@ export default function MediaClock() {
     </div>
   );
 }
+
+MediaClock.displayName = 'MediaClock';
+
+export default MediaClock;
