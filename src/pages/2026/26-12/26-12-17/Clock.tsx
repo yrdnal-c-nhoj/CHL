@@ -48,11 +48,12 @@ const Clock_26_12_17 = () => {
   return (
     <main className={styles.container}>
       <SRTime time={time} />
-      <img
-        src={shagImage}
-        alt=""
-        aria-hidden="true"
+      <div
         className={styles.backgroundImage}
+        aria-hidden="true"
+        style={
+          { '--background-image': `url(${shagImage})` } as React.CSSProperties
+        }
       />
       <div
         className={styles.tileLayer}

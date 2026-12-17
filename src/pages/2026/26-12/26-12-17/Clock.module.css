@@ -12,15 +12,16 @@
 }
 
 .backgroundImage {
+  --tile-size: 20rem;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
   z-index: 0;
-  filter: saturate(120%) hue-rotate(-10deg);
   pointer-events: none;
+  filter: saturate(1.8) hue-rotate(40deg);
+  background-image: var(--background-image);
+  background-repeat: repeat;
+  background-size: var(--tile-size) auto;
+  background-position: top right;
 }
 
 .tileLayer {
