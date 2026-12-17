@@ -24,6 +24,13 @@
   font-size: clamp(2rem, 8vw, 5rem);
   font-weight: 400;
   color: #ffffff;
-  letter-spacing: 0.1em;
+  /* letter-spacing: 0.1em; */
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.meridiem {
+  font-size: 0.35em;
+  vertical-align: super;
+  margin-left: 0.15em;
+  letter-spacing: 0;
 }

@@ -31,15 +31,19 @@ const Clock_26_12_18 = () => {
   const digitalTime = time.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
-    hour12: false,
+    hour12: true,
   });
+
+  const digits = digitalTime.replace(/\D/g, '');
+  const meridiem = time.getHours() < 12 ? 'AM' : 'PM';
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
-          {digitalTime.replace(/\D/g, '')}
+          {digits}
+          <span className={styles.meridiem}>{meridiem}</span>
         </div>
       </div>
     </main>
