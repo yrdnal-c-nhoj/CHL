@@ -15,10 +15,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(120%) brightness(1.6) contrast(1.5)
-    drop-shadow(0 0 3px rgba(190, 225, 255, 0.8))
-    drop-shadow(0 0 9px rgba(130, 195, 255, 0.5))
-    drop-shadow(0 0 20px rgba(110, 160, 255, 0.25));
   object-position: top left;
   pointer-events: none;
 }
@@ -47,7 +43,7 @@
 
 .digitalClock {
   font-family: 'ClockFont_26_12_16', monospace;
-  font-size: clamp(3rem, 22vw, 14rem);
+  font-size: clamp(3rem, 20vw, 14rem);
   font-weight: 400;
   color: #cbbd91;
   z-index: 2;
