@@ -1,12 +1,12 @@
 .container {
   position: relative;
-  width: 100vw;
-  height: 100dvh;
-  background-color: #000000;
   display: flex;
+  width: 100%;
+  height: 100dvh;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #000;
 }
 
 .clockWrapper {
@@ -15,32 +15,14 @@
   justify-content: center;
 }
 
-/* Digital Clock */
 .digitalClock {
-  font-family: 'ClockFont_26_12_18', 'SF Mono', 'Monaco', monospace;
+  font-family: 'ClockFont_26_12_18', monospace;
   font-size: clamp(2rem, 18vw, 10rem);
   font-weight: 400;
-  color: #b90505;
-  text-shadow: 0 0 2px rgba(2, 255, 255, 0.9);
+  line-height: 1;
   letter-spacing: 0;
   font-kerning: none;
-  line-height: 1;
-}
-
-.glyph {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-
-.glyph::before {
-  content: '';
-  position: absolute;
-  top: 58%;
-  left: 50%;
-  width: 100%;
-  height: 62%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: -1;
+  white-space: nowrap;
+  color: #b90505;
+  text-shadow: 0 0 2px rgba(2, 255, 255, 0.9);
 }

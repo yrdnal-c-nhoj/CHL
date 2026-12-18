@@ -10,16 +10,6 @@ export const assets = [font];
 
 const FONT: FontConfig = { fontFamily: 'ClockFont_26_12_18', fontUrl: font };
 
-const Glyphs = ({ text }: { text: string }) => (
-  <>
-    {[...text].map((char, i) => (
-      <span key={i} className={styles.glyph}>
-        {char}
-      </span>
-    ))}
-  </>
-);
-
 const Clock_26_12_18 = () => {
   useSuspenseFontLoader([FONT]);
   const time = useClock();
@@ -33,10 +23,8 @@ const Clock_26_12_18 = () => {
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
-          <Glyphs text={hours} />
-          <span className={styles.glyph}>:</span>
-          <Glyphs text={minutes} />
-          <Glyphs text={meridiem} />
+          {hours}:{minutes}
+          {meridiem}
         </div>
       </div>
     </main>
