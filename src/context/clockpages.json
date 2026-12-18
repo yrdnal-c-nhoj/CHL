@@ -5623,7 +5623,7 @@
     "path": "26-12-06",
     "date": "26-12-06",
     "title": "Apple Picking",
-    "tags": ["day", "digital", "food", "grow", "mechanical", "tree"]
+    "tags": ["ampm", "day", "digital", "food", "grow", "mechanical", "tree"]
   },
   {
     "path": "26-12-07",
@@ -5635,7 +5635,7 @@
     "path": "26-12-08",
     "date": "26-12-08",
     "title": "Nachos",
-    "tags": ["digital", "food", "hot", "smell"]
+    "tags": ["ampm", "digital", "food", "hot", "smell"]
   },
   {
     "path": "26-12-09",
@@ -5653,42 +5653,48 @@
     "path": "26-12-11",
     "date": "26-12-11",
     "title": "Orrery",
-    "tags": ["analog", "day-and-night", "mechanical", "earth", "moon"]
+    "tags": ["analog", "day-and-night", "earth", "mechanical", "moon"]
   },
   {
     "path": "26-12-12",
     "date": "26-12-12",
     "title": "Biomorphic",
-    "tags": ["digital", "image-free", "animal"]
+    "tags": ["animal", "digital", "image-free"]
   },
   {
     "path": "26-12-13",
     "date": "26-12-13",
     "title": "Cake",
-    "tags": ["analog", "food", "smell", "hand", "hot"]
+    "tags": ["analog", "food", "hand", "hot", "smell"]
   },
   {
     "path": "26-12-14",
     "date": "26-12-14",
     "title": "Clotho The Spinner",
-    "tags": ["digital", "myth", "thread", "string", "body", "milliseconds"]
+    "tags": ["body", "digital", "milliseconds", "myth", "string", "thread"]
   },
   {
     "path": "26-12-15",
     "date": "26-12-15",
     "title": "Fornax A",
-    "tags": ["stars", "constellations", "analog"]
+    "tags": ["analog", "constellations", "stars"]
   },
   {
     "path": "26-12-16",
     "date": "26-12-16",
     "title": "Ebb",
-    "tags": ["digital", "ocean", "water", "moon"]
+    "tags": ["digital", "moon", "ocean", "water", "ampm"]
   },
   {
     "path": "26-12-17",
     "date": "26-12-17",
     "title": "Avocado",
-    "tags": ["color", "analog", "food", "interior"]
+    "tags": ["analog", "color", "food", "interior"]
+  },
+  {
+    "path": "26-12-18",
+    "date": "26-12-18",
+    "title": "Label",
+    "tags": ["ampm", "digital", "interior", "wood"]
   }
 ]
