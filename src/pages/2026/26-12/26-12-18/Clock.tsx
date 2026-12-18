@@ -4,7 +4,7 @@ import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import type { FontConfig } from '@/types/clock';
 
 import font from '@/assets/fonts/26fonts/26-12-18.ttf?url';
-import dymoImage from '@/assets/images/26_images/26-12/26-12-18/dymo.jpg';
+import dymoImage from '@/assets/images/26_images/26-12/26-12-18/dymo.webp';
 import styles from './Clock.module.css';
 
 export const assets = [font, dymoImage];

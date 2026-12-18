@@ -23,7 +23,7 @@
 .clockWrapper {
   position: absolute;
   right: 18vw;
-  bottom: 18vh;
+  bottom: 10vh;
   z-index: 1;
   display: flex;
   align-items: center;
@@ -34,7 +34,7 @@
   position: relative;
   display: inline-block;
   font-family: 'ClockFont_26_12_18', monospace;
-  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
