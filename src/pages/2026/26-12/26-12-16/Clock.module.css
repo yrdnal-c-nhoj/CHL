@@ -43,7 +43,7 @@
 
 .digitalClock {
   font-family: 'ClockFont_26_12_16', monospace;
-  font-size: clamp(3rem, 20vw, 14rem);
+  font-size: clamp(3rem, 10vw, 14rem);
   font-weight: 400;
   color: #cbbd91;
   z-index: 2;
