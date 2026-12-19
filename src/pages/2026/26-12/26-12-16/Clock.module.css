@@ -46,13 +46,13 @@
   font-size: clamp(3rem, 10vw, 14rem);
   font-weight: 400;
   color: #cbbd91;
+  z-index: 2;
   filter: opacity(0.8);
   letter-spacing: 0.1em;
   display: inline-flex;
 }
 
-.digit,
-.colon {
+.digit {
   display: inline-block;
   text-shadow:
     0.08em 0.08em 0 #000,
@@ -60,8 +60,26 @@
 }
 
 .colon {
+  display: inline-block;
   margin: 0 0.05em;
   transform: translateY(-0.02em);
+  text-shadow:
+    0.08em 0.08em 0 #000,
+    0.16em 0.16em 0 #000;
+}
+
+.meridiem {
+  display: inline-block;
+  align-self: flex-end;
+  margin: 0 0 0 0.35em;
+  font-size: 0.95em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding-bottom: 0.05em;
+  text-shadow:
+    0.08em 0.08em 0 #000,
+    0.16em 0.16em 0 #000;
 }
 
 @media (prefers-reduced-motion: reduce) {
