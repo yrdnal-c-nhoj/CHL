@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
@@ -16,26 +16,22 @@ const FONT: FontConfig = { fontFamily: 'ClockFont_26_12_16', fontUrl: font };
 const Clock_26_12_16 = () => {
   useSuspenseFontLoader([FONT]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    typeof window !== 'undefined' &&
+    () =>
+      typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (e: MediaQueryListEvent) =>
+    const onChange = (e: MediaQueryListEvent) =>
       setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
-
-  const digitalTime = useMemo(() => {
-    const hours = time.getHours();
-    const hh = String(hours % 12 || 12).padStart(2, '0');
-    const mm = String(time.getMinutes()).padStart(2, '0');
-    return { hh, mm, meridiem: hours < 12 ? 'AM' : 'PM' };
-  }, [time]);
+  const hours = String(time.getHours() % 12 || 12).padStart(2, '0');
+  const minutes = String(time.getMinutes()).padStart(2, '0');
 
   return (
     <main className={styles.container}>
@@ -54,18 +50,17 @@ const Clock_26_12_16 = () => {
       />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
-          {digitalTime.hh.split('').map((char, i) => (
+          {[...hours].map((char, i) => (
             <span key={`h${i}`} className={styles.digit}>
               {char}
             </span>
           ))}
           <span className={styles.colon}>:</span>
-          {digitalTime.mm.split('').map((char, i) => (
+          {[...minutes].map((char, i) => (
             <span key={`m${i}`} className={styles.digit}>
               {char}
             </span>
           ))}
-          <span className={styles.meridiem}>{digitalTime.meridiem}</span>
         </div>
       </div>
       <img
