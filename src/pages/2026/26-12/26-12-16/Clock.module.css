@@ -34,22 +34,26 @@
   object-position: top left;
   pointer-events: none;
   z-index: 8;
-  opacity: 0;
+  opacity: 0.1;
   mix-blend-mode: screen;
   filter: brightness(1.8) contrast(2.85)
     drop-shadow(0 0 3px rgba(190, 225, 255, 0.8))
     drop-shadow(0 0 9px rgba(130, 195, 255, 0.5))
     drop-shadow(0 0 20px rgba(110, 160, 255, 0.25));
-  animation: netFadeIn 30.68901s ease-out forwards;
+  transform: scaleX(-1);
+}
+
+.netOverlayActive {
+  animation: netFadeIn 30.68901s linear forwards;
 }
 
 @keyframes netFadeIn {
   from {
-    opacity: 0;
+    opacity: 0.1;
   }
 
   to {
-    opacity: 0.8;
+    opacity: 0.9;
   }
 }
 
@@ -100,7 +104,10 @@
   }
 
   .netOverlay {
+    opacity: 0.9;
+  }
+
+  .netOverlayActive {
     animation: none;
-    opacity: 0.8;
   }
 }

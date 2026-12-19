@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
@@ -15,6 +15,8 @@ const FONT: FontConfig = { fontFamily: 'ClockFont_26_12_16', fontUrl: font };
 
 const Clock_26_12_16 = () => {
   useSuspenseFontLoader([FONT]);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const lastVideoTimeRef = useRef(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -29,9 +31,31 @@ const Clock_26_12_16 = () => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  const [videoReady, setVideoReady] = useState(false);
+  const [fadeKey, setFadeKey] = useState(0);
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
   const hours = String(time.getHours() % 12 || 12).padStart(2, '0');
   const minutes = String(time.getMinutes()).padStart(2, '0');
+  const meridiem = time.getHours() < 12 ? 'AM' : 'PM';
+
+  const startFade = () => {
+    setVideoReady(true);
+    setFadeKey((k) => k + 1);
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && video.readyState >= 2) startFade();
+  }, []);
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.currentTime < lastVideoTimeRef.current - 0.5) {
+      startFade();
+    }
+    lastVideoTimeRef.current = video.currentTime;
+  };
 
   return (
     <main className={styles.container}>
@@ -40,6 +64,7 @@ const Clock_26_12_16 = () => {
         formatOptions={{ hour: '2-digit', minute: '2-digit', hour12: true }}
       />
       <video
+        ref={videoRef}
         className={styles.backgroundVideo}
         src={clothoVideo}
         autoPlay={!prefersReducedMotion}
@@ -47,6 +72,9 @@ const Clock_26_12_16 = () => {
         muted
         playsInline
         aria-hidden="true"
+        onLoadedData={startFade}
+        onPlaying={startFade}
+        onTimeUpdate={handleTimeUpdate}
       />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.digitalClock}>
@@ -61,10 +89,12 @@ const Clock_26_12_16 = () => {
               {char}
             </span>
           ))}
+          <span className={styles.meridiem}>{meridiem}</span>
         </div>
       </div>
       <img
-        className={styles.netOverlay}
+        key={fadeKey}
+        className={`${styles.netOverlay} ${videoReady || prefersReducedMotion ? styles.netOverlayActive : ''}`}
         src={netImage}
         alt=""
         aria-hidden="true"
