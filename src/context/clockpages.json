@@ -5683,7 +5683,7 @@
     "path": "26-12-16",
     "date": "26-12-16",
     "title": "Ebb",
-    "tags": ["digital", "moon", "ocean", "water", "ampm"]
+    "tags": ["ampm", "digital", "moon", "ocean", "water"]
   },
   {
     "path": "26-12-17",
@@ -5701,6 +5701,6 @@
     "path": "26-12-19",
     "date": "26-12-19",
     "title": "Drone",
-    "tags": ["analog", "fly", "light", "sky"]
+    "tags": ["analog", "fly", "light", "mechanical", "night", "sky"]
   }
 ]

@@ -16,6 +16,7 @@
   height: 100%;
   object-fit: fill;
   object-position: top left;
+  filter: contrast(1.3) brightness(1.7) saturate(1.5);
   pointer-events: none;
 }
 
@@ -33,12 +34,23 @@
   object-position: top left;
   pointer-events: none;
   z-index: 8;
-  opacity: 0.5;
+  opacity: 0;
   mix-blend-mode: screen;
   filter: brightness(1.8) contrast(2.85)
     drop-shadow(0 0 3px rgba(190, 225, 255, 0.8))
     drop-shadow(0 0 9px rgba(130, 195, 255, 0.5))
     drop-shadow(0 0 20px rgba(110, 160, 255, 0.25));
+  animation: netFadeIn 30.68901s ease-out forwards;
+}
+
+@keyframes netFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.8;
+  }
 }
 
 .digitalClock {
@@ -85,5 +97,10 @@
 @media (prefers-reduced-motion: reduce) {
   .backgroundVideo {
     animation: none;
+  }
+
+  .netOverlay {
+    animation: none;
+    opacity: 0.8;
   }
 }
