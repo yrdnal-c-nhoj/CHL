@@ -25,6 +25,37 @@
   z-index: 1;
 }
 
+.digitalClock {
+  --digit-shadow: 0.08em 0.08em 0 #000, 0.16em 0.16em 0 #000;
+  display: inline-flex;
+  font-family: 'ClockFont_26_12_16', monospace;
+  font-size: clamp(3rem, 10vw, 14rem);
+  font-weight: 400;
+  color: #cbbd91;
+  letter-spacing: 0.1em;
+  filter: opacity(0.8);
+  text-shadow: var(--digit-shadow);
+}
+
+.colon {
+  display: inline-block;
+  margin: 0 0.05em;
+  transform: translateY(-0.02em);
+  text-shadow: var(--digit-shadow);
+}
+
+.meridiem {
+  display: inline-block;
+  align-self: flex-end;
+  margin-left: 0.35em;
+  font-size: 0.95em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding-bottom: 0.05em;
+  text-shadow: var(--digit-shadow);
+}
+
 .netOverlay {
   position: absolute;
   inset: 0;
@@ -36,15 +67,12 @@
   z-index: 8;
   opacity: 0.1;
   mix-blend-mode: screen;
+  transform: scaleX(-1);
   filter: brightness(1.8) contrast(2.85)
     drop-shadow(0 0 3px rgba(190, 225, 255, 0.8))
     drop-shadow(0 0 9px rgba(130, 195, 255, 0.5))
     drop-shadow(0 0 20px rgba(110, 160, 255, 0.25));
-  transform: scaleX(-1);
-}
-
-.netOverlayActive {
-  animation: netFadeIn 30.68901s linear forwards;
+  animation: netFadeIn var(--overlay-duration, 30.68901s) linear infinite;
 }
 
 @keyframes netFadeIn {
@@ -57,57 +85,9 @@
   }
 }
 
-.digitalClock {
-  font-family: 'ClockFont_26_12_16', monospace;
-  font-size: clamp(3rem, 10vw, 14rem);
-  font-weight: 400;
-  color: #cbbd91;
-  z-index: 2;
-  filter: opacity(0.8);
-  letter-spacing: 0.1em;
-  display: inline-flex;
-}
-
-.digit {
-  display: inline-block;
-  text-shadow:
-    0.08em 0.08em 0 #000,
-    0.16em 0.16em 0 #000;
-}
-
-.colon {
-  display: inline-block;
-  margin: 0 0.05em;
-  transform: translateY(-0.02em);
-  text-shadow:
-    0.08em 0.08em 0 #000,
-    0.16em 0.16em 0 #000;
-}
-
-.meridiem {
-  display: inline-block;
-  align-self: flex-end;
-  margin: 0 0 0 0.35em;
-  font-size: 0.95em;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  padding-bottom: 0.05em;
-  text-shadow:
-    0.08em 0.08em 0 #000,
-    0.16em 0.16em 0 #000;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .backgroundVideo {
-    animation: none;
-  }
-
   .netOverlay {
-    opacity: 0.9;
-  }
-
-  .netOverlayActive {
+    opacity: 1;
     animation: none;
   }
 }
