@@ -2,9 +2,12 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import rotaryVideo from '@/assets/images/26_images/26-12/26-12-21/rotary.mp4';
 import styles from './Clock.module.css';
 
-const Clock_26_12_21 = () => {
+export const assets = [rotaryVideo];
+
+const Clock_26_12_20 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -32,16 +35,18 @@ const Clock_26_12_21 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
     <main className={styles.container}>
       <SRTime time={time} />
+      <video
+        className={styles.backgroundVideo}
+        src={rotaryVideo}
+        autoPlay={!prefersReducedMotion}
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
         <div className={styles.analogClock}>
@@ -66,16 +71,12 @@ const Clock_26_12_21 = () => {
                 Record<string, string>
             }
           />
-          <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
 };
 
-Clock_26_12_21.displayName = 'Clock_26_12_21';
+Clock_26_12_20.displayName = 'Clock_26_12_20';
 
-export default Clock_26_12_21;
+export default Clock_26_12_20;
