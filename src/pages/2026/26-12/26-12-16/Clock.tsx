@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
@@ -33,20 +33,29 @@ const Clock_26_12_16 = () => {
 
   const [videoReady, setVideoReady] = useState(false);
   const [fadeKey, setFadeKey] = useState(0);
+  const [fadeDuration, setFadeDuration] = useState(30.68901);
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
   const hours = String(time.getHours() % 12 || 12).padStart(2, '0');
   const minutes = String(time.getMinutes()).padStart(2, '0');
   const meridiem = time.getHours() < 12 ? 'AM' : 'PM';
 
-  const startFade = () => {
+  const syncFadeDuration = useCallback(() => {
+    const duration = videoRef.current?.duration;
+    if (duration && Number.isFinite(duration) && duration > 0) {
+      setFadeDuration(duration);
+    }
+  }, []);
+
+  const startFade = useCallback(() => {
+    syncFadeDuration();
     setVideoReady(true);
     setFadeKey((k) => k + 1);
-  };
+  }, [syncFadeDuration]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (video && video.readyState >= 2) startFade();
-  }, []);
+  }, [startFade]);
 
   const handleTimeUpdate = () => {
     const video = videoRef.current;
@@ -98,6 +107,7 @@ const Clock_26_12_16 = () => {
         src={netImage}
         alt=""
         aria-hidden="true"
+        style={{ animationDuration: `${fadeDuration}s` }}
       />
     </main>
   );
