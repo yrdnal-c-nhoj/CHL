@@ -5702,5 +5702,11 @@
     "date": "26-12-19",
     "title": "Drone",
     "tags": ["analog", "fly", "light", "mechanical", "night", "sky"]
+  },
+  {
+    "path": "26-12-20",
+    "date": "26-12-20",
+    "title": "Cathode Ray",
+    "tags": ["digital", "screen", "sound", "interior"]
   }
 ]
