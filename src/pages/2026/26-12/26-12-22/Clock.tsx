@@ -1,10 +1,22 @@
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import type { FontConfig } from '@/types/clock';
+import { useState, useEffect, useRef } from 'react';
 
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-22/iuytrtyuio-ezgif.com-video-speed.mp4';
+import font from '@/assets/fonts/26fonts/26-12-22.ttf?url';
 import styles from './Clock.module.css';
 
+export const assets = [backgroundVideo, font];
+
+const FONT: FontConfig = {
+  fontFamily: 'ClockFont_26_12_22',
+  fontUrl: font,
+};
+
 const Clock_26_12_22 = () => {
+  useSuspenseFontLoader([FONT]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -19,58 +31,52 @@ const Clock_26_12_22 = () => {
   }, []);
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
-    };
-  }, [time]);
+  const hh = String(time.getHours()).padStart(2, '0').split('');
+  const mm = String(time.getMinutes()).padStart(2, '0').split('');
+  const ss = String(time.getSeconds()).padStart(2, '0').split('');
+  const cc = String(Math.floor(time.getMilliseconds() / 10))
+    .padStart(2, '0')
+    .split('');
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+  const DigitBox = ({ digit }: { digit: string }) => (
+    <span className={styles.digitBox}>{digit}</span>
+  );
+
+  const sep = () => <span className={styles.separator}>:</span>;
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
+      <video
+        ref={videoRef}
+        className={styles.backgroundVideo}
+        src={backgroundVideo}
+        autoPlay={!prefersReducedMotion}
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div className={styles.centerPin} />
+        <div className={styles.digitRow}>
+          {hh.map((d, i) => (
+            <DigitBox key={i} digit={d} />
+          ))}
+          {sep()}
+          {mm.map((d, i) => (
+            <DigitBox key={i} digit={d} />
+          ))}
+          {sep()}
+          {ss.map((d, i) => (
+            <DigitBox key={i} digit={d} />
+          ))}
+          {sep()}
+          {cc.map((d, i) => (
+            <DigitBox key={i} digit={d} />
+          ))}
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
