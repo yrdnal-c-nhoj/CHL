@@ -9,6 +9,7 @@
   justify-content: center;
   gap: 4rem;
   overflow: hidden;
+  --hand-color: #000000;
 }
 
 .clockWrapper {
@@ -47,24 +48,25 @@
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
   will-change: transform;
+  filter: drop-shadow(1vmin 0 0px #ffffff);
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-image: linear-gradient(to top, transparent, #f9f2d6);
+  width: 0.5vmin;
+  height: 16vmin;
+  background-image: linear-gradient(to top, transparent, var(--hand-color));
 }
 
 .minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-image: linear-gradient(to top, transparent, #f9f2d6);
+  width: 0.3vmin;
+  height: 26vmin;
+  background-image: linear-gradient(to top, transparent, var(--hand-color));
 }
 
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-image: linear-gradient(to top, transparent, #f9f2d6);
+  width: 0.2vmin;
+  height: 50vmin;
+  background-image: linear-gradient(to top, transparent, var(--hand-color));
 }
 
 @media (orientation: portrait) {
