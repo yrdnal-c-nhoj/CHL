@@ -84,7 +84,7 @@
   }
   .digitalClock {
     top: 51%;
-    font-size: clamp(1.5rem, 11dvh, 4rem);
+    font-size: clamp(1.5rem, 8dvh, 3.5rem);
   }
 }
 

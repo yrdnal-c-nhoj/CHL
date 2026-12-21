@@ -23,6 +23,7 @@ const Clock_26_12_20 = () => {
   const minutes = String(time.getMinutes()).padStart(2, '0');
 
   const [visible, setVisible] = useState(false);
+  const [run, setRun] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastTimeRef = useRef(0);
 
@@ -46,7 +47,11 @@ const Clock_26_12_20 = () => {
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (!video) return;
-    lastTimeRef.current = video.currentTime;
+    const t = video.currentTime;
+    if (t < lastTimeRef.current - 1) {
+      setRun((r) => r + 1);
+    }
+    lastTimeRef.current = t;
   };
 
   useEffect(() => {
@@ -85,6 +90,7 @@ const Clock_26_12_20 = () => {
             onTimeUpdate={handleTimeUpdate}
           />
           <div
+            key={run}
             className={`${styles.digitalClock} ${visible ? styles.visible : ''}`}
             aria-hidden="true"
           >

@@ -7,7 +7,7 @@ import styles from './Clock.module.css';
 
 export const assets = [rotaryVideo];
 
-const Clock_26_12_20 = () => {
+const Clock_26_12_21 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -77,6 +77,6 @@ const Clock_26_12_20 = () => {
   );
 };
 
-Clock_26_12_20.displayName = 'Clock_26_12_20';
+Clock_26_12_21.displayName = 'Clock_26_12_21';
 
-export default Clock_26_12_20;
+export default Clock_26_12_21;
