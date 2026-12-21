@@ -26,8 +26,8 @@
   object-position: center;
   z-index: 0;
   pointer-events: none;
-  filter: grayscale(calc(1 - var(--color-progress, 0))) contrast(1.15)
-    brightness(1.05);
+  filter: grayscale(calc(1 - var(--color-progress, 0))) contrast(0.8)
+    brightness(1.05) saturate(1.4);
 }
 
 .digitalClock {
@@ -37,9 +37,9 @@
   transform: translate(-50%, -50%);
   z-index: 1;
   font-family: 'ClockFont_26_12_20', monospace;
-  font-size: clamp(2rem, 16dvh, 8rem);
+  font-size: clamp(2rem, 13dvh, 7rem);
   font-weight: 400;
-  color: #e8e8e8;
+  color: #dbded7;
   opacity: 0;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -57,48 +57,17 @@
 }
 
 .digitalClock.visible {
-  animation: clockFadeIn 1s ease-out forwards;
+  animation: clockFadeIn 4s ease-out forwards;
+  animation-delay: 1s;
 }
 
 @keyframes clockFadeIn {
   0% {
-    opacity: 0;
-  }
-
-  10% {
-    opacity: 0.35;
-  }
-
-  20% {
-    opacity: 0.6;
-  }
-
-  30% {
-    opacity: 0.4;
-  }
-
-  40% {
-    opacity: 0.7;
-  }
-
-  50% {
-    opacity: 0.45;
-  }
-
-  60% {
-    opacity: 0.65;
-  }
-
-  70% {
-    opacity: 0.5;
-  }
-
-  80% {
-    opacity: 0.7;
+    opacity: 0.1;
   }
 
   100% {
-    opacity: 0.7;
+    opacity: 0.8;
   }
 }
 
