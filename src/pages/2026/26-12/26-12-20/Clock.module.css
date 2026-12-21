@@ -6,6 +6,17 @@
   overflow: hidden;
 }
 
+.tvScreen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tvPicture {
+  position: absolute;
+  inset: 0;
+}
+
 .backgroundVideo {
   position: absolute;
   inset: 0;
@@ -15,12 +26,8 @@
   object-position: center;
   z-index: 0;
   pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backgroundVideo {
-    animation: none;
-  }
+  filter: grayscale(calc(1 - var(--color-progress, 0))) contrast(1.15)
+    brightness(1.05);
 }
 
 .digitalClock {
@@ -30,16 +37,23 @@
   transform: translate(-50%, -50%);
   z-index: 1;
   font-family: 'ClockFont_26_12_20', monospace;
-  font-size: clamp(2rem, 12dvh, 6rem);
+  font-size: clamp(2rem, 16dvh, 8rem);
   font-weight: 400;
-  color: #efe9d1;
+  color: #e8e8e8;
   opacity: 0;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   text-shadow:
-    0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(255, 255, 255, 0.495),
     0 0 16px rgba(255, 255, 255, 0.6),
     0 0 32px rgba(255, 255, 255, 0.3);
   pointer-events: none;
+}
+
+.colon {
+  position: relative;
+  display: inline-block;
+  transform: translateY(-0.19em);
 }
 
 .digitalClock.visible {
@@ -85,6 +99,23 @@
 
   100% {
     opacity: 0.7;
+  }
+}
+
+@media (orientation: portrait) {
+  .backgroundVideo {
+    inset: auto;
+    width: 150%;
+    height: auto;
+    max-height: 90vh;
+    object-fit: contain;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .digitalClock {
+    top: 51%;
+    font-size: clamp(1.5rem, 11dvh, 4rem);
   }
 }
 

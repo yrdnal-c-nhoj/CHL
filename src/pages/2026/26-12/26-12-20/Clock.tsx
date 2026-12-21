@@ -55,26 +55,51 @@ const Clock_26_12_20 = () => {
     lastTimeRef.current = t;
   };
 
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const video = videoRef.current;
+      if (
+        video &&
+        video.duration &&
+        Number.isFinite(video.duration) &&
+        video.duration > 0
+      ) {
+        const p = Math.min(1, Math.max(0, video.currentTime / video.duration));
+        video.style.setProperty('--color-progress', p.toFixed(4));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <main className={styles.container}>
       <SRTime time={time} />
-      <video
-        ref={videoRef}
-        className={styles.backgroundVideo}
-        src={tvVideo}
-        autoPlay={!prefersReducedMotion}
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-        onTimeUpdate={handleTimeUpdate}
-      />
-      <div
-        key={run}
-        className={`${styles.digitalClock} ${visible ? styles.visible : ''}`}
-        aria-hidden="true"
-      >
-        {hours}:{minutes}
+      <div className={styles.tvScreen}>
+        <div className={styles.tvPicture}>
+          <video
+            ref={videoRef}
+            className={styles.backgroundVideo}
+            src={tvVideo}
+            autoPlay={!prefersReducedMotion}
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+            onTimeUpdate={handleTimeUpdate}
+          />
+          <div
+            key={run}
+            className={`${styles.digitalClock} ${visible ? styles.visible : ''}`}
+            aria-hidden="true"
+          >
+            {hours}
+            <span className={styles.colon}>:</span>
+            {minutes}
+          </div>
+        </div>
       </div>
     </main>
   );
