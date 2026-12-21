@@ -35,6 +35,16 @@ const Clock_26_12_16 = () => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (prefersReducedMotion) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }, [prefersReducedMotion]);
+
   const time = useClock();
   const hours = String(time.getHours() % 12 || 12).padStart(2, '0');
   const minutes = String(time.getMinutes()).padStart(2, '0');
