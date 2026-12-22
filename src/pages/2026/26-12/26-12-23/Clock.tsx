@@ -52,8 +52,8 @@ const Clock_26_12_23 = () => {
           style={
             {
               '--titan2-image': `url(${titan2Image})`,
-              '--titan2-size': '50vmin',
-              '--titan2-opacity': '0.8',
+              '--titan2-size': '70vmin',
+              '--titan2-opacity': '0.7',
             } as React.CSSProperties & Record<string, string>
           }
         />

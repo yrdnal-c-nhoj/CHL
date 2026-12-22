@@ -30,6 +30,7 @@
   object-fit: cover;
   object-position: center;
   z-index: 0;
+  filter: saturate(1.2) hue-rotate(-18deg) brightness(0.9);
   pointer-events: none;
 }
 

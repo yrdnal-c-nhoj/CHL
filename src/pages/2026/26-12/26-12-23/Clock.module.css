@@ -18,6 +18,7 @@
 .titan2 {
   position: absolute;
   inset: 0;
+  filter: saturate(2);
   background-image: var(--titan2-image);
   background-repeat: no-repeat;
   background-position: center;
@@ -53,21 +54,21 @@
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
+  width: 0vmin;
   height: 18vmin;
   background-color: #ffffff;
 }
 
+.minuteHand {
+  width: 0vmin;
+  height: 34vmin;
+  background-color: #ffffff;
+}
+
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
+  width: 0vmin;
+  height: 50vmin;
+  background-color: #ffffff;
 }
 
 .hand::after {
@@ -81,21 +82,21 @@
 }
 
 .hourHand::after {
-  width: 1.4vmin;
-  height: 1.4vmin;
+  width: 10vmin;
+  height: 10vmin;
   background-color: #ffffff;
 }
 
 .minuteHand::after {
-  width: 1vmin;
-  height: 1vmin;
+  width: 15vmin;
+  height: 15vmin;
   background-color: #ffffff;
 }
 
 .secondHand::after {
-  width: 0.6vmin;
-  height: 0.6vmin;
-  background-color: #ff3333;
+  width: 15vmin;
+  height: 15vmin;
+  background-color: #fefefe;
 }
 
 @media (prefers-reduced-motion: reduce) {
