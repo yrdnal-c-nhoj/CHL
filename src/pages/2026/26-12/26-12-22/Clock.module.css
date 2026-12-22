@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #643f30;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -36,7 +36,7 @@
 @media (orientation: portrait) {
   .backgroundVideo {
     inset: auto;
-    width: 390%;
+    width: 200%;
     height: auto;
     max-height: 75vh;
     object-fit: contain;
@@ -55,7 +55,7 @@
 
 .digitBox {
   display: inline-block;
-  width: 7vmin;
+  width: 11vmin;
   font-family: 'ClockFont_26_12_22', monospace;
   font-size: clamp(2rem, 16vw, 5rem);
   font-weight: 400;
