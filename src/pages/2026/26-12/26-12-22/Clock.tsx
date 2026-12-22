@@ -44,8 +44,6 @@ const Clock_26_12_22 = () => {
     <span className={styles.digitBox}>{digit}</span>
   );
 
-  const sep = () => <span className={styles.separator}>:</span>;
-
   return (
     <main className={styles.container}>
       <SRTime time={time} />
@@ -64,15 +62,12 @@ const Clock_26_12_22 = () => {
           {hh.map((d, i) => (
             <DigitBox key={i} digit={d} />
           ))}
-          {sep()}
           {mm.map((d, i) => (
             <DigitBox key={i} digit={d} />
           ))}
-          {sep()}
           {ss.map((d, i) => (
             <DigitBox key={i} digit={d} />
           ))}
-          {sep()}
           {cc.map((d, i) => (
             <DigitBox key={i} digit={d} />
           ))}

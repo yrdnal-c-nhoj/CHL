@@ -33,28 +33,33 @@
   pointer-events: none;
 }
 
+@media (orientation: portrait) {
+  .backgroundVideo {
+    inset: auto;
+    width: 390%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* Digital Clock */
 .digitRow {
   display: flex;
+  color: #f5e6c7;
   align-items: center;
-  gap: 0.5vmin;
 }
 
 .digitBox {
   display: inline-block;
-  width: 3vmin;
+  width: 7vmin;
   font-family: 'ClockFont_26_12_22', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
+  font-size: clamp(2rem, 16vw, 5rem);
   font-weight: 400;
   text-align: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 0.4vmin;
-}
-
-.separator {
-  color: #ffffff;
-  opacity: 0.5;
 }
 
 @media (prefers-reduced-motion: reduce) {
