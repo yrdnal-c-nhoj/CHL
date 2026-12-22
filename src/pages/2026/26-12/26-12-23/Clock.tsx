@@ -2,7 +2,11 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import titanImage from '@/assets/images/26_images/26-12/26-12-23/titan.webp';
+import titan2Image from '@/assets/images/26_images/26-12/26-12-23/titan2.webp';
 import styles from './Clock.module.css';
+
+export const assets = [titanImage, titan2Image];
 
 const Clock_26_12_23 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -32,17 +36,27 @@ const Clock_26_12_23 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
-    <main className={styles.container}>
+    <main
+      className={styles.container}
+      style={
+        {
+          '--background-image': `url(${titanImage})`,
+        } as React.CSSProperties & Record<string, string>
+      }
+    >
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
+        <div
+          className={styles.titan2}
+          style={
+            {
+              '--titan2-image': `url(${titan2Image})`,
+              '--titan2-size': '30vmin',
+              '--titan2-opacity': '0.6',
+            } as React.CSSProperties & Record<string, string>
+          }
+        />
         {/* Analog Clock */}
         <div className={styles.analogClock}>
           <div
@@ -68,9 +82,6 @@ const Clock_26_12_23 = () => {
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
