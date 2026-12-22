@@ -1,5 +1,5 @@
 // MediaClock.jsx
-import React, { useRef, useState, useMemo } from 'react';
+import React, { useRef, useState, useMemo, useEffect } from 'react';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useClock } from '@/utils/hooks';
 import bgVideo from '@/assets/images/25_images/25-10/25-10-18/total.mp4';
@@ -14,6 +14,7 @@ function MediaClock() {
   const [videoFailed, setVideoFailed] = useState<boolean>(false);
   const now = useClock();
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   // Displayed clock time: HHMM
   const time = useMemo(() => {
@@ -45,12 +46,65 @@ function MediaClock() {
 
   useSuspenseFontLoader(fontConfigs);
 
-  const handleVideoLoaded = () => setMediaReady(true);
-  const handleVideoError = () => {
-    console.warn('Video failed to load, switching to fallback image.');
-    setVideoFailed(true);
-  };
-  const handleImageLoad = () => setMediaReady(true);
+  // Media events can be missed when the element is already ready by the time
+  // React attaches its listeners (or when the video fails on the initial
+  // load), which would leave both the clock and the fallback hidden forever.
+  // Check readiness on mount and listen imperatively instead.
+  useEffect(() => {
+    if (videoFailed) {
+      const img = imgRef.current;
+      if (!img) return;
+
+      const markReady = () => setMediaReady(true);
+      if (img.complete) {
+        setMediaReady(true);
+        return;
+      }
+
+      img.addEventListener('load', markReady);
+      img.addEventListener('error', markReady);
+      return () => {
+        img.removeEventListener('load', markReady);
+        img.removeEventListener('error', markReady);
+      };
+    }
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    const markReady = () => setMediaReady(true);
+    const markFailed = () => {
+      console.warn('Video failed to load, switching to fallback image.');
+      setVideoFailed(true);
+    };
+
+    if (video.readyState >= 2) {
+      setMediaReady(true);
+      return;
+    }
+    if (video.error) {
+      markFailed();
+      return;
+    }
+
+    video.addEventListener('loadeddata', markReady);
+    video.addEventListener('canplay', markReady);
+    video.addEventListener('error', markFailed);
+
+    // Re-check on the next frame in case a media event fired before the
+    // listeners were attached.
+    const rafId = requestAnimationFrame(() => {
+      if (video.readyState >= 2) setMediaReady(true);
+      else if (video.error) markFailed();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      video.removeEventListener('loadeddata', markReady);
+      video.removeEventListener('canplay', markReady);
+      video.removeEventListener('error', markFailed);
+    };
+  }, [videoFailed]);
 
   return (
     <div
@@ -75,8 +129,6 @@ function MediaClock() {
           autoPlay
           loop
           playsInline
-          onLoadedData={handleVideoLoaded}
-          onError={handleVideoError}
           style={{
             position: 'absolute',
             top: 0,
@@ -90,13 +142,12 @@ function MediaClock() {
         />
       ) : (
         <img
+          ref={imgRef}
           decoding="async"
           loading="lazy"
           src={fallbackImg}
           alt="Total solar eclipse over a yellow-green sky"
           aria-hidden="true"
-          onLoad={handleImageLoad}
-          onError={() => setMediaReady(true)}
           style={{
             position: 'absolute',
             top: 0,
@@ -144,6 +195,6 @@ function MediaClock() {
   );
 }
 
-MediaClock.displayName = 'MediaClock';
+MediaClock.displayName = 'Clock_25_10_18';
 
 export default MediaClock;

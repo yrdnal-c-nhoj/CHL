@@ -15,27 +15,26 @@ const PAGES_DIR = path.join(__dirname, '../../src/pages');
 // Root output
 const SOCIAL_ROOT_DIR = path.join(__dirname, '../../src/assets/social_media');
 
-// Wait long enough for clock to render but before footer fades (~2-3s)
-const PAGE_WAIT_MS = 800;
+// Capture: supersample then resize with Sharp
+const CAPTURE_VIEWPORT = { width: 600, height: 600 };
 
-// Export sets: EXACT same method as screencaps script
-// Instagram feed: 4:5 = 1080x1350
-// X/Twitter: 1:1 = 1080x1080
+// Wait after the component has loaded (requested 0.5s)
+const PAGE_WAIT_MS = 500;
+
+// Export sets: take two different crops.
+// - square_1080x1080 for X/Twitter
+// - portrait_1080x1350 (Instagram-friendly)
 const EXPORT_PRESETS = {
   square_1080: {
-    viewport: { width: 1080, height: 1080 },
-    deviceScaleFactor: 3,
-    fullPage: true,
-    format: 'webp',
+    format: 'png',
     size: { w: 1080, h: 1080 },
-    quality: 90,
+    fit: 'cover',
+    quality: 100,
   },
   portrait_1080x1350: {
-    viewport: { width: 1080, height: 1350 },  // Instagram 4:5 aspect
-    deviceScaleFactor: 3,
-    fullPage: true,  // Capture full page like screencaps
     format: 'png',
     size: { w: 1080, h: 1350 },
+    fit: 'contain',
     quality: 100,
   },
 };
@@ -109,9 +108,88 @@ function parseArgs(argv) {
 }
 
 function getTargetFolderForPreset(presetKey) {
+  // Two folders under src/assets/social_media/
+  // - instagram: portrait
+  // - x: square
   if (presetKey === 'portrait_1080x1350') return 'instagram';
   if (presetKey === 'square_1080') return 'x';
   return 'unknown';
+}
+
+async function captureOne({ browser, date, presets }) {
+  const page = await browser.newPage();
+  await page.setViewportSize(CAPTURE_VIEWPORT);
+
+  const url = `${CLOCK_BASE_URL}/${date}`;
+
+  const tmpDir = path.join(__dirname, '.tmp');
+  if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
+
+  const tmpPng = path.join(tmpDir, `raw-${date}.png`);
+
+  try {
+    console.log(`📸 Capturing ${date} -> ${url}`);
+
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForTimeout(PAGE_WAIT_MS);
+
+    // Force the ClockPageNav footerStrip (date, number, name, tags) visible so
+    // tags render in the capture. The component auto-hides after ~1.5s of
+    // inactivity, which can elapse during page load; force the visible class
+    // and opacity right before the screenshot.
+    await page.evaluate(() => {
+      const el = document.querySelector('[data-nav]');
+      if (el) {
+        el.style.transition = 'none';
+        el.classList.add('visible');
+        el.style.opacity = '0.7';
+        el.style.transform = 'translateY(0)';
+      }
+    });
+    await page.waitForTimeout(50);
+
+    await page.screenshot({ path: tmpPng, fullPage: false });
+
+    await Promise.all(
+      presets.map(async (presetKey) => {
+        const preset = EXPORT_PRESETS[presetKey];
+        if (!preset) throw new Error(`Unknown preset: ${presetKey}`);
+
+        const folder = getTargetFolderForPreset(presetKey);
+        if (folder === 'unknown')
+          throw new Error(`No target folder mapping for preset: ${presetKey}`);
+
+        const outDirForDate = path.join(SOCIAL_ROOT_DIR, folder);
+        if (!fs.existsSync(outDirForDate))
+          fs.mkdirSync(outDirForDate, { recursive: true });
+
+        const { w, h } = preset.size;
+        const outPath = path.join(
+          outDirForDate,
+          `${date}-${presetKey}.${preset.format}`,
+        );
+
+        // Scale/crop to target size. X uses cover (fills square); Instagram uses
+        // contain so the footer (date, number, name, tags) stays clear of the
+        // bottom edge where Instagram's UI overlay hides it.
+        await sharp(tmpPng)
+          .resize(w, h, { fit: preset.fit, position: 'center', background: { r: 0, g: 0, b: 0, alpha: 1 } })
+          .png({ compressionLevel: 9, quality: preset.quality })
+          .toFile(outPath);
+
+        console.log(
+          `✅ ${date} -> ${path.relative(process.cwd(), outPath)}`,
+        );
+      }),
+    );
+  } finally {
+    await page.close();
+    try {
+      if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
+    } catch {
+      // ignore
+    }
+  }
 }
 
 async function run() {
@@ -137,59 +215,14 @@ async function run() {
     args: ['--hide-scrollbars', '--disable-web-security'],
   });
 
-  // EXACTLY like screencaps script: ONE context, ONE page, sequential
-  // Use Instagram viewport since it's taller (captures more)
-  const instagramPreset = EXPORT_PRESETS.portrait_1080x1350;
-  const context = await browser.newContext({
-    viewport: instagramPreset.viewport,
-    deviceScaleFactor: instagramPreset.deviceScaleFactor,
-  });
-  const page = await context.newPage();
-
-  for (const date of targetDates) {
-    const url = `${CLOCK_BASE_URL}/${date}`;
-    console.log(`📸 Capturing ${date} -> ${url}`);
-
-    try {
-      await page.goto(url, { waitUntil: 'networkidle', timeout: 15000 });
-      await page.waitForTimeout(PAGE_WAIT_MS);  // 800ms - enough for clock to render, before footer fades
-
-      // NO video wait, NO scroll - capture while footer is still visible
-      const tmpPng = `/tmp/raw-${date}-full.png`;
-      await page.screenshot({ path: tmpPng, fullPage: true });
-
-      // Process each preset from the single raw image
-      for (const presetKey of presets) {
-        const preset = EXPORT_PRESETS[presetKey];
-        if (!preset) continue;
-
-        const folder = getTargetFolderForPreset(presetKey);
-        if (folder === 'unknown') continue;
-
-        const outDirForDate = path.join(SOCIAL_ROOT_DIR, folder);
-        if (!fs.existsSync(outDirForDate))
-          fs.mkdirSync(outDirForDate, { recursive: true });
-
-        const { w, h } = preset.size;
-        const outPath = path.join(outDirForDate, `${date}-${presetKey}.${preset.format}`);
-
-        // EXACT same approach as screencaps: resize with fit cover from center
-        await sharp(tmpPng)
-          .resize(w, h, { fit: 'cover', position: 'center' })
-          .png({ compressionLevel: 9, quality: preset.quality })
-          .toFile(outPath);
-
-        console.log(`  ✅ ${date} [${presetKey}] -> ${path.relative(process.cwd(), outPath)}`);
-      }
-
-      // Cleanup temp file
-      try { fs.unlinkSync(tmpPng); } catch {}
-    } catch (err) {
-      console.error(`Failed to capture ${date}:`, err);
-    }
+  const batchSize = 2;
+  for (let i = 0; i < targetDates.length; i += batchSize) {
+    const batch = targetDates.slice(i, i + batchSize);
+    await Promise.all(
+      batch.map((date) => captureOne({ browser, date, presets })),
+    );
   }
 
-  await context.close();
   await browser.close();
   console.log('✨ Social capture complete.');
 }

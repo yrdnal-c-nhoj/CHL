@@ -4,7 +4,7 @@ import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import type { FontConfig } from '@/types/clock';
 import { useState, useEffect, useRef } from 'react';
 
-import backgroundVideo from '@/assets/images/26_images/26-12/26-12-22/iuytrtyuio-ezgif.com-video-speed.mp4';
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-22/tosca.mp4';
 import font from '@/assets/fonts/26fonts/26-12-22.ttf?url';
 import styles from './Clock.module.css';
 
