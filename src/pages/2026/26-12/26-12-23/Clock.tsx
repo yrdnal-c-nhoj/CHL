@@ -52,8 +52,8 @@ const Clock_26_12_23 = () => {
           style={
             {
               '--titan2-image': `url(${titan2Image})`,
-              '--titan2-size': '30vmin',
-              '--titan2-opacity': '0.6',
+              '--titan2-size': '50vmin',
+              '--titan2-opacity': '0.8',
             } as React.CSSProperties & Record<string, string>
           }
         />
@@ -80,7 +80,6 @@ const Clock_26_12_23 = () => {
                 Record<string, string>
             }
           />
-          <div className={styles.centerPin} />
         </div>
       </div>
     </main>

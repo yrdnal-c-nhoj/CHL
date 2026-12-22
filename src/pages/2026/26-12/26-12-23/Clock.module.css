@@ -5,7 +5,7 @@
   background-image: var(--background-image);
   background-repeat: repeat;
   background-position: center;
-  background-size: 8rem 8rem;
+  background-size: 16rem 16rem;
   background-color: #000000;
   display: flex;
   flex-direction: column;
@@ -69,16 +69,31 @@
   background-color: #ff3333;
 }
 
-.centerPin {
+.hand::after {
+  content: '';
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
+  transform: translateX(-50%);
   border-radius: 50%;
+}
+
+.hourHand::after {
+  width: 1.4vmin;
+  height: 1.4vmin;
   background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
+}
+
+.minuteHand::after {
+  width: 1vmin;
+  height: 1vmin;
+  background-color: #ffffff;
+}
+
+.secondHand::after {
+  width: 0.6vmin;
+  height: 0.6vmin;
+  background-color: #ff3333;
 }
 
 @media (prefers-reduced-motion: reduce) {
