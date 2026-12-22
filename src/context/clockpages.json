@@ -5707,18 +5707,18 @@
     "path": "26-12-20",
     "date": "26-12-20",
     "title": "Cathode Ray",
-    "tags": ["digital", "screen", "sound", "interior"]
+    "tags": ["digital", "interior", "screen", "sound"]
   },
   {
     "path": "26-12-21",
     "date": "26-12-21",
     "title": "Roundabout",
-    "tags": ["analog", "transport", "drive"]
+    "tags": ["analog", "drive", "transport"]
   },
   {
     "path": "26-12-22",
     "date": "26-12-22",
-    "title": "Crescent",
-    "tags": ["analog", "day-and-night", "moon", "shadow"]
+    "title": "Bows",
+    "tags": ["body", "digital", "interior", "play", "sound"]
   }
 ]
