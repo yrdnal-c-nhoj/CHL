@@ -2387,6 +2387,7 @@
       "planet",
       "roman-numeral",
       "scythe",
+      "Jupiter",
       "sky"
     ]
   },
@@ -5284,7 +5285,7 @@
     "path": "26-10-16",
     "date": "26-10-16",
     "title": "Io",
-    "tags": ["Jupiter", "analog", "animal", "fly", "moon", "myth"]
+    "tags": ["Jupiter", "analog", "animal", "fly", "moon", "myth", "planet"]
   },
   {
     "path": "26-10-17",
@@ -5461,7 +5462,7 @@
     "path": "26-11-13",
     "date": "26-11-13",
     "title": "Europa",
-    "tags": ["Jupiter", "analog", "animal", "moon", "myth", "space"]
+    "tags": ["Jupiter", "analog", "animal", "moon", "myth", "planet", "space"]
   },
   {
     "path": "26-11-14",
@@ -5581,7 +5582,7 @@
     "path": "26-11-29",
     "date": "26-11-29",
     "title": "Ganymede",
-    "tags": ["Jupiter", "analog", "moon", "myth", "satellite"]
+    "tags": ["Jupiter", "analog", "moon", "myth", "planet", "satellite"]
   },
   {
     "path": "26-11-30",
@@ -5713,18 +5714,18 @@
     "path": "26-12-21",
     "date": "26-12-21",
     "title": "Roundabout",
-    "tags": ["analog", "drive", "transport"]
+    "tags": ["analog", "drive", "transport", "round"]
   },
   {
     "path": "26-12-22",
     "date": "26-12-22",
     "title": "Bows",
-    "tags": ["body", "digital", "interior", "play", "sound"]
+    "tags": ["body", "digital", "interior", "play", "sound", "hand"]
   },
   {
     "path": "26-12-23",
     "date": "26-12-23",
     "title": "Titan",
-    "tags": ["analog", "space", "background"]
+    "tags": ["analog", "moon", "Saturn", "space", "satellite"]
   }
 ]
