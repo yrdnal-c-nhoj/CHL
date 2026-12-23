@@ -2,13 +2,29 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-image: var(--background-image);
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 16rem 16rem;
+  background-color: #6e441a;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4rem;
   overflow: hidden;
+}
+
+.titan2 {
+  position: absolute;
+  inset: 0;
+  filter: saturate(2) contrast(1.5) brightness(1.2);
+  background-image: var(--titan2-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: var(--titan2-size);
+  opacity: var(--titan2-opacity);
+  pointer-events: none;
 }
 
 .clockWrapper {
@@ -23,10 +39,6 @@
   position: relative;
   width: 40vmin;
   height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 /* Base Hand Styles */
@@ -38,46 +50,53 @@
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
   will-change: transform;
+  mix-blend-mode: difference;
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
+  width: 0vmin;
   height: 18vmin;
   background-color: #ffffff;
 }
 
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
+.minuteHand {
+  width: 0vmin;
+  height: 34vmin;
   background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
 }
 
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+.secondHand {
+  width: 0vmin;
+  height: 50vmin;
+  background-color: #ffffff;
+}
+
+.hand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  mix-blend-mode: difference;
+}
+
+.hourHand::after {
+  width: 10vmin;
+  height: 10vmin;
+  background-color: #ffffff;
+}
+
+.minuteHand::after {
+  width: 15vmin;
+  height: 15vmin;
+  background-color: #ffffff;
+}
+
+.secondHand::after {
+  width: 15vmin;
+  height: 15vmin;
+  background-color: #fefefe;
 }
 
 @media (prefers-reduced-motion: reduce) {
