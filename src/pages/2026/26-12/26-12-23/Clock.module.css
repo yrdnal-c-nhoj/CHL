@@ -18,7 +18,7 @@
 .titan2 {
   position: absolute;
   inset: 0;
-  filter: saturate(2);
+  filter: saturate(2) contrast(1.5) brightness(1.2);
   background-image: var(--titan2-image);
   background-repeat: no-repeat;
   background-position: center;
