@@ -1,6 +1,6 @@
 # CHL Current Status
 
-Last reviewed: 2026-09-21
+Last reviewed: 2026-12-23
 
 This document records the repository's known engineering status and current maintenance issues. It is a snapshot, not an automated source of truth.
 
@@ -21,17 +21,29 @@ Historical reports are retained under [docs/archive/](archive/).
 
 ## Current Health Snapshot
 
-The following measurements were recorded during the September 20–21, 2026 repository review.
+Measurements recorded during the 2026-12-23 review (this review):
 
-| Check | Command | Recorded result |
-|---|---|---|
-| Build | `npm run build` | Pass — 353 MB / 4,253 files in `dist/` |
-| Tests | `npm run test:run` | Pass — 115 tests |
-| TypeScript (CI scope) | `npm run type-check` | Pass |
-| Changed-clock verification | `npm run verify:clocks:changed` | Pass when compared pages are clean |
-| Full-fleet lint | `npx eslint .` | 1,090 problems: 297 errors / 793 warnings |
-| Full-fleet TypeScript | `npx tsc --noEmit` | Fails on legacy code outside CI scope |
-| Full-fleet clock verification | `npm run verify:clocks` | 373 of 540 clocks violate the current contract (measured 2026-09-26) |
+| Check                           | Command                         | Result                                                                                                                                        |
+| ------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build                           | `npm run build`                 | Pass — 525 MB / 4,875 files in `dist/`                                                                                                        |
+| Tests                           | `npm run test:run`              | 131 tests, 126 passed, 5 failed (3 files) — failures are pre-existing test-isolation/ordering issues; each failing file passes when run alone |
+| TypeScript (CI scope)           | `npm run type-check`            | Pass (0 errors)                                                                                                                               |
+| Clock verification (changed)    | `npm run verify:clocks:changed` | Pass for clean pages                                                                                                                          |
+| Clock verification (full fleet) | `npm run verify:clocks`         | 191 of 629 clocks violate the current contract — all historical (pre-September 2026) debt; September 2026+ clocks pass                        |
+| Lint (full fleet)               | `npx eslint .`                  | Not re-measured this review (last recorded 2026-09-20: 1,090 problems)                                                                        |
+| Git repository size             | `du -sh .git`                   | 3.3 GB after `git lfs prune` (was ~16 GB; 13 GB was local LFS cache)                                                                          |
+
+The following measurements were recorded during the September 20–21, 2026 repository review (historical; retained for trend).
+
+| Check                         | Command                         | Recorded result                                                      |
+| ----------------------------- | ------------------------------- | -------------------------------------------------------------------- |
+| Build                         | `npm run build`                 | Pass — 353 MB / 4,253 files in `dist/`                               |
+| Tests                         | `npm run test:run`              | Pass — 115 tests                                                     |
+| TypeScript (CI scope)         | `npm run type-check`            | Pass                                                                 |
+| Changed-clock verification    | `npm run verify:clocks:changed` | Pass when compared pages are clean                                   |
+| Full-fleet lint               | `npx eslint .`                  | 1,090 problems: 297 errors / 793 warnings                            |
+| Full-fleet TypeScript         | `npx tsc --noEmit`              | Fails on legacy code outside CI scope                                |
+| Full-fleet clock verification | `npm run verify:clocks`         | 373 of 540 clocks violate the current contract (measured 2026-09-26) |
 
 The full-fleet failures are primarily historical debt. The September 2026 architectural boundary means those clocks are not automatically candidates for wholesale refactoring.
 
@@ -45,11 +57,11 @@ New clocks must satisfy the current contract rather than inheriting legacy patte
 
 ## Repository Footprint
 
-| Metric | Recorded value |
-|---|---|
-| Production build | 353 MB / 4,253 files (2026-09-20) |
-| `.git` directory | 312 MB (2026-09-20) |
-| CI history checkout | Full history was recorded at review time |
+| Metric                           | Recorded value                                  |
+| -------------------------------- | ----------------------------------------------- |
+| Production build                 | 353 MB / 4,253 files (2026-09-20)               |
+| `.git` directory                 | 312 MB (2026-09-20)                             |
+| CI history checkout              | Full history was recorded at review time        |
 | Largest non-Three.js route chunk | `Thumbnail-*.js`, approximately 58.96 KB brotli |
 
 The archive's size is a sustainability concern rather than a reason to remove historical artwork. Asset history, deployment output, and Git history should be considered separately.
