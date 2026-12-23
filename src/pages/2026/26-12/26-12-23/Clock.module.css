@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #e8b84f;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,12 +44,8 @@
 /* Analog Clock */
 .analogClock {
   position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+  width: 100vmin;
+  height: 100vmin;
 }
 
 .clockNumbers {
@@ -59,16 +55,19 @@
 
 .clockNumber {
   position: absolute;
-  color: #ffffff;
+  color: #fab73b;
   font-family: 'ClockFont_26_12_23', monospace, system-ui, sans-serif;
-  font-size: 7vmin;
+  font-size: 14vmin;
   font-weight: 400;
   line-height: 1;
   text-align: center;
   z-index: 5;
-  pointer-events: none;
+  opacity: 0.7;
+  letter-spacing: -0.05em;
   transform: translate(-50%, -50%);
   transform-origin: center;
+  /* Black one pixel shadow */
+  text-shadow: 1px 1px 0 #000000;
 }
 
 /* Base Hand Styles */
@@ -80,34 +79,36 @@
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
   will-change: transform;
+  opacity: 0.5;
+  background-color: #fab73b;
+  /* One pixel tech outline + black shadow */
+  box-shadow:
+    0 0 0 1px #000000,
+    0 0 8px #000000;
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
+  width: 25vmin;
+  height: 25vmin;
 }
 
 .minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
+  width: 20vmin;
+  height: 49vmin;
 }
 
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
+  width: 15vmin;
+  height: 49vmin;
 }
 
 .centerPin {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
+  width: 1px;
+  height: 1px;
   border-radius: 50%;
-  background-color: #ffffff;
   transform: translate(-50%, -50%);
   z-index: 10;
 }

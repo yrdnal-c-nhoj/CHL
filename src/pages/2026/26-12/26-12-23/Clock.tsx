@@ -66,7 +66,7 @@ const Clock_26_12_23 = () => {
             {ROMAN_NUMERALS.map((numeral, i) => {
               const number = i + 1;
               const angle = (number * 30 * Math.PI) / 180;
-              const radius = 34;
+              const radius = 44;
               const left = 50 + radius * Math.sin(angle);
               const top = 50 - radius * Math.cos(angle);
               return (
