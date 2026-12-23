@@ -1,10 +1,24 @@
 import SRTime from '@/components/SRTime';
+import type { FontConfig } from '@/types/clock';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
+import { ROMAN_NUMERALS } from '@/utils/romanNumerals';
 import { useMemo, useState, useEffect } from 'react';
 
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-23/guts.mp4';
+import font from '@/assets/fonts/26fonts/26-12-23.otf?url';
 import styles from './Clock.module.css';
 
+export const assets = [backgroundVideo, font];
+
+const fontConfig: FontConfig = {
+  fontFamily: 'ClockFont_26_12_23',
+  fontUrl: font,
+};
+
 const Clock_26_12_23 = () => {
+  useSuspenseFontLoader([fontConfig]);
+
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -32,19 +46,45 @@ const Clock_26_12_23 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-
   return (
     <main className={styles.container}>
+      <video
+        src={backgroundVideo}
+        preload="none"
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className={styles.backgroundVideo}
+      />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
         <div className={styles.analogClock}>
+          <div className={styles.clockNumbers} aria-hidden="true">
+            {ROMAN_NUMERALS.map((numeral, i) => {
+              const number = i + 1;
+              const angle = (number * 30 * Math.PI) / 180;
+              const radius = 34;
+              const left = 50 + radius * Math.sin(angle);
+              const top = 50 - radius * Math.cos(angle);
+              return (
+                <span
+                  key={number}
+                  className={styles.clockNumber}
+                  style={{
+                    left: `${left}%`,
+                    top: `${top}%`,
+                    transform: `translate(-50%, -50%) rotate(${number * 30}deg)`,
+                  }}
+                >
+                  {numeral.toLowerCase()}
+                </span>
+              );
+            })}
+          </div>
+
           <div
             className={`${styles.hand} ${styles.hourHand}`}
             style={
@@ -68,9 +108,6 @@ const Clock_26_12_23 = () => {
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );

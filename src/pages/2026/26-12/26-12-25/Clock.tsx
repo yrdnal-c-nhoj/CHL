@@ -2,8 +2,8 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
-import titanImage from '@/assets/images/26_images/26-12/26-12-23/titan.webp';
-import titan2Image from '@/assets/images/26_images/26-12/26-12-23/titan2.webp';
+import titanImage from '@/assets/images/26_images/26-12/26-12-25/titan.webp';
+import titan2Image from '@/assets/images/26_images/26-12/26-12-25/titan2.webp';
 import styles from './Clock.module.css';
 
 export const assets = [titanImage, titan2Image];

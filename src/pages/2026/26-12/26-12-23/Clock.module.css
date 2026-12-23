@@ -11,7 +11,30 @@
   overflow: hidden;
 }
 
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  object-fit: cover;
+  z-index: 0;
+  display: block;
+  object-position: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backgroundVideo {
+    display: none;
+  }
+
+  .hand {
+    will-change: auto;
+  }
+}
+
 .clockWrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,6 +50,25 @@
   border-radius: 50%;
   background-color: #111111;
   box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.clockNumbers {
+  position: absolute;
+  inset: 0;
+}
+
+.clockNumber {
+  position: absolute;
+  color: #ffffff;
+  font-family: 'ClockFont_26_12_23', monospace, system-ui, sans-serif;
+  font-size: 7vmin;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
 }
 
 /* Base Hand Styles */
@@ -68,20 +110,4 @@
   background-color: #ffffff;
   transform: translate(-50%, -50%);
   z-index: 10;
-}
-
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hand {
-    will-change: auto;
-  }
 }
