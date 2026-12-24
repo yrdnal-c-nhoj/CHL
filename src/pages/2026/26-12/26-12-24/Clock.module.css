@@ -12,76 +12,47 @@
 }
 
 .clockWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-/* Analog Clock */
-.analogClock {
-  position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
-}
-
-/* Base Hand Styles */
-.hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
+/* A single line of digits that flows across the screen like a river. */
+.streamTrack {
+  display: inline-flex;
+  animation: flow 24s linear infinite;
   will-change: transform;
 }
 
-.hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
+/* Two identical copies side by side; translateX(-50%) shifts by one copy,
+   giving a seamless loop even as the live seconds tick forward. */
+.streamCopy {
+  flex-shrink: 0;
+  white-space: nowrap;
+  letter-spacing: 0.25em;
 }
 
-.minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
-}
-
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
-/* Digital Clock */
-.digitalClock {
+/* Individual digits of the stream. */
+.streamDigit {
   font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
+  font-size: clamp(2.5rem, 9vw, 7rem);
   font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hand {
+  .streamTrack {
+    animation: none;
     will-change: auto;
   }
 }

@@ -20,18 +20,6 @@ const Clock_26_12_24 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
-    };
-  }, [time]);
-
   const digitalTime = time.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
@@ -39,38 +27,39 @@ const Clock_26_12_24 = () => {
     hour12: false,
   });
 
+  // Two identical copies of the digit stream, side by side.
+  // Animating translateX(-50%) shifts by exactly one copy width, so the loop
+  // is seamless even as the live seconds tick forward (both copies render the
+  // same time at any instant).
+  const stream = useMemo(() => {
+    const copies: React.ReactNode[] = [];
+    for (let c = 0; c < 2; c++) {
+      const group = digitalTime.split('').map((char, i) => (
+        <span key={`${c}-${i}`} className={styles.streamDigit}>
+          {char}
+        </span>
+      ));
+      copies.push(
+        <span key={c} className={styles.streamCopy}>
+          {group}
+        </span>,
+      );
+    }
+    return copies;
+  }, [digitalTime]);
+
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div className={styles.centerPin} />
+        <div
+          className={styles.streamTrack}
+          style={{
+            animationPlayState: prefersReducedMotion ? 'paused' : 'running',
+          }}
+        >
+          {stream}
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );
