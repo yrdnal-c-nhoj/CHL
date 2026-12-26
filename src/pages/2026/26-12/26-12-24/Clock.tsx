@@ -4,6 +4,11 @@ import { useMemo, useState, useEffect } from 'react';
 
 import styles from './Clock.module.css';
 
+// Two rings marching around the viewport perimeter: hours on the outer ring,
+// minutes on the inner ring. 50 clocks on each ring.
+const RING_COUNT = 50;
+const DURATION_S = 20;
+
 const Clock_26_12_24 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
@@ -20,45 +25,67 @@ const Clock_26_12_24 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const digitalTime = time.toLocaleTimeString([], {
+  const hours = time.toLocaleTimeString([], {
     hour: '2-digit',
+    hourCycle: 'h23',
+  });
+  const minutes = time.toLocaleTimeString([], {
     minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
   });
 
-  // Two identical copies of the digit stream, side by side.
-  // Animating translateX(-50%) shifts by exactly one copy width, so the loop
-  // is seamless even as the live seconds tick forward (both copies render the
-  // same time at any instant).
-  const stream = useMemo(() => {
-    const copies: React.ReactNode[] = [];
-    for (let c = 0; c < 2; c++) {
-      const group = digitalTime.split('').map((char, i) => (
-        <span key={`${c}-${i}`} className={styles.streamDigit}>
-          {char}
-        </span>
-      ));
-      copies.push(
-        <span key={c} className={styles.streamCopy}>
-          {group}
-        </span>,
+  const outerCards = useMemo(() => {
+    const items: React.ReactNode[] = [];
+    for (let i = 0; i < RING_COUNT; i++) {
+      const delay = (i * DURATION_S) / RING_COUNT;
+      items.push(
+        <div
+          key={`h-${i}`}
+          className={styles.clockCard}
+          data-ring="outer"
+          style={
+            {
+              '--delay': `-${delay}s`,
+              animationPlayState: prefersReducedMotion ? 'paused' : 'running',
+            } as React.CSSProperties & Record<string, string>
+          }
+        >
+          <div className={styles.clockFace}>{hours}</div>
+        </div>,
       );
     }
-    return copies;
-  }, [digitalTime]);
+    return items;
+  }, [hours, prefersReducedMotion]);
+
+  const innerCards = useMemo(() => {
+    const items: React.ReactNode[] = [];
+    for (let i = 0; i < RING_COUNT; i++) {
+      const delay = (i * DURATION_S) / RING_COUNT;
+      items.push(
+        <div
+          key={`m-${i}`}
+          className={styles.clockCard}
+          data-ring="inner"
+          style={
+            {
+              '--delay': `-${delay}s`,
+              animationPlayState: prefersReducedMotion ? 'paused' : 'running',
+            } as React.CSSProperties & Record<string, string>
+          }
+        >
+          <div className={styles.clockFace}>{minutes}</div>
+        </div>,
+      );
+    }
+    return items;
+  }, [minutes, prefersReducedMotion]);
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        <div
-          className={styles.streamTrack}
-          style={{
-            animationPlayState: prefersReducedMotion ? 'paused' : 'running',
-          }}
-        >
-          {stream}
+        <div className={styles.perimeterTrack}>
+          {outerCards}
+          {innerCards}
         </div>
       </div>
     </main>

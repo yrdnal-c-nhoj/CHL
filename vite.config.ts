@@ -28,7 +28,7 @@ export default defineConfig({
   },
 
   esbuild: {
-    // Only drop logs and debuggers, but keep warn/error so your 
+    // Only drop logs and debuggers, but keep warn/error so your
     // consoleFilters.ts can still report critical issues in production.
     drop: ['debugger'],
     pure: ['console.log', 'console.info', 'console.debug'],
@@ -112,17 +112,13 @@ export default defineConfig({
   server: {
     port: 5173,
     hmr: {
-      overlay: false, // Disable error overlay for better performance
+      overlay: true, // Show error overlay so HMR status is visible
     },
   },
 
   // Optimize dependencies
   optimizeDeps: {
-    include: [
-      'react',
-      'react-dom',
-      'react-router-dom',
-    ],
+    include: ['react', 'react-dom', 'react-router-dom'],
     exclude: ['@types/three'], // Exclude type definitions
   },
 });
