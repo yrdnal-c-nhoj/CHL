@@ -2,104 +2,65 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #dab6ed;
+  background-color: #05060a;
+  background-image: radial-gradient(
+    circle at 50% 40%,
+    #101a2e 0%,
+    #05060a 60%,
+    #000 100%
+  );
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
-  /* Single variable controlling all clock text color */
-  --clock-color: rgba(138, 10, 10, 0.65);
 }
 
 .clockWrapper {
   position: relative;
   width: 100vw;
   height: 100dvh;
-  overflow: hidden;
   perspective: 1200px;
-}
-
-.perimeterTrack {
-  position: absolute;
-  inset: 0;
   transform-style: preserve-3d;
+  transform: rotateX(18deg);
 }
 
 .clockCard {
-  position: fixed;
-  top: 0;
-  left: 0;
-  transform: translate(-50%, -50%);
-  animation: march 20s linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+  animation: orbit var(--duration, 40s) linear infinite;
   animation-delay: var(--delay, 0s);
   will-change: transform;
   pointer-events: none;
 }
 
-/* Outer ring (hours) — closer to the viewport edge */
-.clockCard[data-ring='outer'] {
-  --inset: 12vmin;
-}
-
-/* Inner ring (minutes) — closer to center */
-.clockCard[data-ring='inner'] {
-  --inset: 24vmin;
-}
-
 .clockFace {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+  display: inline-block;
+  padding: 1vmin 2.2vmin;
+  border: 1px solid rgba(120, 200, 255, 0.35);
+  border-radius: 1.4vmin;
+  background: rgba(10, 18, 34, 0.55);
+  box-shadow:
+    0 0 3vmin rgba(90, 170, 255, 0.35),
+    inset 0 0 2vmin rgba(90, 170, 255, 0.15);
+  backdrop-filter: blur(4px);
+  font-family: 'ClockFont_26_12_24', monospace;
+  font-size: clamp(2vmin, 3.6vmin, 5vmin);
   font-weight: 400;
+  color: #cfe6ff;
+  letter-spacing: 0.06em;
   white-space: nowrap;
-  backface-visibility: visible;
 }
 
-/* Outer ring uses a larger font (hours); inner ring smaller (minutes) */
-.clockCard[data-ring='outer'] .clockFace {
-  font-size: clamp(6vmin, 3vw, 10vmin);
-  color: var(--clock-color);
-  text-shadow:
-    0 0 14px var(--clock-color),
-    0 0 30px rgba(0, 255, 255, 0.2);
-}
-
-.clockCard[data-ring='inner'] .clockFace {
-  font-size: clamp(5vmin, 2.5vw, 8vmin);
-  color: var(--clock-color);
-  text-shadow:
-    0 0 10px var(--clock-color),
-    0 0 20px rgba(0, 255, 255, 0.15);
-}
-
-@keyframes march {
-  0% {
-    transform: translate(-50%, -50%)
-      translate(var(--inset, 12vmin), var(--inset, 12vmin)) rotateX(90deg)
-      rotateY(0deg);
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg)
+      translateX(var(--radius, 40vmin)) rotate(0deg);
   }
-  25% {
-    transform: translate(-50%, -50%)
-      translate(calc(100vw - var(--inset, 12vmin)), var(--inset, 12vmin))
-      rotateX(0deg) rotateY(-90deg);
-  }
-  50% {
-    transform: translate(-50%, -50%)
-      translate(
-        calc(100vw - var(--inset, 12vmin)),
-        calc(100dvh - var(--inset, 12vmin))
-      )
-      rotateX(-90deg) rotateY(0deg);
-  }
-  75% {
-    transform: translate(-50%, -50%)
-      translate(var(--inset, 12vmin), calc(100dvh - var(--inset, 12vmin)))
-      rotateX(0deg) rotateY(90deg);
-  }
-  100% {
-    transform: translate(-50%, -50%)
-      translate(var(--inset, 12vmin), var(--inset, 12vmin)) rotateX(90deg)
-      rotateY(0deg);
+  to {
+    transform: translate(-50%, -50%) rotate(360deg)
+      translateX(var(--radius, 40vmin)) rotate(-360deg);
   }
 }
 
@@ -107,8 +68,7 @@
   .clockCard {
     animation: none;
     will-change: auto;
-    transform: translate(-50%, -50%)
-      translate(var(--inset, 12vmin), var(--inset, 12vmin)) rotateX(90deg)
-      rotateY(0deg);
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg))
+      translateX(var(--radius, 40vmin)) rotate(calc(var(--angle, 0deg) * -1));
   }
 }
