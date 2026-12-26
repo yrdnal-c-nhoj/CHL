@@ -98,7 +98,10 @@ const Clock_26_12_24 = () => {
 
         items.push(
           <div key={i} className={styles.clockCard} style={cardStyle}>
-            <span className={styles.clockFace}>{digitalTime}</span>
+            <span className={styles.clockFace}>
+              <span className={styles.sideFront}>{digitalTime}</span>
+              <span className={styles.sideBack}>{digitalTime}</span>
+            </span>
           </div>,
         );
       }

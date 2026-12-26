@@ -34,17 +34,33 @@
 }
 
 .clockFace {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transform: rotate(90deg);
+}
+
+.sideFront,
+.sideBack {
   display: block;
   font-family: 'ClockFont_26_12_24', monospace;
-  font-size: 3vmin;
+  font-size: 7vmin;
   font-weight: 400;
-  color: #cfe6ff;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.6em;
   white-space: nowrap;
-  transform: rotate(90deg);
-  /* text-shadow:
-    0 0 5px rgba(160, 210, 255, 0.9),
-    0 0 14px rgba(100, 170, 255, 0.7); */
+  backface-visibility: hidden;
+}
+
+.sideFront {
+  color: #cfe6ff;
+}
+
+.sideBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ff5555;
+  transform: rotateY(180deg);
 }
 
 @keyframes rotateStrip {
