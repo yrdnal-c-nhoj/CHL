@@ -2,6 +2,7 @@ import SRTime from '@/components/SRTime';
 import type { FontConfig } from '@/types/clock';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useClock } from '@/utils/hooks';
+import { useState, useEffect } from 'react';
 
 import font from '@/assets/fonts/26fonts/26-12-24.ttf?url';
 import styles from './Clock.module.css';
@@ -13,7 +14,8 @@ const fontConfig: FontConfig = {
   fontUrl: font,
 };
 
-const STRIP_COUNT = 12;
+const DURATION_S = 40;
+const CARD_COUNT = 12;
 
 const Clock_26_12_24 = () => {
   useSuspenseFontLoader([fontConfig]);
@@ -27,31 +29,42 @@ const Clock_26_12_24 = () => {
     hour12: false,
   });
 
-  const buildRows = (): React.ReactNode[] => {
-    const rows: React.ReactNode[] = [];
-    for (let i = 0; i < STRIP_COUNT; i++) {
-      rows.push(
-        <div key={i} className={styles.stripRow}>
-          <span className={styles.clockFace}>{digitalTime}</span>
-        </div>,
-      );
-    }
-    return rows;
-  };
+  const [cards, setCards] = useState<React.ReactNode[]>([]);
 
-  const rows = buildRows();
-  // Duplicate so the track can scroll exactly one half-loop and seam back.
-  const track = (
-    <div className={styles.stripTrack} aria-hidden="true">
-      {rows}
-      {rows}
-    </div>
-  );
+  useEffect(() => {
+    const updateCards = () => {
+      const items: React.ReactNode[] = [];
+      for (let i = 0; i < CARD_COUNT; i++) {
+        const progress = i / CARD_COUNT;
+        const angle = `${progress * 360}deg`;
+        const delay = `${-progress * DURATION_S}s`;
+
+        const cardStyle: React.CSSProperties & Record<string, string> = {
+          '--angle': angle,
+          '--delay': delay,
+          '--radius': 'min(38vmin, 42vw)',
+        };
+
+        items.push(
+          <div key={i} className={styles.clockCard} style={cardStyle}>
+            <span className={styles.clockFace}>{digitalTime}</span>
+          </div>,
+        );
+      }
+      setCards(items);
+    };
+
+    updateCards();
+    window.addEventListener('resize', updateCards);
+    return () => window.removeEventListener('resize', updateCards);
+  }, [digitalTime]);
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
-      <div className={styles.clockWrapper}>{track}</div>
+      <div className={styles.clockWrapper} aria-hidden="true">
+        {cards}
+      </div>
     </main>
   );
 };
