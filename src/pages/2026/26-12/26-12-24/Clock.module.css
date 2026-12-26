@@ -4,7 +4,7 @@
   height: 100dvh;
   background-color: #05060a;
   background-image: radial-gradient(
-    circle at 50% 40%,
+    circle at 50% 50%,
     #101a2e 0%,
     #05060a 60%,
     #000 100%
@@ -17,22 +17,29 @@
 
 .clockWrapper {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
+  overflow: hidden;
   perspective: 1200px;
-  transform-style: preserve-3d;
-  transform: rotateX(18deg);
 }
 
-.clockCard {
+.stripTrack {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 50%;
-  animation: orbit var(--duration, 40s) linear infinite;
-  animation-delay: var(--delay, 0s);
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: drift var(--duration, 12s) linear infinite;
   will-change: transform;
-  pointer-events: none;
+}
+
+.stripRow {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 1.2vmin 0;
 }
 
 .clockFace {
@@ -53,22 +60,18 @@
   white-space: nowrap;
 }
 
-@keyframes orbit {
+@keyframes drift {
   from {
-    transform: translate(-50%, -50%) rotate(0deg)
-      translateX(var(--radius, 40vmin)) rotate(0deg);
+    transform: translateY(0);
   }
   to {
-    transform: translate(-50%, -50%) rotate(360deg)
-      translateX(var(--radius, 40vmin)) rotate(-360deg);
+    transform: translateY(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clockCard {
+  .stripTrack {
     animation: none;
     will-change: auto;
-    transform: translate(-50%, -50%) rotate(var(--angle, 0deg))
-      translateX(var(--radius, 40vmin)) rotate(calc(var(--angle, 0deg) * -1));
   }
 }
