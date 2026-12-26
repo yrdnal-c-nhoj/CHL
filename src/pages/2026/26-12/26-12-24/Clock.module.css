@@ -2,75 +2,72 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #283f9a;
-  /* background-image: radial-gradient(
-    circle at 50% 40%,
-    #101a2e 0%,
-    #05060a 60%,
-    #000 100%
-  ); */
+  background: #283f9a;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  perspective: 1400px;
 }
 
 .clockWrapper {
   position: relative;
-  width: 100vw;
-  height: 100dvh;
-  perspective: 1200px;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
-  /* Tilt: viewer stands on the same plane as the circle, looking horizontally -> 0deg (flat). Increase for a bird's-eye tilt. */
-  transform: rotateX(0deg);
+  animation: rotateStrip 40s linear infinite;
 }
 
 .clockCard {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform-origin: 50% 50%;
-  animation: orbit var(--duration, 40s) linear infinite;
-  animation-delay: var(--delay, 0s);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  box-sizing: border-box;
+  border: 1px solid rgba(190, 220, 255, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(30, 65, 170, 0.95),
+    rgba(15, 25, 85, 0.9)
+  );
+  box-shadow:
+    inset 0 0 12px rgba(130, 190, 255, 0.4),
+    0 0 8px rgba(120, 180, 255, 0.25);
   will-change: transform;
   pointer-events: none;
 }
 
 .clockFace {
-  display: inline-block;
-  padding: 1vmin 2.2vmin;
-  /* border: 1px solid rgba(120, 200, 255, 0.35); */
-  border-radius: 1.4vmin;
-  /* background: rgba(10, 18, 34, 0.55); */
-  box-shadow:
-    0 0 3vmin rgba(90, 170, 255, 0.35),
-    inset 0 0 2vmin rgba(90, 170, 255, 0.15);
-  backdrop-filter: blur(4px);
+  display: block;
   font-family: 'ClockFont_26_12_24', monospace;
-  font-size: clamp(2vmin, 3.6vmin, 5vmin);
+  font-size: 3vmin;
   font-weight: 400;
   color: #cfe6ff;
   letter-spacing: 0.06em;
   white-space: nowrap;
   transform: rotate(90deg);
+  text-shadow:
+    0 0 5px rgba(160, 210, 255, 0.9),
+    0 0 14px rgba(100, 170, 255, 0.7);
 }
 
-@keyframes orbit {
+@keyframes rotateStrip {
   from {
-    transform: translate(-50%, -50%) rotateY(0deg)
-      translateZ(var(--radius, 40vmin)) rotateY(0deg);
+    transform: rotateY(0deg);
   }
+
   to {
-    transform: translate(-50%, -50%) rotateY(360deg)
-      translateZ(var(--radius, 40vmin)) rotateY(-180deg);
+    transform: rotateY(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clockCard {
+  .clockWrapper {
     animation: none;
-    will-change: auto;
-    transform: translate(-50%, -50%) rotateY(var(--angle, 0deg))
-      translateZ(var(--radius, 40vmin)) rotateY(-180deg);
   }
 }
