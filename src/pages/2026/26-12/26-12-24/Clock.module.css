@@ -21,8 +21,8 @@
   height: 100dvh;
   perspective: 1200px;
   transform-style: preserve-3d;
-  /* Tilt angle of the orbit ring: change this rotateX value (e.g. 8deg -> 0deg for flat, 45deg for steep). */
-  transform: rotateX(8deg);
+  /* Tilt: viewer stands on the same plane as the circle, looking horizontally -> 0deg (flat). Increase for a bird's-eye tilt. */
+  transform: rotateX(0deg);
 }
 
 .clockCard {
@@ -57,12 +57,12 @@
 
 @keyframes orbit {
   from {
-    transform: translate(-50%, -50%) rotate(0deg)
-      translateX(var(--radius, 40vmin)) rotate(0deg);
+    transform: translate(-50%, -50%) rotateY(0deg)
+      translateZ(var(--radius, 40vmin)) rotateY(0deg);
   }
   to {
-    transform: translate(-50%, -50%) rotate(360deg)
-      translateX(var(--radius, 40vmin)) rotate(-360deg);
+    transform: translate(-50%, -50%) rotateY(360deg)
+      translateZ(var(--radius, 40vmin)) rotateY(-360deg);
   }
 }
 
@@ -70,7 +70,7 @@
   .clockCard {
     animation: none;
     will-change: auto;
-    transform: translate(-50%, -50%) rotate(var(--angle, 0deg))
-      translateX(var(--radius, 40vmin)) rotate(calc(var(--angle, 0deg) * -1));
+    transform: translate(-50%, -50%) rotateY(var(--angle, 0deg))
+      translateZ(var(--radius, 40vmin)) rotateY(calc(var(--angle, 0deg) * -1));
   }
 }
