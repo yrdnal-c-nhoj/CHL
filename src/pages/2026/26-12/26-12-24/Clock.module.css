@@ -46,16 +46,17 @@
 
 @keyframes rotateStrip {
   from {
-    transform: rotateY(0deg);
+    transform: translateY(-10vh) rotateY(0deg);
   }
 
   to {
-    transform: rotateY(360deg);
+    transform: translateY(-10vh) rotateY(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .clockWrapper {
     animation: none;
+    transform: translateY(-10vh);
   }
 }
