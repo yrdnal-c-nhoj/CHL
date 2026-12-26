@@ -1,13 +1,22 @@
 import SRTime from '@/components/SRTime';
+import type { FontConfig } from '@/types/clock';
 import { useSmoothClock } from '@/utils/hooks';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useState, useEffect } from 'react';
 
 import backgroundVideo from '@/assets/images/26_images/26-12/26-12-26/camera.mp4';
+import font from '@/assets/fonts/26fonts/26-12-26.ttf?url';
 import styles from './Clock.module.css';
 
-export const assets = [backgroundVideo];
+export const assets = [backgroundVideo, font];
+
+const fontConfig: FontConfig = {
+  fontFamily: 'ClockFont_26_12_26',
+  fontUrl: font,
+};
 
 const Clock_26_12_26 = () => {
+  useSuspenseFontLoader([fontConfig]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
