@@ -2,13 +2,13 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #05060a;
-  background-image: radial-gradient(
+  background-color: #283f9a;
+  /* background-image: radial-gradient(
     circle at 50% 40%,
     #101a2e 0%,
     #05060a 60%,
     #000 100%
-  );
+  ); */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,7 +62,7 @@
   }
   to {
     transform: translate(-50%, -50%) rotateY(360deg)
-      translateZ(var(--radius, 40vmin)) rotateY(-360deg);
+      translateZ(var(--radius, 40vmin)) rotateY(-180deg);
   }
 }
 
@@ -71,6 +71,6 @@
     animation: none;
     will-change: auto;
     transform: translate(-50%, -50%) rotateY(var(--angle, 0deg))
-      translateZ(var(--radius, 40vmin)) rotateY(calc(var(--angle, 0deg) * -1));
+      translateZ(var(--radius, 40vmin)) rotateY(-180deg);
   }
 }
