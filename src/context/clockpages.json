@@ -5739,5 +5739,11 @@
     "date": "26-12-25",
     "title": "Titan",
     "tags": ["analog", "Saturn", "moon", "planet"]
+  },
+  {
+    "path": "26-12-26",
+    "date": "26-12-26",
+    "title": "SLR",
+    "tags": ["digital", "camera", "screen"]
   }
 ]
