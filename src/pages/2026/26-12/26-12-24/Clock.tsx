@@ -25,8 +25,7 @@ const Clock_26_12_24 = () => {
   const digitalTime = time.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
+    hour12: true,
   });
 
   const [cards, setCards] = useState<React.ReactNode[]>([]);
