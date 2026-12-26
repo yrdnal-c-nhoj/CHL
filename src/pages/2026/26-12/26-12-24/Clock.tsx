@@ -15,7 +15,7 @@ const fontConfig: FontConfig = {
 };
 
 const DURATION_S = 40;
-const CARD_COUNT = 12;
+const CARD_COUNT = 24;
 
 const Clock_26_12_24 = () => {
   useSuspenseFontLoader([fontConfig]);
