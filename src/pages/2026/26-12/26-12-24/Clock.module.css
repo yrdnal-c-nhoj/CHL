@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background: #283f9a;
+  background: #33390f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,33 +34,14 @@
 }
 
 .clockFace {
-  position: relative;
-  display: block;
-  transform-style: preserve-3d;
-  transform: rotate(90deg);
-}
-
-.sideFront,
-.sideBack {
   display: block;
   font-family: 'ClockFont_26_12_24', monospace;
-  font-size: 7vmin;
+  font-size: 5vmin;
   font-weight: 400;
+  color: #ffffff;
   letter-spacing: 0.6em;
   white-space: nowrap;
-  backface-visibility: hidden;
-}
-
-.sideFront {
-  color: #cfe6ff;
-}
-
-.sideBack {
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: #ff5555;
-  transform: rotateY(180deg);
+  transform: rotate(90deg);
 }
 
 @keyframes rotateStrip {
