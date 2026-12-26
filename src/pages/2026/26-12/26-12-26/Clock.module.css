@@ -32,7 +32,7 @@
 /* Digital Clock */
 .digitalClock {
   font-family: 'ClockFont_26_12_26', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
+  font-size: clamp(1rem, 5vw, 3rem);
   font-weight: 400;
   color: #ffffff;
   letter-spacing: 0.1em;
