@@ -21,6 +21,7 @@
   height: 100dvh;
   perspective: 1200px;
   transform-style: preserve-3d;
+  /* Tilt angle of the orbit ring: change this rotateX value (e.g. 8deg -> 0deg for flat, 45deg for steep). */
   transform: rotateX(8deg);
 }
 
@@ -38,9 +39,9 @@
 .clockFace {
   display: inline-block;
   padding: 1vmin 2.2vmin;
-  border: 1px solid rgba(120, 200, 255, 0.35);
+  /* border: 1px solid rgba(120, 200, 255, 0.35); */
   border-radius: 1.4vmin;
-  background: rgba(10, 18, 34, 0.55);
+  /* background: rgba(10, 18, 34, 0.55); */
   box-shadow:
     0 0 3vmin rgba(90, 170, 255, 0.35),
     inset 0 0 2vmin rgba(90, 170, 255, 0.15);
