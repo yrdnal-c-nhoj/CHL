@@ -199,6 +199,9 @@ const Clock_25_07_16: React.FC = () => {
 
     if (!canvas || !texture) return;
 
+    const mount = mountRef.current;
+    if (!mount) return;
+
     const context = canvas.getContext('2d');
     if (!context) return;
 
@@ -213,8 +216,12 @@ const Clock_25_07_16: React.FC = () => {
 
     context.save();
 
-    context.font = '300px MobiusClock_25_07_16';
-    context.letterSpacing = '40px';
+    context.font = `${getComputedStyle(mount)
+      .getPropertyValue('--font-size')
+      .trim()} MobiusClock_25_07_16`;
+    context.letterSpacing = getComputedStyle(mount)
+      .getPropertyValue('--letter-spacing')
+      .trim();
     context.textAlign = 'center';
     context.textBaseline = 'middle';
 

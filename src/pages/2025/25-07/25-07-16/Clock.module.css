@@ -4,6 +4,8 @@
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle, #ff5978, #8000ff);
+  --font-size: 240px;
+  --letter-spacing: 40px;
 }
 
 .canvasMount {
