@@ -742,15 +742,12 @@
       "animal",
       "brown",
       "camouflage",
-      "cloth",
       "cow",
       "digital",
       "horn",
       "hot",
       "metal",
-      "run",
-      "smell",
-      "white"
+      "smell"
     ]
   },
   {
@@ -970,14 +967,7 @@
     "path": "25-07-06",
     "date": "25-07-06",
     "title": "Polaris",
-    "tags": [
-      "cardinal-direction",
-      "constellations",
-      "myth",
-      "night",
-      "sky",
-      "stars"
-    ]
+    "tags": ["direction", "constellations", "myth", "night", "sky", "stars"]
   },
   {
     "path": "25-07-07",
@@ -1167,7 +1157,6 @@
     "tags": [
       "England",
       "France",
-      "Mars",
       "aim",
       "cloth",
       "digital",
@@ -1175,7 +1164,6 @@
       "meteor",
       "slow",
       "thread",
-      "underworld",
       "year"
     ]
   },
@@ -2715,7 +2703,7 @@
     "path": "26-01-17",
     "date": "26-01-17",
     "title": "225° Southwest",
-    "tags": ["air", "analog", "cardinal-direction", "myth", "water", "wind"]
+    "tags": ["air", "analog", "direction", "myth", "water", "wind"]
   },
   {
     "path": "26-01-18",
@@ -2812,16 +2800,7 @@
     "path": "26-01-30",
     "date": "26-01-30",
     "title": "45° Northeast",
-    "tags": [
-      "air",
-      "ampm",
-      "cardinal-direction",
-      "cold",
-      "myth",
-      "snow",
-      "wet",
-      "wind"
-    ]
+    "tags": ["air", "ampm", "direction", "cold", "myth", "snow", "wet", "wind"]
   },
   {
     "path": "26-01-31",
@@ -3138,15 +3117,7 @@
     "path": "26-03-01",
     "date": "26-03-01",
     "title": "270° West",
-    "tags": [
-      "air",
-      "analog",
-      "cardinal-direction",
-      "myth",
-      "sun",
-      "twilight",
-      "wind"
-    ]
+    "tags": ["air", "analog", "direction", "myth", "sun", "twilight", "wind"]
   },
   {
     "path": "26-03-02",
@@ -3470,7 +3441,7 @@
     "tags": [
       "air",
       "analog",
-      "cardinal-direction",
+      "direction",
       "feather",
       "myth",
       "odd-toed-ungulate",
@@ -3559,7 +3530,7 @@
       "generative",
       "mechanical",
       "random",
-      "six-simple-machines"
+      "6-simple-machines"
     ]
   },
   {
@@ -3650,7 +3621,7 @@
     "tags": [
       "air",
       "analog",
-      "cardinal-direction",
+      "direction",
       "fruit",
       "jasmine",
       "myth",
@@ -3791,7 +3762,7 @@
       "generative",
       "mechanical",
       "random",
-      "six-simple-machines"
+      "6-simple-machines"
     ]
   },
   {
@@ -3981,7 +3952,7 @@
       "air",
       "analog",
       "animal",
-      "cardinal-direction",
+      "direction",
       "fire",
       "magenta",
       "mirror",
@@ -4294,7 +4265,7 @@
       "generative",
       "mechanical",
       "random",
-      "six-simple-machines"
+      "6-simple-machines"
     ]
   },
   {
@@ -4307,15 +4278,7 @@
     "path": "26-06-04",
     "date": "26-06-04",
     "title": "0° North",
-    "tags": [
-      "ampm",
-      "cardinal-direction",
-      "cold",
-      "myth",
-      "snow",
-      "wet",
-      "wind"
-    ]
+    "tags": ["ampm", "direction", "cold", "myth", "snow", "wet", "wind"]
   },
   {
     "path": "26-06-05",
@@ -4465,7 +4428,7 @@
     "path": "26-06-26",
     "date": "26-06-26",
     "title": "315° Northwest",
-    "tags": ["cardinal-direction", "digital"]
+    "tags": ["direction", "digital"]
   },
   {
     "path": "26-06-27",
@@ -4530,7 +4493,7 @@
       "generative",
       "mechanical",
       "random",
-      "six-simple-machines"
+      "6-simple-machines"
     ]
   },
   {
@@ -4563,7 +4526,7 @@
     "path": "26-07-10",
     "date": "26-07-10",
     "title": "112.5° East-Southeast",
-    "tags": ["analog", "cardinal-direction", "roman-numeral", "wind"]
+    "tags": ["analog", "direction", "roman-numeral", "wind"]
   },
   {
     "path": "26-07-11",
@@ -4794,7 +4757,7 @@
     "path": "26-08-08",
     "date": "26-08-08",
     "title": "337.5° North-Northwest",
-    "tags": ["analog", "cardinal-direction", "lion", "roman-numeral", "wind"]
+    "tags": ["analog", "direction", "lion", "roman-numeral", "wind"]
   },
   {
     "path": "26-08-09",
@@ -4897,7 +4860,7 @@
       "mechanical",
       "metal",
       "random",
-      "six-simple-machines"
+      "6-simple-machines"
     ]
   },
   {
@@ -5133,7 +5096,7 @@
     "path": "26-09-25",
     "date": "26-09-25",
     "title": "157.5° South-Southeast",
-    "tags": ["cardinal-direction", "digital", "hot", "myth", "wind"]
+    "tags": ["direction", "digital", "hot", "myth", "wind"]
   },
   {
     "path": "26-09-26",
@@ -5564,7 +5527,7 @@
     "title": "292.5° West-Northwest",
     "tags": [
       "analog",
-      "cardinal-direction",
+      "direction",
       "fly",
       "myth",
       "night",
@@ -5672,7 +5635,15 @@
     "path": "26-12-14",
     "date": "26-12-14",
     "title": "Clotho The Spinner",
-    "tags": ["body", "digital", "milliseconds", "myth", "string", "thread"]
+    "tags": [
+      "body",
+      "digital",
+      "milliseconds",
+      "myth",
+      "string",
+      "thread",
+      "3 Graces"
+    ]
   },
   {
     "path": "26-12-15",
