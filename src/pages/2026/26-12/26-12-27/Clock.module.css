@@ -48,25 +48,25 @@
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
+  opacity:;
   will-change: transform;
 }
 
 .hourHand {
   width: 1.2vmin;
   height: 10vmin;
-  background-color: #ffffff;
+  background-color: #1e1d1d79;
 }
 
 .minuteHand {
   width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
+  height: 40vmin;
+  background-color: #1e1d1d79;
 }
 
 .secondHand {
   width: 0vmin;
   height: 47vmin;
-  background-color: #ff3333;
 }
 
 .comet {
@@ -79,21 +79,21 @@
   object-fit: contain;
   pointer-events: none;
   filter: contrast(21.2) brightness(1.1) saturate(6)
-    drop-shadow(-1px 0 1px #ff3300) drop-shadow(0 0 1px #ff6600)
-    drop-shadow(0 0 1px #ff9900) drop-shadow(0 0 1px #ffcc00);
+    drop-shadow(-1px 0 1px #ff330074) drop-shadow(0 0 1px #ff660076)
+    drop-shadow(0 0 1px #ff990079) drop-shadow(0 0 1px #ffcc007b);
   animation: cometFlicker 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes cometFlicker {
   from {
     filter: contrast(21.2) brightness(1.1) saturate(6)
-      drop-shadow(-1px 0 0 #ff3300) drop-shadow(-54px 0 0 #ff660053)
-      drop-shadow(-7px 0 0 #ff9900) drop-shadow(1px 0 0 #ffcc00);
+      drop-shadow(-1px 0 0 #ff330068) drop-shadow(-54px 0 0 #ff660053)
+      drop-shadow(-7px 0 0 #ff990073) drop-shadow(1px 0 0 #ffcc006e);
   }
   to {
     filter: contrast(21.2) brightness(1.1) saturate(6)
-      drop-shadow(-1px 0 0 #ff0000) drop-shadow(-1px 0 0 #ff3300)
-      drop-shadow(-1px 0 0 #ff6600) drop-shadow(-1px 0 0 #ff9900);
+      drop-shadow(-1px 0 0 #ff000081) drop-shadow(-1px 0 0 #ff330073)
+      drop-shadow(-1px 0 0 #ff660072) drop-shadow(-1px 0 0 #ff99006f);
   }
 }
 
