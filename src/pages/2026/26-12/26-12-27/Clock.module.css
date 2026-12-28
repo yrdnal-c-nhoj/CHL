@@ -10,7 +10,7 @@
   gap: 4rem;
   overflow: hidden;
   /* Single variable controlling color + opacity of the hands and center dot. */
-  --hand-color: rgba(255, 255, 255, 0.9);
+  --hand-color: #54453c99;
 }
 
 .backgroundVideo {
@@ -20,7 +20,7 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  animation: rotateBg 60s linear infinite;
+  animation: rotateBg 120s linear infinite;
   will-change: transform;
 }
 
@@ -56,13 +56,13 @@
 
 .hourHand {
   width: 1.2vmin;
-  height: 10vmin;
+  height: 26vmin;
   background-color: var(--hand-color);
 }
 
 .minuteHand {
   width: 0.8vmin;
-  height: 40vmin;
+  height: 48vmin;
   background-color: var(--hand-color);
 }
 

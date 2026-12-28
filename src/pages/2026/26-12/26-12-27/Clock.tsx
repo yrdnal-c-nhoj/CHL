@@ -74,6 +74,7 @@ const Clock_26_12_27 = () => {
           >
             <img src={cometImage} alt="" className={styles.comet} />
           </div>
+          <div className={styles.centerPin} />
         </div>
       </div>
     </main>
