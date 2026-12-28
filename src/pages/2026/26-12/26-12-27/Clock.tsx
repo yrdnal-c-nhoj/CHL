@@ -3,9 +3,10 @@ import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
 import backgroundVideo from '@/assets/images/26_images/26-12/26-12-27/crater.webm';
+import cometImage from '@/assets/images/26_images/26-12/26-12-27/comet.webp';
 import styles from './Clock.module.css';
 
-export const assets = [backgroundVideo];
+export const assets = [backgroundVideo, cometImage];
 
 const Clock_26_12_27 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -70,7 +71,9 @@ const Clock_26_12_27 = () => {
               { '--angle': `${secondAngle}deg` } as React.CSSProperties &
                 Record<string, string>
             }
-          />
+          >
+            <img src={cometImage} alt="" className={styles.comet} />
+          </div>
           <div className={styles.centerPin} />
         </div>
       </div>

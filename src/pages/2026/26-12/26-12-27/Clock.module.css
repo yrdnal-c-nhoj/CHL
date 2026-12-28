@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #54453c;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,6 +69,17 @@
   width: 0.4vmin;
   height: 20vmin;
   background-color: #ff3333;
+}
+
+.comet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4vmin;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .centerPin {
