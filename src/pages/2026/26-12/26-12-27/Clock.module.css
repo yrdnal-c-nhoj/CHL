@@ -90,7 +90,7 @@
 @keyframes cometFlicker {
   from {
     filter: contrast(21.2) brightness(1.1) saturate(6)
-      drop-shadow(-1px 0 0 #ff330068) drop-shadow(-54px 0 0 #ff660053)
+      drop-shadow(-1px 0 0 #ff330068) drop-shadow(-34px 0 0 #ff660053)
       drop-shadow(-7px 0 0 #ff990073) drop-shadow(1px 0 0 #ffcc006e);
   }
   to {
