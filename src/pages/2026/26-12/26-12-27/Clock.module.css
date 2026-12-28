@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #54453c;
+  background-color: #4c4540;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -65,7 +65,7 @@
 
 .secondHand {
   width: 0vmin;
-  height: 50vmin;
+  height: 47vmin;
   background-color: #ff3333;
 }
 
@@ -74,23 +74,26 @@
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 4vmin;
+  width: 40vmin;
   height: auto;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 0 0.3vmin #ff3300) drop-shadow(0 0 0.6vmin #ff6600)
-    drop-shadow(0 0 1.2vmin #ff9900) drop-shadow(0 0 1.8vmin #ffcc00);
-  animation: cometFlicker 0.3s ease-in-out infinite alternate;
+  filter: contrast(21.2) brightness(1.1) saturate(6)
+    drop-shadow(-1px 0 1px #ff3300) drop-shadow(0 0 1px #ff6600)
+    drop-shadow(0 0 1px #ff9900) drop-shadow(0 0 1px #ffcc00);
+  animation: cometFlicker 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes cometFlicker {
   from {
-    filter: drop-shadow(0 0 0.3vmin #ff3300) drop-shadow(0 0 0.6vmin #ff6600)
-      drop-shadow(0 0 1.2vmin #ff9900) drop-shadow(0 0 1.8vmin #ffcc00);
+    filter: contrast(21.2) brightness(1.1) saturate(6)
+      drop-shadow(-1px 0 0 #ff3300) drop-shadow(-54px 0 0 #ff660053)
+      drop-shadow(-7px 0 0 #ff9900) drop-shadow(1px 0 0 #ffcc00);
   }
   to {
-    filter: drop-shadow(0 0 0.6vmin #ff0000) drop-shadow(0 0 0.9vmin #ff3300)
-      drop-shadow(0 0 1.5vmin #ff6600) drop-shadow(0 0 2.4vmin #ff9900);
+    filter: contrast(21.2) brightness(1.1) saturate(6)
+      drop-shadow(-1px 0 0 #ff0000) drop-shadow(-1px 0 0 #ff3300)
+      drop-shadow(-1px 0 0 #ff6600) drop-shadow(-1px 0 0 #ff9900);
   }
 }
 
@@ -106,29 +109,12 @@
   z-index: 10;
 }
 
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-}
-
 @keyframes rotateBg {
   from {
     transform: scale(1.5) rotate(0deg);
   }
   to {
     transform: scale(1.5) rotate(-360deg);
-  }
-}
-
-@media (max-width: 768px) {
-  .analogClock {
-    width: 70vmin;
-    height: 70vmin;
   }
 }
 
