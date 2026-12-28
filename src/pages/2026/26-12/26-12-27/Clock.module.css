@@ -50,7 +50,6 @@
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
-  opacity:;
   will-change: transform;
 }
 
@@ -98,6 +97,30 @@
       drop-shadow(-1px 0 0 #ff000081) drop-shadow(-1px 0 0 #ff330073)
       drop-shadow(-1px 0 0 #ff660072) drop-shadow(-1px 0 0 #ff99006f);
   }
+}
+
+.hourHand::after,
+.minuteHand::after {
+  content: '';
+  position: absolute;
+  top: -1.2vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.4vmin;
+  height: 2.4vmin;
+  background-color: var(--hand-color);
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
 }
 
 .centerPin {
