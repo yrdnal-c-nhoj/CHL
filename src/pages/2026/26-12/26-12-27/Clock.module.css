@@ -2,13 +2,15 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #4c4540;
+  background-color: #54453c;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4rem;
   overflow: hidden;
+  /* Single variable controlling color + opacity of the hands and center dot. */
+  --hand-color: rgba(255, 255, 255, 0.9);
 }
 
 .backgroundVideo {
@@ -55,18 +57,19 @@
 .hourHand {
   width: 1.2vmin;
   height: 10vmin;
-  background-color: #1e1d1d79;
+  background-color: var(--hand-color);
 }
 
 .minuteHand {
   width: 0.8vmin;
   height: 40vmin;
-  background-color: #1e1d1d79;
+  background-color: var(--hand-color);
 }
 
 .secondHand {
   width: 0vmin;
   height: 47vmin;
+  background-color: var(--hand-color);
 }
 
 .comet {
@@ -104,7 +107,7 @@
   width: 1.5vmin;
   height: 1.5vmin;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--hand-color);
   transform: translate(-50%, -50%);
   z-index: 10;
 }
