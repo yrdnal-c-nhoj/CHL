@@ -78,19 +78,19 @@
   height: auto;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 0 1vmin #ff3300) drop-shadow(0 0 2vmin #ff6600)
-    drop-shadow(0 0 4vmin #ff9900) drop-shadow(0 0 6vmin #ffcc00);
+  filter: drop-shadow(0 0 0.3vmin #ff3300) drop-shadow(0 0 0.6vmin #ff6600)
+    drop-shadow(0 0 1.2vmin #ff9900) drop-shadow(0 0 1.8vmin #ffcc00);
   animation: cometFlicker 0.3s ease-in-out infinite alternate;
 }
 
 @keyframes cometFlicker {
   from {
-    filter: drop-shadow(0 0 1vmin #ff3300) drop-shadow(0 0 2vmin #ff6600)
-      drop-shadow(0 0 4vmin #ff9900) drop-shadow(0 0 6vmin #ffcc00);
+    filter: drop-shadow(0 0 0.3vmin #ff3300) drop-shadow(0 0 0.6vmin #ff6600)
+      drop-shadow(0 0 1.2vmin #ff9900) drop-shadow(0 0 1.8vmin #ffcc00);
   }
   to {
-    filter: drop-shadow(0 0 2vmin #ff0000) drop-shadow(0 0 3vmin #ff3300)
-      drop-shadow(0 0 5vmin #ff6600) drop-shadow(0 0 8vmin #ff9900);
+    filter: drop-shadow(0 0 0.6vmin #ff0000) drop-shadow(0 0 0.9vmin #ff3300)
+      drop-shadow(0 0 1.5vmin #ff6600) drop-shadow(0 0 2.4vmin #ff9900);
   }
 }
 
