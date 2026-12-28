@@ -36,9 +36,7 @@
   position: relative;
   width: 40vmin;
   height: 40vmin;
-  border: 2px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
-  background-color: transparent;
   box-shadow: none;
 }
 
@@ -110,6 +108,13 @@
   }
   to {
     transform: scale(1.5) rotate(-360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .analogClock {
+    width: 70vmin;
+    height: 70vmin;
   }
 }
 
