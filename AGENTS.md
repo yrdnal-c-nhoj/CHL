@@ -385,7 +385,7 @@ Use `background-size: cover` for a full-bleed image that may crop, `contain` whe
 - Keep artwork-specific implementation local to its date directory.
 - Use shared time hooks and infrastructure.
 - Export every imported image, font, and media asset through the clock's `assets` array.
-- Use CSS Modules for static styles; inline styles only for genuinely dynamic values.
+- Use CSS Modules for static styles; inline styles only for genuinely dynamic values. Prefer moving as much styling as possible into `Clock.module.css` (classes, layout, typography, colors, shadows, animation, responsive rules); reserve inline `style` for values computed at runtime (time-derived positions, dynamic asset URLs, CSS custom properties fed by runtime data).
 - Do not use Tailwind for new work.
 - Avoid fixed-pixel layout dimensions; prefer `dvh`, `vw`, `vmin`, `rem`, `%`, and `fr`.
 - Provide semantic time/accessibility output.

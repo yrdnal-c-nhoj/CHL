@@ -9,3 +9,97 @@
   white-space: nowrap;
   border: 0;
 }
+
+.container {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a0b2e;
+  position: relative;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--bg-image), var(--bg-image2);
+  background-size: contain, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    50% center,
+    center;
+}
+
+.digitsRow {
+  display: flex;
+  gap: 0.3vw;
+}
+
+.digitBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-size: var(--font-size);
+  width: var(--digit-width);
+  height: var(--font-size);
+  color: #f3d784ff;
+  text-shadow:
+    0px 1px 0 #ff00ff,
+    0px -1px 0 #0bcfcfff;
+  font-family: 'RoundhayFont_25_10_13', serif;
+}
+
+.label {
+  font-size: var(--font-size);
+  color: #f3d784ff;
+  text-shadow:
+    0px 1px 0 #ff00ff,
+    0px -1px 0 #0bcfcfff;
+  font-family: 'RoundhayFont_25_10_13', serif;
+}
+
+.divider {
+  font-family: 'Ifont_25_10_13', serif;
+  font-size: var(--divider-size);
+  opacity: 0.9;
+  color: #f3d889ff;
+  text-shadow:
+    0px 1px 0 #ff09ffff,
+    0px -1px 0 #0bcfcfff;
+  margin: 0;
+  line-height: 0.4;
+}
+
+.line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5vw;
+  line-height: 1.3;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.amPm {
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  padding: 0 0.5dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Smooth animation slowed to 1s via useSmoothClock; no CSS animation to pause. */
+}
