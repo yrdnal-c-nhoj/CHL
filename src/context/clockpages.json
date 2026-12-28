@@ -2381,13 +2381,13 @@
     "date": "25-12-10",
     "title": "Jupiter",
     "tags": [
+      "Jupiter",
       "aether",
       "digital",
       "gods",
       "planet",
       "roman-numeral",
       "scythe",
-      "Jupiter",
       "sky"
     ]
   },
@@ -5714,19 +5714,19 @@
     "path": "26-12-21",
     "date": "26-12-21",
     "title": "Roundabout",
-    "tags": ["analog", "drive", "transport", "round"]
+    "tags": ["analog", "drive", "round", "transport"]
   },
   {
     "path": "26-12-22",
     "date": "26-12-22",
     "title": "Bows",
-    "tags": ["body", "digital", "interior", "play", "sound", "hand"]
+    "tags": ["body", "digital", "hand", "interior", "play", "sound"]
   },
   {
     "path": "26-12-23",
     "date": "26-12-23",
     "title": "Watch Inside",
-    "tags": ["analog", "tick-tock", "roman-numeral", "hand"]
+    "tags": ["analog", "hand", "roman-numeral", "tick-tock"]
   },
   {
     "path": "26-12-24",
@@ -5738,18 +5738,18 @@
     "path": "26-12-25",
     "date": "26-12-25",
     "title": "Titan",
-    "tags": ["analog", "Saturn", "moon", "planet"]
+    "tags": ["Saturn", "analog", "moon", "planet"]
   },
   {
     "path": "26-12-26",
     "date": "26-12-26",
     "title": "SLR",
-    "tags": ["digital", "camera", "screen"]
+    "tags": ["camera", "digital", "film", "screen", "see"]
   },
   {
     "path": "26-12-27",
     "date": "26-12-27",
     "title": "Impact",
-    "tags": ["analog", "meteor", "1066"]
+    "tags": ["analog", "desert", "meteor", "sand", "sky", "sound"]
   }
 ]
