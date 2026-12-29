@@ -50,7 +50,16 @@ const Clock_26_12_29 = () => {
   }, [time]);
 
   const hourLabels = DIGITS.map((img, i) => {
-    const extraClass = i === 3 ? styles.digit3 : i === 9 ? styles.digit9 : '';
+    const extraClass =
+      i === 1
+        ? styles.digit1
+        : i === 11
+          ? styles.digit11
+          : i === 3
+            ? styles.digit3
+            : i === 9
+              ? styles.digit9
+              : '';
     return (
       <img
         key={i}

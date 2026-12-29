@@ -39,7 +39,17 @@
   top: calc(50% - var(--radius) * cos(var(--angle)) - var(--digit-size) / 2);
 }
 
-/* Individual digit sizes */
+/* Individual digit sizes and rotation */
+.digit1 {
+  --digit-size: 30vmin;
+  transform: rotate(-60deg);
+}
+
+.digit11 {
+  --digit-size: 30vmin;
+  transform: rotate(60deg);
+}
+
 .digit3 {
   --digit-size: 25vmin;
 }
