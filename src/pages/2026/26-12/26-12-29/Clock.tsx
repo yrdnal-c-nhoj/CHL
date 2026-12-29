@@ -2,7 +2,24 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import d12 from '@/assets/images/26_images/26-12/26-12-29/12.webp';
+import d1 from '@/assets/images/26_images/26-12/26-12-29/1.webp';
+import d2 from '@/assets/images/26_images/26-12/26-12-29/2.webp';
+import d3 from '@/assets/images/26_images/26-12/26-12-29/3.webp';
+import d4 from '@/assets/images/26_images/26-12/26-12-29/4.webp';
+import d5 from '@/assets/images/26_images/26-12/26-12-29/5.webp';
+import d6 from '@/assets/images/26_images/26-12/26-12-29/6.webp';
+import d7 from '@/assets/images/26_images/26-12/26-12-29/7.webp';
+import d8 from '@/assets/images/26_images/26-12/26-12-29/8.webp';
+import d9 from '@/assets/images/26_images/26-12/26-12-29/9.webp';
+import d10 from '@/assets/images/26_images/26-12/26-12-29/10.webp';
+import d11 from '@/assets/images/26_images/26-12/26-12-29/11.webp';
+
 import styles from './Clock.module.css';
+
+export const assets = [d12, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11];
+
+const DIGITS = [d12, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11];
 
 const Clock_26_12_29 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -32,19 +49,28 @@ const Clock_26_12_29 = () => {
     };
   }, [time]);
 
-  const digitalTime = time.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
+  const hourLabels = DIGITS.map((img, i) => {
+    const extraClass = i === 3 ? styles.digit3 : i === 9 ? styles.digit9 : '';
+    return (
+      <img
+        key={i}
+        src={img}
+        alt=""
+        className={`${styles.hourDigit} ${extraClass}`}
+        style={
+          { '--angle': `${i * 30}deg` } as React.CSSProperties &
+            Record<string, string>
+        }
+      />
+    );
   });
 
   return (
     <main className={styles.container}>
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
         <div className={styles.analogClock}>
+          {hourLabels}
           <div
             className={`${styles.hand} ${styles.hourHand}`}
             style={
@@ -68,9 +94,6 @@ const Clock_26_12_29 = () => {
           />
           <div className={styles.centerPin} />
         </div>
-
-        {/* Digital Clock */}
-        <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
   );

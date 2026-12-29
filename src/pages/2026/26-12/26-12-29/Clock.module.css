@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #cc0303;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,12 +21,31 @@
 /* Analog Clock */
 .analogClock {
   position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
+  width: 99vmin;
+  height: 99vmin;
   border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+  --radius: 42vmin;
+  --digit-size: 15vmin;
+}
+
+/* Hour digit images around the face — positioned by CSS trigonometry */
+.hourDigit {
+  position: absolute;
+  width: var(--digit-size);
+  height: var(--digit-size);
+  object-fit: contain;
+  pointer-events: none;
+  left: calc(50% + var(--radius) * sin(var(--angle)) - var(--digit-size) / 2);
+  top: calc(50% - var(--radius) * cos(var(--angle)) - var(--digit-size) / 2);
+}
+
+/* Individual digit sizes */
+.digit3 {
+  --digit-size: 25vmin;
+}
+
+.digit9 {
+  --digit-size: 25vmin;
 }
 
 /* Base Hand Styles */
@@ -68,16 +87,6 @@
   background-color: #ffffff;
   transform: translate(-50%, -50%);
   z-index: 10;
-}
-
-/* Digital Clock */
-.digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
