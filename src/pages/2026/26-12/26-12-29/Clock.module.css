@@ -2,13 +2,14 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-color: #cc0303;
+  background-color: #8e8b8b;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4rem;
   overflow: hidden;
+  --digit-outline-color: #c5e7ffa8;
 }
 
 .clockWrapper {
@@ -28,6 +29,7 @@
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
+  filter: grayscale(1) contrast(0.7);
 }
 
 /* Analog Clock */
@@ -35,6 +37,7 @@
   position: relative;
   width: 99vmin;
   height: 99vmin;
+  filter: saturate(3);
   border-radius: 50%;
 }
 
@@ -48,8 +51,10 @@
   transform: translate(-50%, calc(-50% + var(--digit12-y-offset, 0vmin)))
     rotate(var(--digit-rotate, 0deg));
   /* 1px line around the visible (non-transparent) pixels of each WebP */
-  filter: drop-shadow(-1px 0 0 #ffffff) drop-shadow(1px 0 0 #ffffff)
-    drop-shadow(0 -1px 0 #ffffff) drop-shadow(0 1px 0 #ffffff);
+  filter: drop-shadow(-1px 0 0 var(--digit-outline-color))
+    drop-shadow(1px 0 0 var(--digit-outline-color))
+    drop-shadow(0 -1px 0 var(--digit-outline-color))
+    drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
 .digit12 {
@@ -64,8 +69,8 @@
 }
 
 .digit2 {
-  --digit-size: 15vmin;
-  --digit-rotate: 0deg;
+  --digit-size: 25vmin;
+  --digit-rotate: 150deg;
 }
 
 .digit3 {
@@ -74,8 +79,8 @@
 }
 
 .digit4 {
-  --digit-size: 15vmin;
-  --digit-rotate: 0deg;
+  --digit-size: 21vmin;
+  --digit-rotate: 30deg;
 }
 
 .digit5 {
@@ -95,8 +100,8 @@
 }
 
 .digit8 {
-  --digit-size: 15vmin;
-  --digit-rotate: 0deg;
+  --digit-size: 20vmin;
+  --digit-rotate: 330deg;
 }
 
 .digit9 {
@@ -105,8 +110,8 @@
 }
 
 .digit10 {
-  --digit-size: 15vmin;
-  --digit-rotate: 0deg;
+  --digit-size: 25vmin;
+  --digit-rotate: 210deg;
 }
 
 .digit11 {
@@ -114,33 +119,47 @@
   --digit-rotate: 330deg;
 }
 
-/* Base Hand Styles */
-.hand {
+/* Hand images — positioned at center, pivot at bottom center */
+.hourHand,
+.minuteHand,
+.secondHand {
   position: absolute;
   top: 50%;
   left: 50%;
+  object-fit: contain;
+  pointer-events: none;
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
   will-change: transform;
 }
 
 .hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
+  width: 5vmin;
+  height: auto;
+  /* 1px line around the visible (non-transparent) pixels of the WebP */
+  filter: drop-shadow(-1px 0 0 var(--digit-outline-color))
+    drop-shadow(1px 0 0 var(--digit-outline-color))
+    drop-shadow(0 -1px 0 var(--digit-outline-color))
+    drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
 .minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
+  width: 16vmin;
+  height: auto;
+  filter: grayscale(1) drop-shadow(-1px 0 0 var(--digit-outline-color))
+    drop-shadow(1px 0 0 var(--digit-outline-color))
+    drop-shadow(0 -1px 0 var(--digit-outline-color))
+    drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
 .secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
+  width: 28vmin;
+  height: auto;
+  filter: sepia(1) saturate(5) hue-rotate(0deg)
+    drop-shadow(-1px 0 0 var(--digit-outline-color))
+    drop-shadow(1px 0 0 var(--digit-outline-color))
+    drop-shadow(0 -1px 0 var(--digit-outline-color))
+    drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
 .centerPin {
@@ -156,7 +175,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hand {
+  .hourHand,
+  .minuteHand,
+  .secondHand {
     will-change: auto;
   }
 }

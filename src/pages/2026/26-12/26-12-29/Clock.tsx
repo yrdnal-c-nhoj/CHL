@@ -3,6 +3,9 @@ import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
 import backgroundVideo from '@/assets/images/26_images/26-12/26-12-29/server.mp4';
+import hourHandImage from '@/assets/images/26_images/26-12/26-12-29/hour.webp';
+import minuteHandImage from '@/assets/images/26_images/26-12/26-12-29/minute.webp';
+import secondHandImage from '@/assets/images/26_images/26-12/26-12-29/second.webp';
 import d12 from '@/assets/images/26_images/26-12/26-12-29/12.webp';
 import d1 from '@/assets/images/26_images/26-12/26-12-29/1.webp';
 import d2 from '@/assets/images/26_images/26-12/26-12-29/2.webp';
@@ -20,6 +23,9 @@ import styles from './Clock.module.css';
 
 export const assets = [
   backgroundVideo,
+  hourHandImage,
+  minuteHandImage,
+  secondHandImage,
   d12,
   d1,
   d2,
@@ -127,22 +133,28 @@ const Clock_26_12_29 = () => {
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.analogClock}>
           {hourLabels}
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
+          <img
+            src={hourHandImage}
+            alt=""
+            className={styles.hourHand}
             style={
               { '--angle': `${hourAngle}deg` } as React.CSSProperties &
                 Record<string, string>
             }
           />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
+          <img
+            src={minuteHandImage}
+            alt=""
+            className={styles.minuteHand}
             style={
               { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
                 Record<string, string>
             }
           />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
+          <img
+            src={secondHandImage}
+            alt=""
+            className={styles.secondHand}
             style={
               { '--angle': `${secondAngle}deg` } as React.CSSProperties &
                 Record<string, string>
