@@ -144,34 +144,23 @@
 }
 
 .minuteHand {
-  width: 16vmin;
+  width: 18vmin;
   height: auto;
-  filter: grayscale(1) drop-shadow(-1px 0 0 var(--digit-outline-color))
-    drop-shadow(1px 0 0 var(--digit-outline-color))
-    drop-shadow(0 -1px 0 var(--digit-outline-color))
-    drop-shadow(0 1px 0 var(--digit-outline-color));
-}
-
-.secondHand {
-  width: 28vmin;
-  height: auto;
-  filter: sepia(1) saturate(5) hue-rotate(0deg)
+  filter: grayscale(1) brightness(0.35)
     drop-shadow(-1px 0 0 var(--digit-outline-color))
     drop-shadow(1px 0 0 var(--digit-outline-color))
     drop-shadow(0 -1px 0 var(--digit-outline-color))
     drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
+.secondHand {
+  width: 27vmin;
+  height: auto;
+  filter: sepia(1) saturate(2) hue-rotate(325deg)
+    drop-shadow(-1px 0 0 var(--digit-outline-color))
+    drop-shadow(1px 0 0 var(--digit-outline-color))
+    drop-shadow(0 -1px 0 var(--digit-outline-color))
+    drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
 @media (prefers-reduced-motion: reduce) {
