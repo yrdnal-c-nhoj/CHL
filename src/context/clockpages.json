@@ -5709,7 +5709,7 @@
     "path": "26-12-25",
     "date": "26-12-25",
     "title": "Titan",
-    "tags": ["Saturn", "analog", "moon", "planet"]
+    "tags": ["Saturn", "analog", "moon", "myth", "planet"]
   },
   {
     "path": "26-12-26",
@@ -5722,5 +5722,11 @@
     "date": "26-12-27",
     "title": "Impact",
     "tags": ["analog", "desert", "meteor", "sand", "sky", "sound"]
+  },
+  {
+    "path": "26-12-28",
+    "date": "26-12-28",
+    "title": "Medusa",
+    "tags": ["camera", "digital", "screen", "myth"]
   }
 ]

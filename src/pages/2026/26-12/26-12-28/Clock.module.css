@@ -40,8 +40,9 @@
 
 .clockWrapper {
   position: absolute;
-  top: 2rem;
-  right: 2rem;
+  bottom: 2rem;
+  left: calc(var(--strip-size) + ((100vw - var(--strip-size)) / 2));
+  transform: translateX(-50%);
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -49,25 +50,31 @@
   gap: 2rem;
 }
 
-/* Base Hand Styles */
-.hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
-  will-change: transform;
+/* Digital Clock */
+.digitsRow {
+  display: flex;
+  gap: 0.05rem;
+  align-items: center;
 }
 
-/* Digital Clock */
-.digitalClock {
+.digitBox {
+  width: 1.1em;
+  height: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: 'MedusaFont_26_12_28', monospace;
   font-size: clamp(2rem, 8vw, 5rem);
   font-weight: 400;
   color: #716969;
   letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  text-shadow:
+    0 -1px 0 #ffffff,
+    0 1px 0 #ffffff,
+    -1px 0 0 #ffffff,
+    1px 0 0 #ffffff,
+    0 0 20px rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,5 +111,10 @@
     background-repeat: repeat-x;
     background-position: right bottom;
     background-size: auto var(--strip-size);
+  }
+  .clockWrapper {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--strip-size) + 1rem);
   }
 }

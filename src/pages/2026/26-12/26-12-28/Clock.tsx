@@ -68,7 +68,15 @@ const Clock_26_12_28 = () => {
       />
       <SRTime time={time} />
       <div className={styles.clockWrapper}>
-        <div className={styles.digitalClock}>{digitalTime}</div>
+        <div className={styles.digitsRow}>
+          {String(digitalTime)
+            .split('')
+            .map((digit, i) => (
+              <div key={i} className={styles.digitBox}>
+                {digit}
+              </div>
+            ))}
+        </div>
       </div>
       <video
         src={backgroundVideoPhone}
