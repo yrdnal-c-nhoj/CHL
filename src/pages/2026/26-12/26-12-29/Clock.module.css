@@ -29,7 +29,7 @@
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
-  filter: grayscale(1) contrast(0.7);
+  filter: grayscale(0.5) contrast(0.7);
 }
 
 /* Analog Clock */
