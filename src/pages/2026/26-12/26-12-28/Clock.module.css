@@ -9,7 +9,7 @@
   justify-content: center;
   gap: 4rem;
   overflow: hidden;
-  --strip-size: 39vmin;
+  --strip-size: 46vmin;
 }
 
 .backgroundVideo {
@@ -49,17 +49,6 @@
   gap: 2rem;
 }
 
-/* Analog Clock */
-.analogClock {
-  position: relative;
-  width: 40vmin;
-  height: 40vmin;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: #111111;
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
-}
-
 /* Base Hand Styles */
 .hand {
   position: absolute;
@@ -71,42 +60,12 @@
   will-change: transform;
 }
 
-.hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
-}
-
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
 /* Digital Clock */
 .digitalClock {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+  font-family: 'MedusaFont_26_12_28', monospace;
   font-size: clamp(2rem, 8vw, 5rem);
   font-weight: 400;
-  color: #ffffff;
+  color: #716969;
   letter-spacing: 0.1em;
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
 }

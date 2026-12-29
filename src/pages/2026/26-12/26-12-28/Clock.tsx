@@ -1,14 +1,27 @@
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
+import { useSuspenseFontLoader } from '@/utils/fontLoader';
+import type { FontConfig } from '@/types/clock';
 import { useState, useEffect } from 'react';
 
 import backgroundVideo from '@/assets/images/26_images/26-12/26-12-28/medusa.mp4';
 import backgroundVideoPhone from '@/assets/images/26_images/26-12/26-12-28/medusa2.mp4';
 import medusaStrip from '@/assets/images/26_images/26-12/26-12-28/medusa.webp';
+import medusaFont from '@/assets/fonts/26fonts/26-12-28.ttf?url';
 
 import styles from './Clock.module.css';
 
-export const assets = [backgroundVideo, backgroundVideoPhone, medusaStrip];
+export const assets = [
+  backgroundVideo,
+  backgroundVideoPhone,
+  medusaStrip,
+  medusaFont,
+];
+
+const medusaFontConfig: FontConfig = {
+  fontFamily: 'MedusaFont_26_12_28',
+  fontUrl: medusaFont,
+};
 
 const Clock_26_12_28 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -25,6 +38,7 @@ const Clock_26_12_28 = () => {
   }, []);
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
+  useSuspenseFontLoader([medusaFontConfig]);
 
   const digitalTime = time.toLocaleTimeString([], {
     hour: '2-digit',
