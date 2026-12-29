@@ -1,6 +1,6 @@
 # BorrowedTime Operations
 
-Last reviewed: 2026-09-21
+Last reviewed: 2026-12-29
 
 ## Canonical Delivery
 

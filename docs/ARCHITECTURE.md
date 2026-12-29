@@ -1,6 +1,6 @@
 # BorrowedTime Architecture
 
-Last reviewed: 2026-09-21
+Last reviewed: 2026-12-29
 
 ## Overview
 
@@ -13,13 +13,13 @@ BorrowedTime is both a current web application and a growing historical archive 
 
 **September 2026 is the current architectural boundary.**
 
-| Scope | Policy |
-|---|---|
-| Before September 2026 | Historical / legacy archive |
-| September 2026 onward | Current architecture |
-| New clock | Must follow the current contract |
+| Scope                     | Policy                                |
+| ------------------------- | ------------------------------------- |
+| Before September 2026     | Historical / legacy archive           |
+| September 2026 onward     | Current architecture                  |
+| New clock                 | Must follow the current contract      |
 | Existing historical clock | Do not rewrite solely for consistency |
-| Shared infrastructure | Must follow current architecture |
+| Shared infrastructure     | Must follow current architecture      |
 
 This boundary is a maintenance policy, not a visual style requirement. Historical clocks may use older JavaScript, CSS, hooks, or rendering techniques.
 

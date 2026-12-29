@@ -9,6 +9,7 @@ BorrowedTime is an ongoing digital-art project. Contributions should preserve th
 3. Read the relevant contract:
    - `docs/ARCHITECTURE.md`
    - `docs/CLOCKS.md`
+   - `docs/STANDARDS.md`
    - `docs/PERFORMANCE.md`
    - `AGENTS.md` — canonical AI-agent entry point for AI-assisted changes
 4. Inspect an existing current implementation before introducing a new pattern.

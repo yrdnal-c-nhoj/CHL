@@ -1,5 +1,7 @@
 # BorrowedTime Technical Standards
 
+Last reviewed: 2026-12-29
+
 One rulebook. Every rule has an ID, a plain statement, and how it is enforced.
 Consolidated from `AGENTS.md`, `docs/CLOCKS.md`, `docs/PERFORMANCE.md`,
 `scripts/verify-all-clocks.js`, and `scripts/conform.js`.
@@ -116,7 +118,6 @@ Consolidated from `AGENTS.md`, `docs/CLOCKS.md`, `docs/PERFORMANCE.md`,
 
 ## Open decisions (rules that currently conflict or are unmet)
 
-1. **Video `preload`.** `PERFORMANCE.md` says background video uses `preload="none"`, which conflicts with `autoPlay`. The established September 2026 pattern in `AGENTS.md` (20 of ~26 clocks) omits `preload`, and P3 follows it. Recommended: update `PERFORMANCE.md` to exempt autoplay backgrounds.
-2. **Three.js chunk** is about 194KB against a 150KB budget. Either raise the budget and document why, or reduce what is imported.
-3. **Thumbnail chunk** is about 59KB against a 50KB budget, and the fix is still open.
-4. **LFS in CI.** `ci.yml` does not check out LFS files, so the CI build may not contain your real media. Set `lfs: true` on the checkout step if you want P2 to P4 verified in CI.
+1. **Three.js chunk** is about 194KB against a 150KB budget. Either raise the budget and document why, or reduce what is imported.
+2. **Thumbnail chunk** is about 59KB against a 50KB budget, and the fix is still open.
+3. **LFS in CI.** `ci.yml` does not check out LFS files, so the CI build may not contain your real media. Set `lfs: true` on the checkout step if you want P2 to P4 verified in CI.

@@ -1,6 +1,6 @@
 # Current Clock Contract
 
-Last reviewed: 2026-09-21
+Last reviewed: 2026-12-29
 
 This document defines the engineering contract for new and actively maintained clocks. It applies from the September 2026 architectural boundary forward.
 

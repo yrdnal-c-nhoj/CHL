@@ -157,22 +157,21 @@ Run `npm run check` before pushing to catch what the hooks don't.
 
 ## Deployment
 
-The repo includes configuration for several targets:
+The repository has a checked-in Vercel production configuration:
 
-| File                       | Target                       |
-| -------------------------- | ---------------------------- |
-| `vercel.json`              | Vercel                       |
-| `netlify.toml`             | Netlify                      |
-| `Dockerfile`, `nginx.conf` | Docker image served by nginx |
-| `.github/workflows/`       | GitHub Actions CI            |
+| File                 | Purpose                                |
+| -------------------- | -------------------------------------- |
+| `vercel.json`        | Vercel routing and cache configuration |
+| `.github/workflows/` | GitHub Actions CI                      |
 
-<!-- TODO: state which target is production, which are alternatives, and how environment variables work (see .env.example). -->
+The live production URL is maintained in `package.json` and deployed through Vercel. Review `vercel.json` and repository deployment settings before changing cache or routing behavior.
 
 ## Project structure
 
 ```
 .github/workflows/   CI workflows
 docs/                Project documentation (CLOCKS.md is the clock contract)
+docs/STANDARDS.md    Numbered conformance rules
 public/              Static assets
 scripts/             Clock tooling, **official screenshot capture** (`npm run screencaps`), and verification
 src/context/         clockpages.json and testclocks.json registries

@@ -1,6 +1,6 @@
 # CHL Current Status
 
-Last reviewed: 2026-12-23
+Last reviewed: 2026-12-29
 
 This document records the repository's known engineering status and current maintenance issues. It is a snapshot, not an automated source of truth.
 
@@ -8,6 +8,7 @@ For authoritative requirements, see:
 
 - [docs/ARCHITECTURE.md](ARCHITECTURE.md) — system architecture and the September 2026 historical/current boundary.
 - [docs/CLOCKS.md](CLOCKS.md) — authoritative contract for current clocks.
+- [docs/STANDARDS.md](STANDARDS.md) — numbered conformance rulebook.
 - [docs/CLOCK_RECIPES.md](CLOCK_RECIPES.md) — code patterns for building current clocks.
 - [docs/PERFORMANCE.md](PERFORMANCE.md) — performance budgets and guidance.
 - [docs/OPERATIONS.md](OPERATIONS.md) — build, deployment, and maintenance.
@@ -15,21 +16,19 @@ For authoritative requirements, see:
 - [AGENTS.md](../AGENTS.md) — AI development guidance.
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — human contribution workflow.
 
-Historical reports are retained under [docs/archive/](archive/).
-
 > **Important:** The figures below are dated measurements. They should not be treated as live results unless the listed checks have been run again.
 
 ## Current Health Snapshot
 
-Measurements recorded during the 2026-12-23 review (this review):
+Measurements recorded during the 2026-12-29 review:
 
 | Check                           | Command                         | Result                                                                                                                                        |
 | ------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Build                           | `npm run build`                 | Pass — 525 MB / 4,875 files in `dist/`                                                                                                        |
+| Build                           | `npm run build`                 | Pass                                                                                                                                          |
 | Tests                           | `npm run test:run`              | 131 tests, 126 passed, 5 failed (3 files) — failures are pre-existing test-isolation/ordering issues; each failing file passes when run alone |
 | TypeScript (CI scope)           | `npm run type-check`            | Pass (0 errors)                                                                                                                               |
 | Clock verification (changed)    | `npm run verify:clocks:changed` | Pass for clean pages                                                                                                                          |
-| Clock verification (full fleet) | `npm run verify:clocks`         | 191 of 629 clocks violate the current contract — all historical (pre-September 2026) debt; September 2026+ clocks pass                        |
+| Clock verification (full fleet) | `npm run verify:clocks`         | 191 of 636 clock pages violate the current contract — historical (pre-September 2026) debt; September 2026+ pages pass                        |
 | Lint (full fleet)               | `npx eslint .`                  | Not re-measured this review (last recorded 2026-09-20: 1,090 problems)                                                                        |
 | Git repository size             | `du -sh .git`                   | 3.3 GB after `git lfs prune` (was ~16 GB; 13 GB was local LFS cache)                                                                          |
 

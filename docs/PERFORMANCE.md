@@ -1,6 +1,6 @@
 # Performance Delivery Rules
 
-Last reviewed: 2026-11-12
+Last reviewed: 2026-12-29
 
 For project-level standards, roadmap, and enforcement plan, see
 [`docs/ROADMAP.md`](./ROADMAP.md).

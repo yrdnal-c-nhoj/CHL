@@ -6,7 +6,7 @@ Code patterns for building current clocks (September 2026 onward).
 
 For a new clock, start with `npm run new-clock YY-MM-DD "Title" tag1 tag2`, which scaffolds from `src/templates/BaseClock.tsx`. The recipes below are for the parts the scaffold does not cover.
 
-Examples were verified against the repository on **2026-09-29**. Prefer the `grep` commands in `AGENTS.md` over trusting a dated example.
+Examples were reviewed against the repository on **2026-12-29**. Prefer the `grep` commands in `AGENTS.md` over trusting a dated example.
 
 ## Contents
 
@@ -124,6 +124,7 @@ Default pattern (used by most current video clocks; see `26-09-20`): a plain `<v
 ```tsx
 <video
   src={backgroundVideo}
+  preload="none"
   autoPlay
   loop
   muted
@@ -144,7 +145,8 @@ Rules:
 - Audio must be user-initiated; never autoplay audio.
 - Format and size limits: `docs/PERFORMANCE.md`.
 
-> **Open decision (delete when resolved):** `docs/PERFORMANCE.md` asks for `preload="none"` on background video, but most current clocks omit it and this recipe follows them. Either add it to the recipe and the clocks, or remove it from `PERFORMANCE.md`. Check that autoplay still starts before choosing.
+Use `preload="none"` for autoplay background video. It prevents eager asset
+download while the browser still starts playback when the clock is mounted.
 
 ---
 
@@ -254,7 +256,7 @@ export const assets = [tileImage];
 ```css
 .container {
   background-image: var(--tile-image);
-  background-repeat: repeat;      /* or repeat-x, repeat-y, no-repeat */
+  background-repeat: repeat; /* or repeat-x, repeat-y, no-repeat */
   background-size: 8rem 8rem;
   background-position: center;
 }
@@ -266,8 +268,12 @@ For layers, list the foreground first and keep the repeat, size, and position li
 .container {
   background-image: var(--overlay), var(--tile);
   background-repeat: no-repeat, repeat;
-  background-size: cover, 6rem 6rem;
-  background-position: center, top left;
+  background-size:
+    cover,
+    6rem 6rem;
+  background-position:
+    center,
+    top left;
 }
 ```
 
@@ -279,15 +285,15 @@ Size guidance: `cover` for a full-bleed image that may crop; `contain` when the 
 
 Checked 2026-09-29. If one no longer matches, use the `grep` commands in `AGENTS.md` and update this table.
 
-| Need | Example | Note |
-|---|---|---|
-| Font via shared hook | `26-09-20` | `?url` import, `useSuspenseFontLoader`, font in `assets` |
-| Manual `@font-face` | `26-09-23` | CSS-declared font; also loads Google Fonts |
-| Plain background video | `26-09-20` | Direct `src`, no `<source>` |
-| Video with `<source>` | `26-09-19`, `26-09-21`, `26-09-29` | Only when a fallback chain is needed |
-| Preload several images before showing | `26-09-05` | Local `preloadImages` helper |
-| Many images | `26-09-18` | 10 image imports, the highest currently |
-| Three.js render loop | `26-09-01` | Only current clock with a `renderer.render()` loop; time from `useClock` |
-| Smooth motion | `26-09-13`, `26-09-20` | `useSmoothClock` |
+| Need                                  | Example                            | Note                                                                     |
+| ------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| Font via shared hook                  | `26-09-20`                         | `?url` import, `useSuspenseFontLoader`, font in `assets`                 |
+| Manual `@font-face`                   | `26-09-23`                         | CSS-declared font; also loads Google Fonts                               |
+| Plain background video                | `26-09-20`                         | Direct `src`, no `<source>`                                              |
+| Video with `<source>`                 | `26-09-19`, `26-09-21`, `26-09-29` | Only when a fallback chain is needed                                     |
+| Preload several images before showing | `26-09-05`                         | Local `preloadImages` helper                                             |
+| Many images                           | `26-09-18`                         | 10 image imports, the highest currently                                  |
+| Three.js render loop                  | `26-09-01`                         | Only current clock with a `renderer.render()` loop; time from `useClock` |
+| Smooth motion                         | `26-09-13`, `26-09-20`             | `useSmoothClock`                                                         |
 
 When you introduce a pattern worth reusing, add a row here.

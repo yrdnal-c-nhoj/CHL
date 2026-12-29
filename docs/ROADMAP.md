@@ -1,6 +1,6 @@
 # BorrowedTime Development Roadmap
 
-Last reviewed: 2026-12-23
+Last reviewed: 2026-12-29
 
 This is the source of truth for the BorrowedTime project roadmap and planned work. It records project direction and sequencing; `docs/STATUS.md` records dated repository health measurements.
 
@@ -19,9 +19,9 @@ design every day. It is a React + TypeScript + Vite single-page application
 with heavy creative use of Canvas, Three.js
 (@react-three/fiber + drei), custom fonts, and date-based routing (`/YY-MM-DD`).
 
-The project values artistic freedom, performance, and accessibility. The
-`CLOCK_STANDARDS.md` exists to keep the fleet of daily clock pages consistent
-and maintainable.
+The project values artistic freedom, performance, and accessibility.
+`docs/STANDARDS.md` defines the numbered conformance rules that keep current
+clock pages consistent and maintainable.
 
 ---
 
@@ -100,16 +100,16 @@ See `docs/PERFORMANCE.md` for the current budget table and measured figures — 
 
 ### Phase 1: Quality Foundation (1–2 weeks)
 
-| #   | Action                                                                                   | Owner | Effort | Outcome                                                                                                                                                              |
-| --- | ---------------------------------------------------------------------------------------- | ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.1 | Run `npm run lint:fix` where safe; remove `any` and non-null assertions in clusters      | —     | M      | Lint error count drops materially                                                                                                                                    |
-| 1.2 | Enable stricter ESLint rules on new files; track legacy relaxations                      | —     | M      | **DONE** — eslint config enforces `@typescript-eslint/no-explicit-any: error`, `no-non-null-assertion: error`, `no-unused-vars: error` for `src/pages/2026/26-09/**` |
-| 1.3 | Adopt `tsconfig.ci.json` progressively; target zero new errors on new clocks             | —     | M      | **DONE** — tsconfig.ci.json excludes legacy months explicitly; `npm run type-check` passes                                                                           |
-| 1.4 | Wire `verify-all-clocks.js` into CI / pre-commit                                         | —     | S      | **DONE** — CI runs `verify:clocks:changed`                                                                                                                           |
-| 1.5 | Align the legacy `CLOCK_STANDARDS.md` reference document with the current clock contract | —     | S      | **DONE** — `docs/CLOCKS.md` is authoritative; `CLOCK_STANDARDS.md` is compatibility/reference only                                                                   |
-| 1.6 | Fix test harness: wrap context-provider-dependent tests in real providers                | —     | M      | Tests currently pass                                                                                                                                                 |
-| 1.7 | Add 3–5 golden-path tests for recent clocks and routing/data layer                       | —     | M      | ⏳ Future                                                                                                                                                            |
-| 1.8 | Address Three.js bundle: lazy-load or split `@react-three/drei`                          | —     | M      | **Partial** — 2026-09-27: `three` isolated in its own chunk and no longer preloaded on every page; chunk size itself still ~194KB br                                 |
+| #   | Action                                                                              | Owner | Effort | Outcome                                                                                                                                                              |
+| --- | ----------------------------------------------------------------------------------- | ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.1 | Run `npm run lint:fix` where safe; remove `any` and non-null assertions in clusters | —     | M      | Lint error count drops materially                                                                                                                                    |
+| 1.2 | Enable stricter ESLint rules on new files; track legacy relaxations                 | —     | M      | **DONE** — eslint config enforces `@typescript-eslint/no-explicit-any: error`, `no-non-null-assertion: error`, `no-unused-vars: error` for `src/pages/2026/26-09/**` |
+| 1.3 | Adopt `tsconfig.ci.json` progressively; target zero new errors on new clocks        | —     | M      | **DONE** — tsconfig.ci.json excludes legacy months explicitly; `npm run type-check` passes                                                                           |
+| 1.4 | Wire `verify-all-clocks.js` into CI / pre-commit                                    | —     | S      | **DONE** — CI runs `verify:clocks:changed`                                                                                                                           |
+| 1.5 | Consolidate the current clock rules into one standards document                     | —     | S      | **DONE** — `docs/STANDARDS.md` is the numbered conformance authority; `docs/CLOCKS.md` owns the clock contract and `docs/PERFORMANCE.md` owns delivery budgets       |
+| 1.6 | Fix test harness: wrap context-provider-dependent tests in real providers           | —     | M      | Tests currently pass                                                                                                                                                 |
+| 1.7 | Add 3–5 golden-path tests for recent clocks and routing/data layer                  | —     | M      | ⏳ Future                                                                                                                                                            |
+| 1.8 | Address Three.js bundle: lazy-load or split `@react-three/drei`                     | —     | M      | **Partial** — 2026-09-27: `three` isolated in its own chunk and no longer preloaded on every page; chunk size itself still ~194KB br                                 |
 
 ### Phase 2: Process & Automation (2–4 weeks)
 
@@ -226,5 +226,5 @@ Lessons from the 2026-12-23 repository deep dive. These are maintenance notes, n
 4. **Test isolation.** 5 tests pass individually but fail in the full suite (DataContext, DataLoading, Home) — shared-state/global leakage. Fix the isolation rather than weakening the tests; track in `docs/STATUS.md`.
 5. **Asset budgets.** `titan.webp` (341 KB) and `titan2.webp` (593 KB) exceed the 200 KB image budget. Decide on re-encoding or an explicit budget revision; do not silently ship over-budget art.
 6. **Status freshness.** `docs/STATUS.md` is manually maintained and drifts. Re-run `npm run type-check`, `npm run test:run`, `npm run verify:clocks`, and `npm run build` and record the results whenever a review is performed.
-7. **Historical debt is intentional.** 191 of 629 clocks violate the current contract; these are pre-September 2026 historical clocks and are not candidates for wholesale refactoring. Fix them only for a concrete production, security, accessibility, deployment, or shared-infrastructure reason.
+7. **Historical debt is intentional.** 191 of 636 clock pages violate the current contract in the 2026-12-29 full audit; these are historical clocks and are not candidates for wholesale refactoring. Fix them only for a concrete production, security, accessibility, deployment, or shared-infrastructure reason.
 8. **Keep `fontLoader.ts` as the single re-export entry point.** The canonical implementation lives in `fontLoader.tsx`; the `.ts` file re-exports it. Do not duplicate logic between the two.
