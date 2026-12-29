@@ -165,6 +165,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .backgroundVideo {
+    display: none;
+  }
   .hourHand,
   .minuteHand,
   .secondHand {

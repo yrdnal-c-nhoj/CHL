@@ -1,8 +1,8 @@
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, type CSSProperties } from 'react';
 
-import backgroundVideo from '@/assets/images/26_images/26-12/26-12-29/server.mp4';
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-29/server.webm';
 import hourHandImage from '@/assets/images/26_images/26-12/26-12-29/hour.webp';
 import minuteHandImage from '@/assets/images/26_images/26-12/26-12-29/minute.webp';
 import secondHandImage from '@/assets/images/26_images/26-12/26-12-29/second.webp';
@@ -41,9 +41,29 @@ export const assets = [
 ];
 
 const DIGITS = [d12, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11];
+const DIGIT_CLASSES = [
+  styles.digit12,
+  styles.digit1,
+  styles.digit2,
+  styles.digit3,
+  styles.digit4,
+  styles.digit5,
+  styles.digit6,
+  styles.digit7,
+  styles.digit8,
+  styles.digit9,
+  styles.digit10,
+  styles.digit11,
+] as const;
 
 const RADIUS_VMIN = 38;
 const CENTER_VMIN = 49.5;
+
+const handStyle = (
+  angle: number,
+): CSSProperties & Record<'--angle', string> => ({
+  '--angle': `${angle}deg`,
+});
 
 const Clock_26_12_29 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -78,32 +98,7 @@ const Clock_26_12_29 = () => {
     const rad = (angleDeg * Math.PI) / 180;
     const x = CENTER_VMIN + RADIUS_VMIN * Math.sin(rad);
     const y = CENTER_VMIN - RADIUS_VMIN * Math.cos(rad);
-    const extraClass =
-      i === 0
-        ? styles.digit12
-        : i === 1
-          ? styles.digit1
-          : i === 2
-            ? styles.digit2
-            : i === 3
-              ? styles.digit3
-              : i === 4
-                ? styles.digit4
-                : i === 5
-                  ? styles.digit5
-                  : i === 6
-                    ? styles.digit6
-                    : i === 7
-                      ? styles.digit7
-                      : i === 8
-                        ? styles.digit8
-                        : i === 9
-                          ? styles.digit9
-                          : i === 10
-                            ? styles.digit10
-                            : i === 11
-                              ? styles.digit11
-                              : '';
+    const extraClass = DIGIT_CLASSES[i] ?? '';
     return (
       <img
         key={i}
@@ -122,6 +117,7 @@ const Clock_26_12_29 = () => {
     <main className={styles.container}>
       <video
         src={backgroundVideo}
+        preload="none"
         autoPlay
         loop
         muted
@@ -137,28 +133,19 @@ const Clock_26_12_29 = () => {
             src={hourHandImage}
             alt=""
             className={styles.hourHand}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={handStyle(hourAngle)}
           />
           <img
             src={minuteHandImage}
             alt=""
             className={styles.minuteHand}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={handStyle(minuteAngle)}
           />
           <img
             src={secondHandImage}
             alt=""
             className={styles.secondHand}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
+            style={handStyle(secondAngle)}
           />
         </div>
       </div>
