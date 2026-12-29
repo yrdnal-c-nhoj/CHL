@@ -39,21 +39,6 @@ const DIGITS = [d12, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11];
 const RADIUS_VMIN = 38;
 const CENTER_VMIN = 49.5;
 
-const DIGIT_SIZES: Record<number, number> = {
-  0: 25,
-  1: 30,
-  2: 15,
-  3: 25,
-  4: 15,
-  5: 15,
-  6: 25,
-  7: 15,
-  8: 15,
-  9: 25,
-  10: 15,
-  11: 30,
-};
-
 const Clock_26_12_29 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     typeof window !== 'undefined' &&
@@ -85,20 +70,43 @@ const Clock_26_12_29 = () => {
   const hourLabels = DIGITS.map((img, i) => {
     const angleDeg = i * 30;
     const rad = (angleDeg * Math.PI) / 180;
-    const digitSize = DIGIT_SIZES[i] ?? 15;
-    const x = CENTER_VMIN + RADIUS_VMIN * Math.sin(rad) - digitSize / 2;
-    const y = CENTER_VMIN - RADIUS_VMIN * Math.cos(rad) - digitSize / 2;
+    const x = CENTER_VMIN + RADIUS_VMIN * Math.sin(rad);
+    const y = CENTER_VMIN - RADIUS_VMIN * Math.cos(rad);
+    const extraClass =
+      i === 0
+        ? styles.digit12
+        : i === 1
+          ? styles.digit1
+          : i === 2
+            ? styles.digit2
+            : i === 3
+              ? styles.digit3
+              : i === 4
+                ? styles.digit4
+                : i === 5
+                  ? styles.digit5
+                  : i === 6
+                    ? styles.digit6
+                    : i === 7
+                      ? styles.digit7
+                      : i === 8
+                        ? styles.digit8
+                        : i === 9
+                          ? styles.digit9
+                          : i === 10
+                            ? styles.digit10
+                            : i === 11
+                              ? styles.digit11
+                              : '';
     return (
       <img
         key={i}
         src={img}
         alt=""
-        className={styles.hourDigit}
+        className={`${styles.hourDigit} ${extraClass}`}
         style={{
           left: `${x}vmin`,
           top: `${y}vmin`,
-          width: `${digitSize}vmin`,
-          height: `${digitSize}vmin`,
         }}
       />
     );

@@ -43,9 +43,75 @@
   position: absolute;
   object-fit: contain;
   pointer-events: none;
+  width: var(--digit-size);
+  height: var(--digit-size);
+  transform: translate(-50%, calc(-50% + var(--digit12-y-offset, 0vmin)))
+    rotate(var(--digit-rotate, 0deg));
   /* 1px line around the visible (non-transparent) pixels of each WebP */
   filter: drop-shadow(-1px 0 0 #ffffff) drop-shadow(1px 0 0 #ffffff)
     drop-shadow(0 -1px 0 #ffffff) drop-shadow(0 1px 0 #ffffff);
+}
+
+.digit12 {
+  --digit-size: 22vmin;
+  --digit-rotate: 0deg;
+  --digit12-y-offset: -2vmin;
+}
+
+.digit1 {
+  --digit-size: 28vmin;
+  --digit-rotate: 30deg;
+}
+
+.digit2 {
+  --digit-size: 15vmin;
+  --digit-rotate: 0deg;
+}
+
+.digit3 {
+  --digit-size: 24vmin;
+  --digit-rotate: -90deg;
+}
+
+.digit4 {
+  --digit-size: 15vmin;
+  --digit-rotate: 0deg;
+}
+
+.digit5 {
+  --digit-size: 25vmin;
+  --digit-rotate: 60deg;
+}
+
+.digit6 {
+  --digit-size: 20vmin;
+  --digit-rotate: 0deg;
+  --digit12-y-offset: 1vmin;
+}
+
+.digit7 {
+  --digit-size: 25vmin;
+  --digit-rotate: 300deg;
+}
+
+.digit8 {
+  --digit-size: 15vmin;
+  --digit-rotate: 0deg;
+}
+
+.digit9 {
+  --digit-size: 25vmin;
+  --digit-rotate: 90deg;
+}
+
+.digit10 {
+  --digit-size: 15vmin;
+  --digit-rotate: 0deg;
+}
+
+.digit11 {
+  --digit-size: 30vmin;
+  --digit-rotate: 330deg;
 }
 
 /* Base Hand Styles */
