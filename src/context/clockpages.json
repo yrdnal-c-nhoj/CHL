@@ -967,7 +967,7 @@
     "path": "25-07-06",
     "date": "25-07-06",
     "title": "Polaris",
-    "tags": ["direction", "constellations", "myth", "night", "sky", "stars"]
+    "tags": ["constellations", "direction", "myth", "night", "sky", "stars"]
   },
   {
     "path": "25-07-07",
@@ -2800,7 +2800,7 @@
     "path": "26-01-30",
     "date": "26-01-30",
     "title": "45° Northeast",
-    "tags": ["air", "ampm", "direction", "cold", "myth", "snow", "wet", "wind"]
+    "tags": ["air", "ampm", "cold", "direction", "myth", "snow", "wet", "wind"]
   },
   {
     "path": "26-01-31",
@@ -3526,11 +3526,11 @@
     "date": "26-04-06",
     "title": "Pulley",
     "tags": [
+      "6-simple-machines",
       "analog",
       "generative",
       "mechanical",
-      "random",
-      "6-simple-machines"
+      "random"
     ]
   },
   {
@@ -3758,11 +3758,11 @@
     "date": "26-04-27",
     "title": "Lever",
     "tags": [
+      "6-simple-machines",
       "digital",
       "generative",
       "mechanical",
-      "random",
-      "6-simple-machines"
+      "random"
     ]
   },
   {
@@ -4261,11 +4261,11 @@
     "date": "26-06-02",
     "title": "Inclined Plane",
     "tags": [
+      "6-simple-machines",
       "digital",
       "generative",
       "mechanical",
-      "random",
-      "6-simple-machines"
+      "random"
     ]
   },
   {
@@ -4278,7 +4278,7 @@
     "path": "26-06-04",
     "date": "26-06-04",
     "title": "0° North",
-    "tags": ["ampm", "direction", "cold", "myth", "snow", "wet", "wind"]
+    "tags": ["ampm", "cold", "direction", "myth", "snow", "wet", "wind"]
   },
   {
     "path": "26-06-05",
@@ -4428,7 +4428,7 @@
     "path": "26-06-26",
     "date": "26-06-26",
     "title": "315° Northwest",
-    "tags": ["direction", "digital"]
+    "tags": ["digital", "direction"]
   },
   {
     "path": "26-06-27",
@@ -4489,11 +4489,11 @@
     "date": "26-07-06",
     "title": "Wedge",
     "tags": [
+      "6-simple-machines",
       "analog",
       "generative",
       "mechanical",
-      "random",
-      "6-simple-machines"
+      "random"
     ]
   },
   {
@@ -4854,13 +4854,13 @@
     "date": "26-08-21",
     "title": "Screw",
     "tags": [
+      "6-simple-machines",
       "analog",
       "generative",
       "hand",
       "mechanical",
       "metal",
-      "random",
-      "6-simple-machines"
+      "random"
     ]
   },
   {
@@ -5096,7 +5096,7 @@
     "path": "26-09-25",
     "date": "26-09-25",
     "title": "157.5° South-Southeast",
-    "tags": ["direction", "digital", "hot", "myth", "wind"]
+    "tags": ["digital", "direction", "hot", "myth", "wind"]
   },
   {
     "path": "26-09-26",
@@ -5636,13 +5636,13 @@
     "date": "26-12-14",
     "title": "Clotho The Spinner",
     "tags": [
+      "3 Graces",
       "body",
       "digital",
       "milliseconds",
       "myth",
       "string",
-      "thread",
-      "3 Graces"
+      "thread"
     ]
   },
   {
@@ -5727,18 +5727,12 @@
     "path": "26-12-28",
     "date": "26-12-28",
     "title": "Medusa",
-    "tags": ["camera", "digital", "screen", "myth"]
+    "tags": ["camera", "digital", "myth", "screen"]
   },
   {
     "path": "26-12-29",
     "date": "26-12-29",
-    "title": "Medusa",
-    "tags": ["camera", "digital", "screen", "myth"]
-  },
-  {
-    "path": "26-12-30",
-    "date": "26-12-30",
     "title": "Ports",
-    "tags": ["analog", "electricity"]
+    "tags": ["camera", "digital", "hot", "mechanical", "screen", "tech"]
   }
 ]
