@@ -1,8 +1,13 @@
 import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-28/medusa.mp4';
+import medusaStrip from '@/assets/images/26_images/26-12/26-12-28/medusa.webp';
 
 import styles from './Clock.module.css';
+
+export const assets = [backgroundVideo, medusaStrip];
 
 const Clock_26_12_28 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -20,18 +25,6 @@ const Clock_26_12_28 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
-    };
-  }, [time]);
-
   const digitalTime = time.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
@@ -41,35 +34,25 @@ const Clock_26_12_28 = () => {
 
   return (
     <main className={styles.container}>
+      <video
+        src={backgroundVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className={styles.backgroundVideo}
+      />
+      <div
+        className={styles.leftStrip}
+        aria-hidden="true"
+        style={
+          { '--medusa-strip': `url(${medusaStrip})` } as React.CSSProperties &
+            Record<string, string>
+        }
+      />
       <SRTime time={time} />
-      <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div className={styles.centerPin} />
-        </div>
-
-        {/* Digital Clock */}
+      <div className={styles.clockWrapper}>
         <div className={styles.digitalClock}>{digitalTime}</div>
       </div>
     </main>
