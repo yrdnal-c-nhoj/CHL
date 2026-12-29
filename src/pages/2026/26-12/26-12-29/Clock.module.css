@@ -69,7 +69,7 @@
 }
 
 .digit3 {
-  --digit-size: 24vmin;
+  --digit-size: 20vmin;
   --digit-rotate: -90deg;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .digit9 {
-  --digit-size: 25vmin;
+  --digit-size: 20vmin;
   --digit-rotate: 90deg;
 }
 
