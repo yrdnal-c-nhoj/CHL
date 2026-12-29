@@ -137,16 +137,17 @@
   width: 5vmin;
   height: auto;
   /* 1px line around the visible (non-transparent) pixels of the WebP */
-  filter: drop-shadow(-1px 0 0 var(--digit-outline-color))
+  filter: grayscale(1) brightness(0.9) contrast(1.5)
+    drop-shadow(-1px 0 0 var(--digit-outline-color))
     drop-shadow(1px 0 0 var(--digit-outline-color))
     drop-shadow(0 -1px 0 var(--digit-outline-color))
     drop-shadow(0 1px 0 var(--digit-outline-color));
 }
 
 .minuteHand {
-  width: 18vmin;
+  width: 17vmin;
   height: auto;
-  filter: grayscale(1) brightness(0.35)
+  filter: grayscale(1) brightness(0.7) contrast(1.5)
     drop-shadow(-1px 0 0 var(--digit-outline-color))
     drop-shadow(1px 0 0 var(--digit-outline-color))
     drop-shadow(0 -1px 0 var(--digit-outline-color))
