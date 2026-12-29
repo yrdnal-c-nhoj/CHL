@@ -2,6 +2,7 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-29/server.mp4';
 import d12 from '@/assets/images/26_images/26-12/26-12-29/12.webp';
 import d1 from '@/assets/images/26_images/26-12/26-12-29/1.webp';
 import d2 from '@/assets/images/26_images/26-12/26-12-29/2.webp';
@@ -17,9 +18,41 @@ import d11 from '@/assets/images/26_images/26-12/26-12-29/11.webp';
 
 import styles from './Clock.module.css';
 
-export const assets = [d12, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11];
+export const assets = [
+  backgroundVideo,
+  d12,
+  d1,
+  d2,
+  d3,
+  d4,
+  d5,
+  d6,
+  d7,
+  d8,
+  d9,
+  d10,
+  d11,
+];
 
 const DIGITS = [d12, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11];
+
+const RADIUS_VMIN = 38;
+const CENTER_VMIN = 49.5;
+
+const DIGIT_SIZES: Record<number, number> = {
+  0: 25,
+  1: 30,
+  2: 15,
+  3: 25,
+  4: 15,
+  5: 15,
+  6: 25,
+  7: 15,
+  8: 15,
+  9: 25,
+  10: 15,
+  11: 30,
+};
 
 const Clock_26_12_29 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -50,32 +83,38 @@ const Clock_26_12_29 = () => {
   }, [time]);
 
   const hourLabels = DIGITS.map((img, i) => {
-    const extraClass =
-      i === 1
-        ? styles.digit1
-        : i === 11
-          ? styles.digit11
-          : i === 3
-            ? styles.digit3
-            : i === 9
-              ? styles.digit9
-              : '';
+    const angleDeg = i * 30;
+    const rad = (angleDeg * Math.PI) / 180;
+    const digitSize = DIGIT_SIZES[i] ?? 15;
+    const x = CENTER_VMIN + RADIUS_VMIN * Math.sin(rad) - digitSize / 2;
+    const y = CENTER_VMIN - RADIUS_VMIN * Math.cos(rad) - digitSize / 2;
     return (
       <img
         key={i}
         src={img}
         alt=""
-        className={`${styles.hourDigit} ${extraClass}`}
-        style={
-          { '--angle': `${i * 30}deg` } as React.CSSProperties &
-            Record<string, string>
-        }
+        className={styles.hourDigit}
+        style={{
+          left: `${x}vmin`,
+          top: `${y}vmin`,
+          width: `${digitSize}vmin`,
+          height: `${digitSize}vmin`,
+        }}
       />
     );
   });
 
   return (
     <main className={styles.container}>
+      <video
+        src={backgroundVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className={styles.backgroundVideo}
+      />
       <SRTime time={time} />
       <div className={styles.clockWrapper} aria-hidden="true">
         <div className={styles.analogClock}>
