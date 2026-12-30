@@ -2,7 +2,6 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
-import outletImage from '@/assets/images/26_images/26-12/26-12-31/outlet.webp';
 import backgroundVideo from '@/assets/images/26_images/26-12/26-12-31/bloom.mp4';
 import hourHandImage from '@/assets/images/26_images/26-12/26-12-31/hour.webp';
 import minuteHandImage from '@/assets/images/26_images/26-12/26-12-31/minute.webp';
@@ -11,7 +10,6 @@ import secondHandImage from '@/assets/images/26_images/26-12/26-12-31/second.web
 import styles from './Clock.module.css';
 
 export const assets = [
-  outletImage,
   hourHandImage,
   minuteHandImage,
   secondHandImage,
@@ -47,13 +45,7 @@ const Clock_26_12_31 = () => {
   }, [time]);
 
   return (
-    <main
-      className={styles.container}
-      style={
-        { '--background-image': `url(${outletImage})` } as React.CSSProperties &
-          Record<string, string>
-      }
-    >
+    <main className={styles.container}>
       <video
         src={backgroundVideo}
         autoPlay
@@ -64,7 +56,6 @@ const Clock_26_12_31 = () => {
         className={styles.backgroundVideo}
       />
       <SRTime time={time} />
-      <div className={styles.backgroundImage} aria-hidden="true" />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
         <div className={styles.analogClock}>
