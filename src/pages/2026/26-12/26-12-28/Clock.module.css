@@ -10,6 +10,7 @@
   gap: 4rem;
   overflow: hidden;
   --strip-size: 46vmin;
+  --tech-shadow-color: #0c0c0c;
 }
 
 .backgroundVideo {
@@ -18,7 +19,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: top center;
   z-index: 0;
   pointer-events: none;
   display: block;
@@ -58,22 +59,22 @@
 }
 
 .digitBox {
-  width: 1.1em;
+  width: 0.5em;
   height: 1.1em;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'MedusaFont_26_12_28', monospace;
-  font-size: clamp(2rem, 8vw, 5rem);
+  font-size: clamp(2rem, 16vw, 10rem);
   font-weight: 400;
-  color: #716969;
+  color: #89f562;
   letter-spacing: 0.1em;
   text-shadow:
-    0 -1px 0 #ffffff,
-    0 1px 0 #ffffff,
-    -1px 0 0 #ffffff,
-    1px 0 0 #ffffff,
-    0 0 20px rgba(255, 255, 255, 0.5);
+    0 -1px 0 var(--tech-shadow-color),
+    0 1px 0 var(--tech-shadow-color),
+    -1px 0 0 var(--tech-shadow-color),
+    1px 0 0 var(--tech-shadow-color),
+    0 0 20px color-mix(in srgb, var(--tech-shadow-color) 50%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -89,6 +90,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   z-index: 0;
   pointer-events: none;
   display: none;
