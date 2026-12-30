@@ -118,9 +118,9 @@
   animation-delay: 0.6s, 5.6s;
 }
 
-@media (min-width: 768px) {
-  .digit {
-    font-size: clamp(2rem, 10vw, 5rem);
+@media (max-width: 767px) {
+  .digitColumn {
+    top: max(18vh, env(safe-area-inset-top, 0px));
   }
 }
 
