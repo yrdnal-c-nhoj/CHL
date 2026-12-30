@@ -5395,7 +5395,7 @@
     "path": "26-11-08",
     "date": "26-11-08",
     "title": "Boccioni",
-    "tags": ["1913", "Italy", "analog", "body", "metal"]
+    "tags": ["1913", "Italy", "analog", "body", "metal", "sculpture"]
   },
   {
     "path": "26-11-09",
@@ -5679,13 +5679,13 @@
     "path": "26-12-20",
     "date": "26-12-20",
     "title": "Cathode Ray",
-    "tags": ["digital", "interior", "screen", "sound"]
+    "tags": ["b+w", "digital", "electricity", "interior", "screen", "sound"]
   },
   {
     "path": "26-12-21",
     "date": "26-12-21",
     "title": "Roundabout",
-    "tags": ["analog", "drive", "round", "transport"]
+    "tags": ["analog", "drive", "landscape", "round", "transport"]
   },
   {
     "path": "26-12-22",
@@ -5697,13 +5697,13 @@
     "path": "26-12-23",
     "date": "26-12-23",
     "title": "Watch Inside",
-    "tags": ["analog", "hand", "roman-numeral", "tick-tock"]
+    "tags": ["analog", "hand", "metal", "roman-numeral", "sound", "tick-tock"]
   },
   {
     "path": "26-12-24",
     "date": "26-12-24",
     "title": "Möbius Strip II",
-    "tags": ["digital", "tick-tock"]
+    "tags": ["ampm", "digital", "spin", "tick-tock"]
   },
   {
     "path": "26-12-25",
@@ -5727,7 +5727,7 @@
     "path": "26-12-28",
     "date": "26-12-28",
     "title": "Medusa",
-    "tags": ["camera", "digital", "myth", "screen", "see"]
+    "tags": ["camera", "digital", "film", "myth", "screen", "see"]
   },
   {
     "path": "26-12-29",
@@ -5739,6 +5739,6 @@
     "path": "26-12-30",
     "date": "26-12-30",
     "title": "Sculpture XY",
-    "tags": ["body", "pictographic", "blue", "sculpture"]
+    "tags": ["blue", "body", "pictographic", "sculpture"]
   }
 ]
