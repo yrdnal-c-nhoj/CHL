@@ -72,7 +72,14 @@ const Clock_26_12_28 = () => {
           {String(digitalTime)
             .split('')
             .map((digit, i) => (
-              <div key={i} className={styles.digitBox}>
+              <div
+                key={i}
+                className={
+                  digit === ':'
+                    ? `${styles.digitBox} ${styles.colon}`
+                    : styles.digitBox
+                }
+              >
                 {digit}
               </div>
             ))}

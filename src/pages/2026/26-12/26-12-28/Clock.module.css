@@ -54,7 +54,7 @@
 /* Digital Clock */
 .digitsRow {
   display: flex;
-  gap: 0.05rem;
+  gap: 0;
   align-items: center;
 }
 
@@ -119,4 +119,9 @@
     transform: translateX(-50%);
     bottom: calc(var(--strip-size) + 1rem);
   }
+}
+
+.colon {
+  width: 0.2em;
+  transform: translateY(-0.1em);
 }
