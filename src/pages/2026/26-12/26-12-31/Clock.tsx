@@ -3,7 +3,7 @@ import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
 import outletImage from '@/assets/images/26_images/26-12/26-12-31/outlet.webp';
-import backgroundVideo from '@/assets/images/26_images/26-12/26-12-31/plasma.mp4';
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-31/plasma.webm';
 import hourHandImage from '@/assets/images/26_images/26-12/26-12-31/hour.webp';
 import minuteHandImage from '@/assets/images/26_images/26-12/26-12-31/minute.webp';
 import secondHandImage from '@/assets/images/26_images/26-12/26-12-31/second.webp';
@@ -95,7 +95,6 @@ const Clock_26_12_31 = () => {
                 Record<string, string>
             }
           />
-          <div className={styles.centerPin} />
         </div>
       </div>
     </main>
