@@ -35,7 +35,7 @@ const CONFIG = {
   MIN_FONT_SIZE: 70,
 } as const;
 
-export default function CenteredLightClock() {
+function CenteredLightClock() {
   const time = useClock();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const timeRef = useRef(time);
