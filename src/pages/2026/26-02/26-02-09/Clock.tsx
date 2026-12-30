@@ -36,9 +36,17 @@ const CONFIG = {
 } as const;
 
 export default function CenteredLightClock() {
+  const time = useClock();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const timeRef = useRef(time);
+  useEffect(() => {
+    timeRef.current = time;
+  }, [time]);
   const glyphsRef = useRef<Glyph[]>([]);
   const [ariaTime, setAriaTime] = useState('');
+  useEffect(() => {
+    setAriaTime(time.toLocaleTimeString());
+  }, [time]);
 
   const canvasStyle = useMemo<React.CSSProperties>(
     () => ({
@@ -65,10 +73,6 @@ export default function CenteredLightClock() {
   useSuspenseFontLoader(fontConfigs);
 
   useEffect(() => {
-      updateAria();
-    }, [time]);
-
-  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -76,7 +80,7 @@ export default function CenteredLightClock() {
     if (!ctx) return;
 
     let animationFrameId;
-    let lastTime = performance.now();
+    let lastTime = null;
     let spawnAccumulator = 0;
     let logicalWidth = window.innerWidth;
     let logicalHeight = window.innerHeight;
@@ -94,7 +98,7 @@ export default function CenteredLightClock() {
     };
 
     const getTimeParts = (): Record<Glyph['type'], string> => {
-      const now = new Date();
+      const now = timeRef.current;
       let h = now.getHours();
       const period = h >= 12 ? 'pm' : 'am';
       h = h % 12 || 12;
@@ -187,7 +191,7 @@ export default function CenteredLightClock() {
     };
 
     const drawScene = (timestamp) => {
-      const dt = timestamp - lastTime;
+      const dt = lastTime === null ? 0 : timestamp - lastTime;
       lastTime = timestamp;
       spawnAccumulator += dt;
 
@@ -306,3 +310,6 @@ export default function CenteredLightClock() {
     </>
   );
 }
+
+CenteredLightClock.displayName = 'Clock_26_02_09';
+export default CenteredLightClock;

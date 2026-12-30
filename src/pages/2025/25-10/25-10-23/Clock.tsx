@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, memo } from 'react';
+import React, { useEffect, useMemo, memo, useState } from 'react';
 import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { useSmoothClock } from '@/utils/hooks';
 import f251023 from '@/assets/fonts/25fonts/25-10-23-gr.ttf?url';
@@ -15,7 +15,7 @@ const fontConfigs = [
   },
 ];
 
-const Clockgrid =  () => {
+const Clockgrid = () => {
   useSuspenseFontLoader(fontConfigs);
   const time = useSmoothClock();
 
@@ -28,7 +28,7 @@ const Clockgrid =  () => {
   });
 
   useEffect(() => {
-    const handleResize =  () => {
+    const handleResize = () => {
       setViewport({
         width: window.innerWidth,
         height: window.innerHeight,
@@ -42,7 +42,9 @@ const Clockgrid =  () => {
     const h = time.getHours().toString().padStart(2, '0');
     const m = time.getMinutes().toString().padStart(2, '0');
     const s = time.getSeconds().toString().padStart(2, '0');
-    const ms = Math.floor(time.getMilliseconds() / 10).toString().padStart(2, '0');
+    const ms = Math.floor(time.getMilliseconds() / 10)
+      .toString()
+      .padStart(2, '0');
     const ap = time.getHours() >= 12 ? 'PM' : 'AM';
     return { hours: h, minutes: m, seconds: s, millis: ms, ampm: ap };
   }, [time]);
@@ -69,7 +71,9 @@ const Clockgrid =  () => {
       const char = timeCharacters[i % patternLength];
       return (
         <div key={i} className={styles.characterCell}>
-          <time dateTime={time.toISOString()} className={styles.srOnly}>{time.toLocaleTimeString()}</time>
+          <time dateTime={time.toISOString()} className={styles.srOnly}>
+            {time.toLocaleTimeString()}
+          </time>
           {char}
         </div>
       );
