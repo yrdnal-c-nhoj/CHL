@@ -5054,7 +5054,7 @@
     "path": "26-09-18",
     "date": "26-09-18",
     "title": "Sculpture XX",
-    "tags": ["body", "pictographic", "pink"]
+    "tags": ["body", "pictographic", "pink", "sculpture"]
   },
   {
     "path": "26-09-19",
@@ -5734,5 +5734,11 @@
     "date": "26-12-29",
     "title": "Ports",
     "tags": ["camera", "digital", "hot", "mechanical", "screen", "tech"]
+  },
+  {
+    "path": "26-12-30",
+    "date": "26-12-30",
+    "title": "Sculpture XY",
+    "tags": ["body", "pictographic", "blue", "sculpture"]
   }
 ]

@@ -1,91 +1,61 @@
+import { useClock } from '@/utils/hooks';
 import SRTime from '@/components/SRTime';
-import { useSmoothClock } from '@/utils/hooks';
-import { useMemo, useState, useEffect } from 'react';
-
-import backgroundVideo from '@/assets/images/26_images/26-12/26-12-29/server.webm';
-import posterImage from '@/assets/images/26_images/26-12/26-12-30/outlet-tile.png';
-
+import digit0 from '@/assets/images/26_images/26-12/26-12-30/0.webp';
+import digit1 from '@/assets/images/26_images/26-12/26-12-30/1.webp';
+import digit2 from '@/assets/images/26_images/26-12/26-12-30/2.webp';
+import digit3 from '@/assets/images/26_images/26-12/26-12-30/3.webp';
+import digit4 from '@/assets/images/26_images/26-12/26-12-30/4.webp';
+import digit5 from '@/assets/images/26_images/26-12/26-12-30/5.webp';
+import digit6 from '@/assets/images/26_images/26-12/26-12-30/6.webp';
+import digit7 from '@/assets/images/26_images/26-12/26-12-30/7.webp';
+import digit8 from '@/assets/images/26_images/26-12/26-12-30/8.webp';
+import digit9 from '@/assets/images/26_images/26-12/26-12-30/9.webp';
 import styles from './Clock.module.css';
 
-export const assets = [backgroundVideo, posterImage];
+// Indexed by digit value, so assets[7] is the image for "7".
+export const assets = [
+  digit0,
+  digit1,
+  digit2,
+  digit3,
+  digit4,
+  digit5,
+  digit6,
+  digit7,
+  digit8,
+  digit9,
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
 
 const Clock_26_12_30 = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  const time = useClock();
+  const groups = [time.getHours(), time.getMinutes(), time.getSeconds()].map(
+    pad,
   );
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (e: MediaQueryListEvent) =>
-      setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-
-  const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
-
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
-    const ms = time.getMilliseconds();
-    const seconds = time.getSeconds() + ms / 1000;
-    const minutes = time.getMinutes() + seconds / 60;
-    const hours = (time.getHours() % 12) + minutes / 60;
-    return {
-      hourAngle: hours * 30,
-      minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
-    };
-  }, [time]);
-
   return (
-    <main
-      className={styles.container}
-      style={
-        { '--background-tile': `url(${posterImage})` } as React.CSSProperties &
-          Record<string, string>
-      }
-    >
-      <video
-        src={backgroundVideo}
-        autoPlay
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-        className={styles.backgroundVideo}
-      />
-      <SRTime time={time} />
-      <div className={styles.clockWrapper} aria-hidden="true">
-        {/* Analog Clock */}
-        <div className={styles.analogClock}>
-          <div
-            className={`${styles.hand} ${styles.hourHand}`}
-            style={
-              { '--angle': `${hourAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.minuteHand}`}
-            style={
-              { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <div className={styles.centerPin} />
-        </div>
+    <main className={styles.container}>
+      <div className={styles.display}>
+        {groups.map((group, i) => (
+          <div className={styles.group} key={i}>
+            {[...group].map((digit, j) => (
+              <img
+                className={styles.digit}
+                key={j}
+                src={assets[Number(digit)]}
+                alt=""
+                loading="eager"
+                draggable={false}
+              />
+            ))}
+          </div>
+        ))}
       </div>
+      <SRTime time={time} />
     </main>
   );
 };
 
 Clock_26_12_30.displayName = 'Clock_26_12_30';
-
 export default Clock_26_12_30;

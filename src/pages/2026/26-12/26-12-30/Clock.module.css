@@ -2,91 +2,84 @@
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background-image: var(--background-tile);
-  background-repeat: repeat;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3065f6;
+}
+
+.display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.group {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
-  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.backgroundVideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.digit {
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  max-width: 50vw;
+  max-height: 100dvh;
   object-fit: contain;
-  object-position: center;
-  z-index: 0;
-  pointer-events: none;
-  background-color: transparent;
+  filter: contrast(90%) brightness(110%);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.clockWrapper {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-}
-
-/* Analog Clock */
-.analogClock {
-  position: relative;
-  width: 100vmin;
-  height: 100vmin;
-  border-radius: 50%;
-}
-
-/* Base Hand Styles */
-.hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
-  will-change: transform;
-}
-
-.hourHand {
-  width: 1.2vmin;
-  height: 10vmin;
-  background-color: #ffffff;
-}
-
-.minuteHand {
-  width: 0.8vmin;
-  height: 18vmin;
-  background-color: #ffffff;
-}
-
-.secondHand {
-  width: 0.4vmin;
-  height: 20vmin;
-  background-color: #ff3333;
-}
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.5vmin;
-  height: 1.5vmin;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backgroundVideo {
-    display: none;
+/* Desktop: six images in a single horizontal row */
+@media (min-width: 769px) {
+  .display {
+    flex-direction: row;
+    flex-wrap: nowrap;
   }
-  .hand {
-    will-change: auto;
+
+  .group {
+    flex-direction: row;
+  }
+
+  .digit {
+    max-width: 16.66vw;
+    max-height: 100dvh;
+  }
+}
+
+/* Phone: keep existing 2-column, 3-row grid */
+@media (max-width: 768px) {
+  .display {
+    display: grid;
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+  }
+
+  .group {
+    display: contents;
+  }
+
+  .digit {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+  }
+
+  .digit:nth-child(odd) {
+    object-position: right center;
+  }
+  .digit:nth-child(even) {
+    object-position: left center;
   }
 }
