@@ -3,10 +3,20 @@ import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
 import outletImage from '@/assets/images/26_images/26-12/26-12-31/outlet.webp';
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-31/plasma.mp4';
+import hourHandImage from '@/assets/images/26_images/26-12/26-12-31/hour.webp';
+import minuteHandImage from '@/assets/images/26_images/26-12/26-12-31/minute.webp';
+import secondHandImage from '@/assets/images/26_images/26-12/26-12-31/second.webp';
 
 import styles from './Clock.module.css';
 
-export const assets = [outletImage];
+export const assets = [
+  outletImage,
+  hourHandImage,
+  minuteHandImage,
+  secondHandImage,
+  backgroundVideo,
+];
 
 const Clock_26_12_31 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -44,26 +54,41 @@ const Clock_26_12_31 = () => {
           Record<string, string>
       }
     >
+      <video
+        src={backgroundVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className={styles.backgroundVideo}
+      />
       <SRTime time={time} />
       <div className={styles.backgroundImage} aria-hidden="true" />
       <div className={styles.clockWrapper} aria-hidden="true">
         {/* Analog Clock */}
         <div className={styles.analogClock}>
-          <div
+          <img
+            src={hourHandImage}
+            alt=""
             className={`${styles.hand} ${styles.hourHand}`}
             style={
               { '--angle': `${hourAngle}deg` } as React.CSSProperties &
                 Record<string, string>
             }
           />
-          <div
+          <img
+            src={minuteHandImage}
+            alt=""
             className={`${styles.hand} ${styles.minuteHand}`}
             style={
               { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
                 Record<string, string>
             }
           />
-          <div
+          <img
+            src={secondHandImage}
+            alt=""
             className={`${styles.hand} ${styles.secondHand}`}
             style={
               { '--angle': `${secondAngle}deg` } as React.CSSProperties &
