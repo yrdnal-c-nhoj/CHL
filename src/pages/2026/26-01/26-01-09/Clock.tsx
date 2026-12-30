@@ -1,15 +1,11 @@
 import { memo, useMemo } from 'react';
 import { useClock } from '@/utils/hooks';
-import { useSuspenseFontLoader } from '@/utils/fontLoader';
 import { BackgroundGrid } from './BackgroundGrid';
 import styles from './Clock.module.css';
 
 export const assets = [];
 
-const fontConfigs = [{ fontFamily: 'CustomClockFont', fontUrl: '' }];
-
 const TicTacToeClock = () => {
-  useSuspenseFontLoader(fontConfigs);
   const time = useClock();
 
   const formatTime = (date: Date) => {
@@ -33,16 +29,26 @@ const TicTacToeClock = () => {
 
   const displayTime = useMemo(() => formatTime(time), [time]);
 
-  const timeValues = useMemo(() => [
-    displayTime.h1, displayTime.h2, displayTime.m1, displayTime.m2,
-    displayTime.s1, displayTime.s2, displayTime.ms1,
-    ...displayTime.ampm,
-  ], [displayTime]);
+  const timeValues = useMemo(
+    () => [
+      displayTime.h1,
+      displayTime.h2,
+      displayTime.m1,
+      displayTime.m2,
+      displayTime.s1,
+      displayTime.s2,
+      displayTime.ms1,
+      ...displayTime.ampm,
+    ],
+    [displayTime],
+  );
 
   return (
     <BackgroundGrid>
       <main className={styles.container}>
-        <time dateTime={time.toISOString()} className={styles.srOnly}>{time.toLocaleTimeString()}</time>
+        <time dateTime={time.toISOString()} className={styles.srOnly}>
+          {time.toLocaleTimeString()}
+        </time>
         <div className={styles.grid}>
           {timeValues.map((value, index) => {
             const isEven = index % 2 === 0;
@@ -53,7 +59,10 @@ const TicTacToeClock = () => {
               <div
                 key={index}
                 className={styles.cell}
-                style={{ color, textShadow: `0 0 10px rgba(${shadowColor}, 0.5)` }}
+                style={{
+                  color,
+                  textShadow: `0 0 10px rgba(${shadowColor}, 0.5)`,
+                }}
                 aria-hidden="true"
               >
                 {value}
