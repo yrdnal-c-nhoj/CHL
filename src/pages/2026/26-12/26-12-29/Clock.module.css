@@ -9,8 +9,8 @@
   justify-content: center;
   gap: 4rem;
   overflow: hidden;
-  --digit-outline-color: #ff8e05fb;
-  --hand-shadow-color: #bcc3f4;
+  --digit-outline-color: #ff5005;
+  --hand-shadow-color: #2972ef;
 }
 
 .clockWrapper {
@@ -27,11 +27,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
   object-position: center;
   z-index: 0;
   pointer-events: none;
-  filter: saturate(1.4) contrast(0.4) brightness(1.3);
+  filter: saturate(2.4) contrast(0.2) brightness(1.3);
   background-color: transparent;
 }
 
@@ -54,10 +54,10 @@
   transform: translate(-50%, calc(-50% + var(--digit12-y-offset, 0vmin)))
     rotate(var(--digit-rotate, 0deg));
   /* 1px line around the visible (non-transparent) pixels of each WebP */
-  filter: drop-shadow(-1px 0 0 var(--digit-outline-color))
-    drop-shadow(1px 0 0 var(--digit-outline-color))
-    drop-shadow(0 -1px 0 var(--digit-outline-color))
-    drop-shadow(0 1px 0 var(--digit-outline-color));
+  filter: contrast(0.8) drop-shadow(-0.3vmin 0 0 var(--digit-outline-color))
+    drop-shadow(0.3vmin 0 0 var(--digit-outline-color))
+    drop-shadow(0 -0.3vmin 0 var(--digit-outline-color))
+    drop-shadow(0 0.3vmin 0 var(--digit-outline-color));
 }
 
 .digit12 {
@@ -137,34 +137,34 @@
 }
 
 .hourHand {
-  width: 5vmin;
+  width: 6vmin;
   height: auto;
   /* 1px line around the visible (non-transparent) pixels of the WebP */
   filter: grayscale(1) brightness(0.9) contrast(1.5)
-    drop-shadow(-0.1vmin 0 0 var(--hand-shadow-color))
-    drop-shadow(0.1vmin 0 0 var(--hand-shadow-color))
-    drop-shadow(0 -0.1vmin 0 var(--hand-shadow-color))
-    drop-shadow(0 0.1vmin 0 var(--hand-shadow-color));
+    drop-shadow(-0.9vmin 0 0 var(--hand-shadow-color))
+    drop-shadow(0.9vmin 0 0 var(--hand-shadow-color))
+    drop-shadow(0 -0.9vmin 0 var(--hand-shadow-color))
+    drop-shadow(0 0.9vmin 0 var(--hand-shadow-color));
 }
 
 .minuteHand {
   width: 17vmin;
   height: auto;
   filter: grayscale(1) brightness(0.7) contrast(1.5)
-    drop-shadow(-0.1vmin 0 0 var(--hand-shadow-color))
-    drop-shadow(0.1vmin 0 0 var(--hand-shadow-color))
-    drop-shadow(0 -0.1vmin 0 var(--hand-shadow-color))
-    drop-shadow(0 0.1vmin 0 var(--hand-shadow-color));
+    drop-shadow(-0.9vmin 0 0 var(--hand-shadow-color))
+    drop-shadow(0.9vmin 0 0 var(--hand-shadow-color))
+    drop-shadow(0 -0.9vmin 0 var(--hand-shadow-color))
+    drop-shadow(0 0.9vmin 0 var(--hand-shadow-color));
 }
 
 .secondHand {
   width: 27vmin;
   height: auto;
   filter: sepia(1) saturate(2) hue-rotate(325deg)
-    drop-shadow(-0.1vmin 0 0 var(--hand-shadow-color))
-    drop-shadow(0.1vmin 0 0 var(--hand-shadow-color))
-    drop-shadow(0 -0.1vmin 0 var(--hand-shadow-color))
-    drop-shadow(0 0.1vmin 0 var(--hand-shadow-color));
+    drop-shadow(-0.9vmin 0 0 var(--hand-shadow-color))
+    drop-shadow(0.9vmin 0 0 var(--hand-shadow-color))
+    drop-shadow(0 -0.9vmin 0 var(--hand-shadow-color))
+    drop-shadow(0 0.9vmin 0 var(--hand-shadow-color));
 }
 
 @media (prefers-reduced-motion: reduce) {
