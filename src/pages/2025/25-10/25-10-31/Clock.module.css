@@ -1,0 +1,64 @@
+.container {
+  width: 100vw;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(1.1) contrast(0.8) hue-rotate(15deg) saturate(1.2);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(1.3) contrast(1.4) hue-rotate(-10deg) saturate(1.2);
+}
+
+.clock {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 98vw;
+  transform: rotate(180deg) translateY(3dvh);
+  z-index: 2;
+  font-family: 'CustomFont', Arial, sans-serif;
+  font-size: 24vw;
+  color: #e6f2ff;
+  user-select: none;
+  text-align: center;
+  text-shadow:
+    1px 1px 0 #0a4fb8ff,
+    -1px 0px 7px rgba(0, 50, 100, 0.8);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: rgba(0, 30, 60, 0.8);
+  color: #e6f2ff;
+  border: 1px solid rgba(100, 180, 255, 0.5);
+  border-radius: 5px;
+  text-shadow: 0 0 4px rgba(100, 180, 255, 0.5);
+}

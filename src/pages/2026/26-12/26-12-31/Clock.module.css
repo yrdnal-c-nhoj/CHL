@@ -79,6 +79,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
+  opacity: 0.7;
   transform-origin: 50% 100%;
   pointer-events: none;
   user-select: none;
