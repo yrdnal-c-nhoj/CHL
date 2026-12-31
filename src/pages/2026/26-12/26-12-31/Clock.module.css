@@ -1,11 +1,22 @@
 .backgroundVideo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
   object-fit: contain;
   z-index: 0;
   pointer-events: none;
+  animation: background-rotate 120s linear infinite;
+}
+
+@keyframes background-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .container {
@@ -77,5 +88,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hand {
     will-change: auto;
+  }
+  .backgroundVideo {
+    animation: none;
   }
 }
