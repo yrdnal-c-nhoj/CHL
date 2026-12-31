@@ -7,7 +7,7 @@
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
-  animation: background-rotate 60s linear infinite;
+  animation: background-rotate 120s linear infinite;
 }
 
 @keyframes background-rotate {
@@ -87,10 +87,10 @@
 
 @media (max-width: 767px) {
   .backgroundVideo {
-    top: -25%;
-    left: -25%;
-    width: 150%;
-    height: 150%;
+    top: -40%;
+    left: -40%;
+    width: 180%;
+    height: 180%;
     object-fit: cover;
   }
 }
