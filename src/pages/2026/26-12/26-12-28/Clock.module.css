@@ -10,7 +10,7 @@
   gap: 4rem;
   overflow: hidden;
   --strip-size: 46vmin;
-  --tech-shadow-color: #0c0c0c;
+  --tech-shadow-color: #6eef04;
 }
 
 .backgroundVideo {
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 /* Digital Clock */
@@ -59,23 +59,20 @@
 }
 
 .digitBox {
-  width: 0.5em;
+  width: 0.4em;
   height: 1.1em;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'MedusaFont_26_12_28', monospace;
-  font-size: clamp(2rem, 16vw, 10rem);
+  font-size: clamp(5rem, 32vw, 20rem);
   font-weight: 400;
-  color: #89f562;
-  letter-spacing: 0.1em;
+  color: #7a5217;
+  letter-spacing: 0.001em;
   text-shadow:
-    0 -1px 0 var(--tech-shadow-color),
-    0 1px 0 var(--tech-shadow-color),
-    -1px 0 0 var(--tech-shadow-color),
-    1px 0 0 var(--tech-shadow-color),
-    0 0 20px color-mix(in srgb, var(--tech-shadow-color) 50%, transparent);
-  font-variant-numeric: tabular-nums;
+    0 -0.2vmin 0 var(--tech-shadow-color),
+    /* 0 0.1vmin 0 var(--tech-shadow-color), */ -0.1vmin 0 0
+      var(--tech-shadow-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
