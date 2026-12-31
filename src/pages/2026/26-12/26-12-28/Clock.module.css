@@ -65,11 +65,23 @@
   align-items: center;
   justify-content: center;
   font-family: 'MedusaFont_26_12_28', monospace;
-  font-size: clamp(5rem, 32vw, 20rem);
+  font-size: clamp(4rem, 15vw, 15rem);
   font-weight: 400;
   color: #7a5217;
   letter-spacing: 0.001em;
   text-shadow: 0 -0.2vmin 0 #6eef04;
+}
+
+@media (max-width: 768px) {
+  .digitBox {
+    font-size: clamp(3rem, 18vw, 8rem);
+  }
+}
+
+@media (min-width: 769px) {
+  .digitBox {
+    font-size: clamp(4rem, 12vw, 12rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
