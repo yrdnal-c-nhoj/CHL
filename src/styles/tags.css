@@ -5,7 +5,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 97%;
   min-width: 0;
