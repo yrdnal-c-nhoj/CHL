@@ -1,13 +1,13 @@
 .backgroundVideo {
   position: absolute;
-  top: -10%;
-  left: -10%;
-  width: 120%;
-  height: 120%;
-  object-fit: contain;
+  top: -15%;
+  left: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
   z-index: 0;
   pointer-events: none;
-  animation: background-rotate 120s linear infinite;
+  animation: background-rotate 60s linear infinite;
 }
 
 @keyframes background-rotate {
@@ -22,7 +22,7 @@
 .container {
   width: 100vw;
   height: 100dvh;
-  background-color: #000000;
+  background-color: #f3efe1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -83,6 +83,16 @@
   height: 50vmin;
   object-fit: contain;
   pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .backgroundVideo {
+    top: -25%;
+    left: -25%;
+    width: 150%;
+    height: 150%;
+    object-fit: cover;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
