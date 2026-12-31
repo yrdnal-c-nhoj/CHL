@@ -7,25 +7,23 @@ import styles from './Clock.module.css';
 
 export const assets = [bgImage];
 
-const fontConfigs = useMemo(
-  () => [
-    {
-      fontFamily: 'CustomClockFont',
-      fontUrl: clockFontUrl,
-      options: {
-        weight: '900',
-        style: 'normal',
+const PanicAnalogClock = () => {
+  const fontConfigs = useMemo(
+    () => [
+      {
+        fontFamily: 'CustomClockFont',
+        fontUrl: clockFontUrl,
+        options: {
+          weight: '900',
+          style: 'normal',
+        },
       },
-    },
-  ],
-  [],
-);
-
-const PanicAnalogClock =  () => {
+    ],
+    [],
+  );
   useSuspenseFontLoader(fontConfigs);
   const now = useSmoothClock();
 
-  const rightImageDelay = 500;
   const bottomImageOpacity = 1.0;
   const topImageOpacity = 0.5;
   const fontName = 'CustomClockFont';
@@ -37,12 +35,10 @@ const PanicAnalogClock =  () => {
     right: boolean;
   }>({ left: false, right: false });
   const [fadeBlack, setFadeBlack] = useState<boolean>(false);
-  const [rightImageLoaded, setRightImageLoaded] = useState<boolean>(false);
   const urlsRef = useRef<{ left: string | null; right: string | null }>({
     left: null,
     right: null,
   });
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { timeStr, isoTime } = useMemo(() => {
     const h = now.getHours();
@@ -74,40 +70,24 @@ const PanicAnalogClock =  () => {
         setLeftSrc(urlLeft);
         setRightSrc(urlRight);
         setFontLoaded(true);
-        setShowImages({ left: true, right: false });
-
-        timerRef.current = setTimeout(() => {
-          if (!aborted) {
-            setShowImages({ left: true, right: true });
-            if (rightImageLoaded) {
-              setFadeBlack(true);
-            }
-          }
-        }, rightImageDelay);
+        setShowImages({ left: true, right: true });
+        setFadeBlack(true);
       } catch (e) {
         console.error('Fetch failed, using direct URLs:', e);
         setLeftSrc(`${bgImage}?l=${Date.now()}`);
         setRightSrc(`${bgImage}?r=${Date.now()}`);
-        setShowImages({ left: true, right: false });
+        setShowImages({ left: true, right: true });
         setFontLoaded(true);
-        timerRef.current = setTimeout(() => {
-          if (!aborted) {
-            setShowImages({ left: true, right: true });
-            if (rightImageLoaded) {
-              setFadeBlack(true);
-            }
-          }
-        }, rightImageDelay);
+        setFadeBlack(true);
       }
     })();
 
     return () => {
       aborted = true;
-      if (timerRef.current) clearTimeout(timerRef.current);
       if (urlsRef.current.left) URL.revokeObjectURL(urlsRef.current.left);
       if (urlsRef.current.right) URL.revokeObjectURL(urlsRef.current.right);
     };
-  }, [rightImageLoaded]);
+  }, []);
 
   const baseImgStyle = {
     position: 'absolute',
@@ -171,7 +151,9 @@ const PanicAnalogClock =  () => {
 
   return (
     <main className={styles.container}>
-      <time dateTime={isoTime} className={styles.srOnly}>{timeStr}</time>
+      <time dateTime={isoTime} className={styles.srOnly}>
+        {timeStr}
+      </time>
 
       {/* Left background */}
       <img
@@ -191,12 +173,6 @@ const PanicAnalogClock =  () => {
         loading="lazy"
         src={rightSrc || undefined}
         alt="reversed background"
-        onLoad={() => {
-          setRightImageLoaded(true);
-          if (showImages.right) {
-            setFadeBlack(true);
-          }
-        }}
         style={{
           ...baseImgStyle,
           opacity: showImages.right ? topImageOpacity : 0,
@@ -245,7 +221,7 @@ const PanicAnalogClock =  () => {
       />
     </main>
   );
-}
+};
 
 const MemoizedPanicAnalogClock = memo(PanicAnalogClock);
 MemoizedPanicAnalogClock.displayName = 'Clock_25_11_07';

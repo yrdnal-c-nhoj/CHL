@@ -1,14 +1,13 @@
 .backgroundVideo {
   position: absolute;
-  top: -75%;
-  left: -75%;
-  width: 250%;
-  height: 250%;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
   object-fit: contain;
   z-index: 0;
   pointer-events: none;
-  /* filter: brightness(0.6); */
-  animation: background-rotate 120s linear infinite;
+  animation: background-rotate 360s linear infinite;
 }
 
 @keyframes background-rotate {
@@ -20,7 +19,25 @@
   }
 }
 
+/* Phone: zoom into the background; laptop keeps the 250% contain. */
+@media (max-width: 767px) {
+  .backgroundVideo {
+    top: -150%;
+    left: -150%;
+    width: 400%;
+    height: 400%;
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backgroundVideo {
+    animation: none;
+  }
+}
+
 .container {
+  position: relative;
   width: 100vw;
   height: 100dvh;
   background-color: #ebe7d7;
@@ -31,34 +48,63 @@
   overflow: hidden;
 }
 
-.clockWrapper {
-  position: relative;
-  z-index: 1;
-}
-
 .analogClock {
   position: relative;
   width: 80vmin;
   height: 80vmin;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.hand {
+.handPivot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+@keyframes hand-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hourHand,
+.minuteHand {
   position: absolute;
   top: 50%;
   left: 50%;
   transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-75%) rotate(var(--angle, 0deg));
   pointer-events: none;
+  user-select: none;
+  /* One-pixel hard tech shadow on the opaque SVG shapes only. */
+  --tech-shadow-width: 1px;
+  --tech-shadow-color: rgb(146, 142, 142);
+  filter: drop-shadow(var(--tech-shadow-width) 0 0 var(--tech-shadow-color))
+    drop-shadow(
+      calc(-1 * var(--tech-shadow-width)) 0 0 var(--tech-shadow-color)
+    )
+    drop-shadow(0 var(--tech-shadow-width) 0 var(--tech-shadow-color))
+    drop-shadow(
+      0 calc(-1 * var(--tech-shadow-width)) 0 var(--tech-shadow-color)
+    );
 }
 
 .hourHand {
-  width: 16vmin;
-  height: 32vmin;
-  object-fit: contain;
+  height: 30vmin;
+  width: auto;
+  z-index: 2;
+  transform: translate(calc(-50% + 0vmin), calc(-100% + 4.5vmin));
 }
 
 .minuteHand {
-  width: 8vmin;
-  height: 36vmin;
-  object-fit: contain;
+  height: 46vmin;
+  width: auto;
+  z-index: 3;
+  transform: translate(calc(-50% + 0vmin), calc(-100% + 3vmin));
 }
