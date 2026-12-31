@@ -53,6 +53,22 @@
   transform: rotate(var(--rotation));
 }
 
+/* Subtle ring behind each eye so digits show against the dark face. */
+.digitContainer::before {
+  content: '';
+  position: absolute;
+  top: 3.5%;
+  left: 50%;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
 .digitImage {
   width: 10%;
   aspect-ratio: 1 / 1;
