@@ -20,7 +20,10 @@ const clockPositions = [
   { top: '90%', left: '90%' },
 ];
 
-const SingleClock: React.FC<{ time: Date; positionStyle: React.CSSProperties }> = ({ time, positionStyle }) => {
+const SingleClock: React.FC<{
+  time: Date;
+  positionStyle: React.CSSProperties;
+}> = ({ time, positionStyle }) => {
   const ms = time.getMilliseconds();
   const s = time.getSeconds() + ms / 1000;
   const m = time.getMinutes() + s / 60;
@@ -41,7 +44,7 @@ const SingleClock: React.FC<{ time: Date; positionStyle: React.CSSProperties }> 
               x="50"
               y="14"
               className={styles.number}
-              style={{ transform: `rotate(-${i * 30}deg)` }}
+              transform={`rotate(${-i * 30} 50 14)`}
             >
               {i === 0 ? 12 : i}
             </text>
