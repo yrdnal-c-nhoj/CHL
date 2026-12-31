@@ -22,10 +22,10 @@
 /* Phone: zoom into the background; laptop keeps the 250% contain. */
 @media (max-width: 767px) {
   .backgroundVideo {
-    top: -150%;
-    left: -150%;
-    width: 400%;
-    height: 400%;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
     object-fit: contain;
   }
 }
