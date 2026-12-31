@@ -1,12 +1,13 @@
 .backgroundVideo {
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  object-fit: cover;
+  top: -75%;
+  left: -75%;
+  width: 250%;
+  height: 250%;
+  object-fit: contain;
   z-index: 0;
   pointer-events: none;
+  /* filter: brightness(0.6); */
   animation: background-rotate 120s linear infinite;
 }
 
@@ -19,91 +20,45 @@
   }
 }
 
-/* Phone: dim/zoom background video and zoom out clock face */
-@media (max-width: 768px) {
-  .backgroundVideo {
-    filter: brightness(0.6);
-    object-fit: cover;
-    top: -75%;
-    left: -75%;
-    width: 250%;
-    height: 250%;
-  }
-  .clockWrapper {
-    transform: scale(0.75);
-  }
-}
-
-@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
-  .minuteHand {
-    height: 42vmin;
-  }
-}
-
 .container {
   width: 100vw;
   height: 100dvh;
-  background-color: #f3efe1;
+  background-color: #ebe7d7;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
   overflow: hidden;
-  --hand-shadow-color: #1c11f3;
 }
 
 .clockWrapper {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
 }
 
-/* Analog Clock */
 .analogClock {
   position: relative;
-  width: 100vmin;
-  height: 100vmin;
-  border-radius: 50%;
+  width: 80vmin;
+  height: 80vmin;
 }
 
-/* Base Hand Styles */
 .hand {
   position: absolute;
   top: 50%;
   left: 50%;
   transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-85%) rotate(var(--angle, 0deg));
-  border-radius: 1vmin;
-  will-change: transform;
-  filter: drop-shadow(-0.2px 0 0 var(--hand-shadow-color))
-    drop-shadow(0.2px 0 0 var(--hand-shadow-color))
-    drop-shadow(0 -0.2px 0 var(--hand-shadow-color))
-    drop-shadow(0 0.2px 0 var(--hand-shadow-color));
+  transform: translateX(-50%) translateY(-75%) rotate(var(--angle, 0deg));
+  pointer-events: none;
 }
 
 .hourHand {
   width: 16vmin;
   height: 32vmin;
   object-fit: contain;
-  pointer-events: none;
 }
 
 .minuteHand {
-  width: 86vmin;
-  height: 54vmin;
+  width: 8vmin;
+  height: 36vmin;
   object-fit: contain;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hand {
-    will-change: auto;
-  }
-  .backgroundVideo {
-    animation: none;
-  }
 }
