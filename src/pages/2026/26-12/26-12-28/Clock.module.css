@@ -69,10 +69,7 @@
   font-weight: 400;
   color: #7a5217;
   letter-spacing: 0.001em;
-  text-shadow:
-    0 -0.2vmin 0 var(--tech-shadow-color),
-    /* 0 0.1vmin 0 var(--tech-shadow-color), */ -0.1vmin 0 0
-      var(--tech-shadow-color);
+  text-shadow: 0 -0.2vmin 0 #6eef04;
 }
 
 @media (prefers-reduced-motion: reduce) {
