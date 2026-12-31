@@ -43,7 +43,7 @@
   z-index: 1;
 }
 
-/* 12 eyes around the rim, one per hour mark */
+/* 12 circles around the rim, one per hour mark, each holding the eye */
 .digitContainer {
   position: absolute;
   inset: 0;
@@ -53,29 +53,30 @@
   transform: rotate(var(--rotation));
 }
 
-/* Subtle ring behind each eye so digits show against the dark face. */
+/* Clear circle behind each eye so each digit shows against the dark face. */
 .digitContainer::before {
   content: '';
   position: absolute;
-  top: 3.5%;
+  top: 2.5%;
   left: 50%;
-  width: 14%;
-  height: 14%;
+  width: 16%;
+  height: 16%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 20, 20, 0.6);
+  border: 2px solid rgba(157, 226, 172, 0.6);
+  box-shadow: 0 0 10px rgba(157, 226, 172, 0.25);
   transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
 }
 
 .digitImage {
-  width: 10%;
+  width: 11%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  margin-top: 4%;
+  margin-top: 3.5%;
   border-radius: 50%;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
   transform: rotate(var(--counter-rotation));
 }
 
