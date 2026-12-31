@@ -1,9 +1,9 @@
 .backgroundVideo {
   position: absolute;
-  top: -15%;
-  left: -15%;
-  width: 130%;
-  height: 130%;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
@@ -16,6 +16,24 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Phone: dim the rotating background video for readability */
+@media (max-width: 768px) {
+  .backgroundVideo {
+    filter: brightness(0.6);
+    object-fit: cover;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+  }
+}
+
+@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  .minuteHand {
+    height: 42vmin;
   }
 }
 
@@ -55,7 +73,7 @@
   top: 50%;
   left: 50%;
   transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(-100%) rotate(var(--angle, 0deg));
+  transform: translateX(-50%) translateY(-85%) rotate(var(--angle, 0deg));
   border-radius: 1vmin;
   will-change: transform;
   filter: drop-shadow(-0.2px 0 0 var(--hand-shadow-color))
@@ -65,22 +83,15 @@
 }
 
 .hourHand {
-  width: 8vmin;
-  height: 22vmin;
+  width: 16vmin;
+  height: 32vmin;
   object-fit: contain;
   pointer-events: none;
 }
 
 .minuteHand {
-  width: 60vmin;
-  height: 48vmin;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.secondHand {
-  width: 58vmin;
-  height: 50vmin;
+  width: 86vmin;
+  height: 54vmin;
   object-fit: contain;
   pointer-events: none;
 }

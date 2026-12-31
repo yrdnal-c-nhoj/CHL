@@ -2,19 +2,13 @@ import SRTime from '@/components/SRTime';
 import { useSmoothClock } from '@/utils/hooks';
 import { useMemo, useState, useEffect } from 'react';
 
-import backgroundVideo from '@/assets/images/26_images/26-12/26-12-31/bloom.mp4';
-import hourHandImage from '@/assets/images/26_images/26-12/26-12-31/hour.webp';
-import minuteHandImage from '@/assets/images/26_images/26-12/26-12-31/minute.webp';
-import secondHandImage from '@/assets/images/26_images/26-12/26-12-31/second.webp';
+import backgroundVideo from '@/assets/images/26_images/26-12/26-12-31/bloom.webm';
+import hourHandImage from '@/assets/images/26_images/26-12/26-12-31/hour.svg';
+import minuteHandImage from '@/assets/images/26_images/26-12/26-12-31/minute.svg';
 
 import styles from './Clock.module.css';
 
-export const assets = [
-  hourHandImage,
-  minuteHandImage,
-  secondHandImage,
-  backgroundVideo,
-];
+export const assets = [hourHandImage, minuteHandImage, backgroundVideo];
 
 const Clock_26_12_31 = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -32,7 +26,7 @@ const Clock_26_12_31 = () => {
 
   const time = useSmoothClock(prefersReducedMotion ? 1000 : 16);
 
-  const { hourAngle, minuteAngle, secondAngle } = useMemo(() => {
+  const { hourAngle, minuteAngle } = useMemo(() => {
     const ms = time.getMilliseconds();
     const seconds = time.getSeconds() + ms / 1000;
     const minutes = time.getMinutes() + seconds / 60;
@@ -40,7 +34,6 @@ const Clock_26_12_31 = () => {
     return {
       hourAngle: hours * 30,
       minuteAngle: minutes * 6,
-      secondAngle: seconds * 6,
     };
   }, [time]);
 
@@ -74,15 +67,6 @@ const Clock_26_12_31 = () => {
             className={`${styles.hand} ${styles.minuteHand}`}
             style={
               { '--angle': `${minuteAngle}deg` } as React.CSSProperties &
-                Record<string, string>
-            }
-          />
-          <img
-            src={secondHandImage}
-            alt=""
-            className={`${styles.hand} ${styles.secondHand}`}
-            style={
-              { '--angle': `${secondAngle}deg` } as React.CSSProperties &
                 Record<string, string>
             }
           />
