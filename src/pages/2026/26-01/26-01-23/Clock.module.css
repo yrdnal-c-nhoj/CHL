@@ -71,12 +71,13 @@
 }
 
 .digitImage {
-  width: 11%;
+  width: 13%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  margin-top: 3.5%;
+  margin-top: 2.5%;
   border-radius: 50%;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  filter: brightness(1.5) contrast(1.15)
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
   transform: rotate(var(--counter-rotation));
 }
 
