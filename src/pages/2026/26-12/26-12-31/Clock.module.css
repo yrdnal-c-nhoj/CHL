@@ -19,15 +19,18 @@
   }
 }
 
-/* Phone: dim the rotating background video for readability */
+/* Phone: dim/zoom background video and zoom out clock face */
 @media (max-width: 768px) {
   .backgroundVideo {
     filter: brightness(0.6);
     object-fit: cover;
-    top: -20%;
-    left: -20%;
-    width: 140%;
-    height: 140%;
+    top: -75%;
+    left: -75%;
+    width: 250%;
+    height: 250%;
+  }
+  .clockWrapper {
+    transform: scale(0.75);
   }
 }
 
