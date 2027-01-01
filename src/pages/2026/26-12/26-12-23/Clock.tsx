@@ -106,7 +106,6 @@ const Clock_26_12_23 = () => {
                 Record<string, string>
             }
           />
-          <div className={styles.centerPin} />
         </div>
       </div>
     </main>

@@ -46,7 +46,10 @@ const Clock = () => {
   return (
     <main
       className={styles.container}
-      style={{ opacity: bgReady ? 1 : 0, visibility: bgReady ? 'visible' : 'hidden' }}
+      style={{
+        opacity: bgReady ? 1 : 0,
+        visibility: bgReady ? 'visible' : 'hidden',
+      }}
     >
       <time dateTime={time.toISOString()} className={styles.srOnly}>
         {time.toLocaleTimeString()}
@@ -72,18 +75,23 @@ const Clock = () => {
                 } as CustomStyle
               }
             >
-              <img
-                src={clockDigitImage}
-                alt=""
-                className={styles.digitImage}
-              />
+              <img src={clockBackground} alt="" className={styles.digitImage} />
             </div>
           );
         })}
 
-        <div className={`${styles.hand} ${styles.handHour}`} style={{ '--rotation': `${hourDeg}deg` } as CustomStyle} />
-        <div className={`${styles.hand} ${styles.handMinute}`} style={{ '--rotation': `${minDeg}deg` } as CustomStyle} />
-        <div className={`${styles.hand} ${styles.handSecond}`} style={{ '--rotation': `${secDeg}deg` } as CustomStyle} />
+        <div
+          className={`${styles.hand} ${styles.handHour}`}
+          style={{ '--rotation': `${hourDeg}deg` } as CustomStyle}
+        />
+        <div
+          className={`${styles.hand} ${styles.handMinute}`}
+          style={{ '--rotation': `${minDeg}deg` } as CustomStyle}
+        />
+        <div
+          className={`${styles.hand} ${styles.handSecond}`}
+          style={{ '--rotation': `${secDeg}deg` } as CustomStyle}
+        />
 
         {/* Large eye in the center */}
         <div className={styles.centerEyeWrap}>

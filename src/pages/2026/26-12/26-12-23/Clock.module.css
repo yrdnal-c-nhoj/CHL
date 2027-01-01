@@ -101,14 +101,3 @@
   width: 15vmin;
   height: 49vmin;
 }
-
-.centerPin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1px;
-  height: 1px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
