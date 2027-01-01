@@ -61,8 +61,6 @@
   height: 16%;
   border-radius: 50%;
   background: rgba(20, 20, 20, 0.6);
-  border: 2px solid rgba(157, 226, 172, 0.6);
-  box-shadow: 0 0 10px rgba(157, 226, 172, 0.25);
   transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
