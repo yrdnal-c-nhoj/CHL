@@ -120,14 +120,20 @@
 }
 
 .calendarItemTitle {
-  font-family: var(--font-arimo);
-  font-size: 1.1rem;
+  font-family: var(--font-atkinson);
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+  line-height: 1.15;
   text-align: center;
-  margin-top: -0.15rem;
-  flex-shrink: 0;
+  text-wrap: balance; /* evens out the two lines */
+  overflow-wrap: anywhere; /* only breaks a word if it can't fit */
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+
+  min-height: 2.3em; /* two lines, so dates align */
+  margin-top: 0.25rem;
 }
 
 .socialContainer {
@@ -152,4 +158,16 @@
   padding: 2rem;
   text-align: center;
   color: var(--color-lab-error);
+}
+
+@media (max-width: 359px) {
+  .calendarGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .calendarItem:nth-child(3n) {
+    border-right: 1px solid var(--color-lab-gray-medium);
+  }
+  .calendarItem:nth-child(2n) {
+    border-right: none;
+  }
 }

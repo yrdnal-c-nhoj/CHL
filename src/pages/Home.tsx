@@ -124,12 +124,12 @@ const Home: FC = () => {
               <div className={styles.calendarItemImage}>
                 <Thumbnail date={item.date} title={item.title || ''} />
               </div>
+              <div className={styles.calendarItemTitle}>
+                {item.title || 'No Title'}
+              </div>
               <div className={styles.calendarItemInfo}>
                 <span>{formatDate(item.date)}</span>
                 <span>#{item.clockNumber ?? ''}</span>
-              </div>
-              <div className={styles.calendarItemTitle}>
-                {item.title || 'No Title'}
               </div>
               <div className="tag-wrapper">
                 {(item.tags || [])
