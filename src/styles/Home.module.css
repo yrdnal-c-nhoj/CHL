@@ -114,7 +114,7 @@
   font-family: var(--font-atkinson);
   font-size: 0.8rem;
   font-weight: 400;
-  color: var(--color-lab-muted);
+  color: #555;
   margin-bottom: 0;
   flex-shrink: 0;
 }
