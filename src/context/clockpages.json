@@ -5749,5 +5749,11 @@
     "date": "27-01-01",
     "title": "Launch",
     "tags": ["digital", "transport", "glass", "ocean"]
+  },
+  {
+    "path": "27-01-02",
+    "date": "27-01-02",
+    "title": "Outlet",
+    "tags": ["analog", "electricity", "interior"]
   }
 ]
