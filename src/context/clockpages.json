@@ -1798,9 +1798,9 @@
       "Michelangelo",
       "Rome",
       "ampm",
-      "odd-toed-ungulate",
       "film",
       "night",
+      "odd-toed-ungulate",
       "sculpture"
     ]
   },
@@ -5742,18 +5742,18 @@
     "path": "26-12-31",
     "date": "26-12-31",
     "title": "Centaurea cyanus",
-    "tags": ["analog", "grow", "flower", "plant"]
+    "tags": ["analog", "flower", "grow", "plant"]
   },
   {
     "path": "27-01-01",
     "date": "27-01-01",
     "title": "Launch",
-    "tags": ["digital", "transport", "glass", "ocean"]
+    "tags": ["digital", "glass", "ocean", "transport"]
   },
   {
     "path": "27-01-02",
     "date": "27-01-02",
     "title": "Outlet",
-    "tags": ["analog", "electricity", "interior"]
+    "tags": ["analog", "electricity", "interior", "wall"]
   }
 ]
